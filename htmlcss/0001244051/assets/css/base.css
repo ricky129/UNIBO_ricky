@@ -1,0 +1,241 @@
+:root {
+  --vanilla: #dfd6a7;
+  --mustard: #f7ce5b;
+  --earth-yellow: #f7b05b;
+  --satin-sheen-gold: #af9b46;
+  --licorice: #1f1300;
+  --success-color: #5cb85c;
+  --error-color: #d9534f;
+
+  /* --- Global Measures --- */
+  --spacing-xxs: 0.25rem; /* 4px */
+  --spacing-xs: 0.5rem; /* 8px */
+  --spacing-sm: 0.75rem; /* 12px */
+  --spacing-md: 1rem; /* 16px (base unit) */
+  --spacing-lg: 1.5rem; /* 24px */
+  --spacing-xl: 2rem; /* 32px */
+  --spacing-15: 0.9375rem; /* 15px */
+  --spacing-20: 1.25rem; /* 20px */
+  --spacing-40: 2.5rem; /* 40px */
+
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-link: 1.1rem; /* 17.6px for .sidenav a */
+
+  --border-radius-sm: 5px;
+  --border-radius-md: 10px;
+
+  --border-width-thin: 1px;
+  --box-shadow-sm: 0 0.2625rem 0.525rem 0 rgba(0, 0, 0, 0.2);
+  --box-shadow-md: 0 0.525rem 1.05rem 0 rgba(0, 0, 0, 0.2);
+}
+
+.menu-toggle {
+  display: none; /* Hide the checkbox input */
+}
+
+.hamburger-icon {
+  display: none; /* Hidden by default on desktop */
+}
+
+body {
+  display: flex;
+  font-family: sans-serif;
+  margin: 0;
+  background-color: var(--vanilla);
+  color: var(--licorice);
+  font-size: var(--font-size-base);
+}
+
+.sidenav {
+  height: 100vh;
+  width: auto;
+  flex-shrink: 0;
+  background-color: var(--licorice);
+  overflow-x: hidden;
+  padding-top: 1.625rem;
+}
+
+.sidenav a {
+  padding-top: 0.5625rem;
+  padding-right: 0.6875rem;
+  padding-bottom: 0.5625rem;
+  padding-left: calc(1rem + 6px);
+  text-decoration: none;
+  font-size: var(--font-size-link);
+  color: var(--vanilla);
+  display: block;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  background-color: transparent;
+}
+
+.sidenav a:hover {
+  background-color: var(--satin-sheen-gold);
+  color: var(--licorice);
+}
+
+.sidenav h3 {
+  padding-top: var(--spacing-xxs);
+  padding-right: var(--spacing-xs);
+  padding-bottom: 0.9rem;
+  margin-bottom: calc(var(--spacing-xs) * -1);
+  padding-left: 0.625rem;
+  text-decoration: none;
+  color: var(--mustard);
+  display: block;
+  font-weight: bold;
+  background-color: transparent;
+}
+
+.main {
+  padding: 0px calc(1rem + 5px);
+  flex-grow: 1;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  color: var(--satin-sheen-gold);
+}
+
+.container {
+  padding: 1.6875rem;
+}
+
+#griglia {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-20);
+  animation: fadeIn 2s ease-in-out;
+  margin-bottom: var(--spacing-xl);
+}
+
+.card {
+  border: var(--border-width-thin) solid var(--satin-sheen-gold);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-sm);
+  transition: 0.3s;
+  background-color: hsl(50, 47%, 82%);
+  flex: 0 1 30%;
+}
+
+.card h5 {
+  margin-top: calc(var(--spacing-xxs) * -1);
+}
+
+.card:hover {
+  box-shadow: var(--box-shadow-md);
+  border-color: var(--earth-yellow);
+}
+
+.btn {
+  display: inline-block;
+  padding-top: calc(0.1rem + 10px);
+  padding-bottom: calc(0.1rem + 10px);
+  padding-right: var(--spacing-20);
+  padding-left: var(--spacing-20);
+  background-color: var(--earth-yellow);
+  color: var(--licorice);
+  text-decoration: none;
+  border-radius: var(--border-radius-sm);
+  font-weight: bold;
+}
+
+a:focus,
+button:focus,
+input:focus,
+[tabindex]:not([tabindex='-1']):focus {
+  outline: 3px solid var(--earth-yellow);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* 2. Mobile Adaptability */
+@media (max-width: 768px) {
+  html {
+    font-size: 0.8rem; /* Scale down base font size for mobile */
+  }
+
+  body {
+    flex-direction: column;
+    display: block;
+  }
+
+  .hamburger-icon {
+    display: flex; /* Show hamburger on mobile */
+    flex-direction: column;
+    justify-content: space-around;
+    position: fixed;
+    top: var(--spacing-md);
+    left: var(--spacing-md);
+    width: var(--spacing-40);
+    height: var(--spacing-40);
+    background-color: var(--licorice);
+    border-radius: var(--border-radius-sm);
+    padding: var(--spacing-xs);
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: var(--box-shadow-sm);
+  }
+
+  .hamburger-icon span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--vanilla);
+    border-radius: 1.5px;
+  }
+
+  .sidenav {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Initially off-screen */
+    width: 70%; /* Adjust as needed */
+    max-width: 300px; /* Max width for larger mobile devices */
+    height: 100vh;
+    background-color: var(--licorice);
+    overflow-x: hidden;
+    padding-top: calc(var(--spacing-xl) + var(--spacing-40)); /* Space for icon + some more */
+    box-shadow: var(--box-shadow-md);
+    transition:
+      transform 0.3s ease-in-out,
+      opacity 0.3s ease-in-out;
+    opacity: 0;
+    z-index: 1000;
+  }
+
+  /* Show sidenav when checkbox is checked */
+  .menu-toggle:checked ~ .sidenav {
+    transform: translateX(0); /* Slide into view */
+    opacity: 1;
+    left: 0;
+  }
+
+  .sidenav a {
+    padding-left: var(--spacing-md); /* Adjust padding to scale with new font-size */
+  }
+
+  .main {
+    height: auto;
+    overflow-y: visible;
+    padding: var(--spacing-md);
+    padding-top: calc(var(--spacing-md) + var(--spacing-40)); /* Add padding for the fixed hamburger icon */
+  }
+
+  #griglia {
+    flex-direction: column;
+  }
+
+  .card {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}

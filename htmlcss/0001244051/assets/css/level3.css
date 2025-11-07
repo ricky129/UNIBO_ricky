@@ -1,0 +1,21 @@
+.code-block {
+  background-color: hsl(50, 47%, 90%); /* Lighter vanilla */
+  padding: var(--spacing-15);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--spacing-20);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+pre {
+  background-color: hsl(50, 47%, 85%); /* Darker light vanilla */
+  padding: var(--spacing-15);
+  border-radius: var(--border-radius-sm);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+code {
+  color: var(--licorice);
+  word-break: break-all;
+}

@@ -1,0 +1,8 @@
+.section-header {
+  text-align: center;
+  font-size: 1.5em;
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+  color: var(--licorice);
+  text-transform: uppercase;
+}

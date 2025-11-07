@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 15 - Javascript</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 15: JS</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, lavoreremo con oggetti, array, funzioni e Promise in Javascript.</p>
+      <h3>Esercizio 1: Creazione di Oggetti</h3>
+      <p>Crea un array di almeno tre oggetti "persona", ognuno con le chiavi "name" e "age" e altre tre a piacere.</p>
+      <h3>Esercizio 2: Calcolo dell'Età Media</h3>
+      <p>Scrivi una funzione che calcoli l'età media di tutte le persone nell'array creato nell'esercizio precedente.</p>
+      <h3>Esercizio 3: Utilizzo delle Promise</h3>
+      <p>Crea un ciclo `for` che itera sull'array di persone e chiama una funzione `getKey` che restituisce la prima chiave di ogni oggetto tramite una Promise.</p>
+      <h2>Materiali</h2>
+      <div class="code-block">
+        <h4>Esercizio 1</h4>
+        <pre><code>const people = [
+  { name: "Mario", age: 30, city: "Roma", profession: "Idraulico", hobby: "Calcio" },
+  { name: "Luigi", age: 28, city: "Napoli", profession: "Elettricista", hobby: "Musica" },
+  { name: "Peach", age: 29, city: "Firenze", profession: "Principessa", hobby: "Cucina" }
+];</code></pre>
+        <h4>Esercizio 2</h4>
+        <pre><code>function averageAge(people) {
+  let sum = 0;
+  for (let i = 0; i < people.length; i++) {
+    sum += people[i].age;
+  }
+  return sum / people.length;
+}</code></pre>
+        <h4>Esercizio 3</h4>
+        <pre><code>function getKey(data) {
+  return new Promise((resolve, reject) => {
+    const keys = Object.keys(data);
+    if (keys.length > 0) {
+      resolve(keys[0]);
+    } else {
+      reject("The object has no keys.");
+    }
+  });
+}
+
+for (let i = 0; i < people.length; i++) {
+  getKey(people[i])
+    .then(key => console.log(`The first key of the object is "${key}".`))
+    .catch(error => console.error(error));
+}</code></pre>
+      </div>
+      <h2>Soluzione</h2>
+      <p>La soluzione per questo esercizio è disponibile su CodePen:</p>
+      <a href="https://codepen.io/aschimmenti/pen/gOjLgLg" target="_blank" class="btn">Soluzione Esercizio</a>
+    </div>
+  </body>
+</html>

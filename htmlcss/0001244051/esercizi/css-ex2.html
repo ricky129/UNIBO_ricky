@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 2 - CSS</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 2: Box Model & Spacing</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, esploreremo il box model di CSS, includendo padding, margin e border.</p>
+      <h3>Esercizio 1: Padding</h3>
+      <p>Modifica il padding della box principale per avere spazi diversi su ogni lato.</p>
+      <h3>Esercizio 2: Margini</h3>
+      <p>Sperimenta con i margini della box alternativa e osserva come interagiscono con gli elementi adiacenti.</p>
+      <h3>Esercizio 3: Bordo</h3>
+      <p>Modifica il bordo della box speciale per avere uno spessore, stile e colore diversi.</p>
+      <h3>Esercizio 4: Effetti Avanzati</h3>
+      <p>Combina padding, margin e border-radius per creare un layout arrotondato e centrato.</p>
+      <h3>Esercizio 5: Dimensioni</h3>
+      <p>Modifica larghezza e altezza della box evidenziata e osserva come il contenuto si adatta.</p>
+      <h3>Esercizio 6: Allineamento</h3>
+      <p>Centra il testo orizzontalmente e verticalmente all'interno di ogni box.</p>
+      <h2>Materiali</h2>
+      <div class="code-block">
+        <h4>HTML</h4>
+        <pre><code>&lt;div class="container"&gt;
+    &lt;h1&gt;Esperimenti sul Box Model&lt;/h1&gt;
+    &lt;p&gt;Puoi trovare la documentazione del &lt;a target="_blank" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"&gt;box model&lt;/a&gt; e delle proprietà di &lt;a target="_blank" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Sizing"&gt;sizing&lt;/a&gt; su MDN.&lt;/p&gt;
+    
+    &lt;section class="demo-section"&gt;
+      &lt;h2&gt;Box Base&lt;/h2&gt;
+      &lt;p&gt;Questa è la &lt;span class="demo-text"&gt;box principale&lt;/span&gt; &lt;/p&gt;
+      &lt;div class="box"&gt;
+        Box principale
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="demo-section"&gt;
+      &lt;h2&gt;Box Alternative&lt;/h2&gt;
+      &lt;p&gt;Osserva come i &lt;span class="important-note"&gt;margini verticali&lt;/span&gt; interagiscono tra box adiacenti.&lt;/p&gt;
+      &lt;div class="box alt"&gt;
+        Seconda box per confronto
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="demo-section"&gt;
+      &lt;h2&gt;Box Speciale&lt;/h2&gt;
+      &lt;p&gt;Questa box serve per la modifica del bordo.&lt;/p&gt;
+      &lt;div class="box special"&gt;
+        Box con border-box
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="demo-section"&gt;
+      &lt;h2&gt;Box Evidenziata&lt;/h2&gt;
+      &lt;p&gt;L'ultima box per sperimentare con &lt;span class="demo-text"&gt;padding specifici&lt;/span&gt; e margini personalizzati.&lt;/p&gt;
+      &lt;div class="box highlight"&gt;
+        Box finale per esperimenti
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;</code></pre>
+        <h4>CSS</h4>
+        <pre><code>/* === Regole base (candidati alla cascata) === */
+:root { --primary: #3b82f6; --secondary: #64748b; --surface: #f8fafc; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--surface);
+  color: #111827;
+  margin: 0;
+  padding: 20px;
+}
+
+/* === Stili per le box multiple === */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.box {
+  background-color: #dbeafe;
+  border: 3px solid var(--primary);
+  width: 250px;
+  height: 120px;
+  margin: 20px 0;
+  padding: 15px;
+}
+
+.box.alt {
+  background-color: #f1f5f9;
+  border: 3px solid var(--secondary);
+  width: 250px;
+  height: 120px;
+}
+
+.box.special {
+  background-color: #fef3c7;
+  border: 3px solid #f59e0b;
+  width: 250px;
+  height: 120px;
+}
+
+.box.highlight {
+  background-color: #fce7f3;
+  border: 3px solid #ec4899;
+  width: 250px;
+  height: 120px;
+}
+
+/* Stili per elementi specifici */
+.demo-text { font-weight: bold; color: var(--primary); }
+.code-example { font-family: monospace; background: #f4f4f4; padding: 4px 8px; border-radius: 4px; }
+.important-note { color: #dc2626; font-weight: 600; }</code></pre>
+      </div>
+      <h2>Soluzione</h2>
+      <p>La soluzione per questo esercizio è disponibile su CodePen:</p>
+      <a href="https://codepen.io/gspinaci/pen/dyjYqQx" target="_blank" class="btn">Soluzione Esercizio</a>
+    </div>
+  </body>
+</html>

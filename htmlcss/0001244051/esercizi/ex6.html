@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 6 - CSS</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 6: Posizionamento</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, esploreremo i diversi tipi di posizionamento in CSS.</p>
+      <h3>Esercizio 1: Position Static</h3>
+      <p>Osserva come gli elementi si dispongono naturalmente.</p>
+      <h3>Esercizio 2: Position Relative</h3>
+      <p>Sposta un elemento dalla sua posizione normale utilizzando `position: relative`.</p>
+      <h3>Esercizio 3: Position Absolute</h3>
+      <p>Posiziona un elemento in modo assoluto rispetto al suo contenitore.</p>
+      <h3>Esercizio 4: Position Fixed</h3>
+      <p>Posiziona un elemento in modo fisso rispetto alla finestra del browser.</p>
+      <h3>Esercizio 5: Position Sticky</h3>
+      <p>Crea un elemento "appiccicoso" che rimane fisso durante lo scroll.</p>
+      <h2>Materiali</h2>
+      <div class="code-block">
+        <h4>HTML</h4>
+        <pre><code>&lt;div class="static"&gt;static&lt;/div&gt;
+&lt;div class="relative"&gt;relative&lt;/div&gt;
+&lt;div class="absolute"&gt;absolute&lt;/div&gt;
+&lt;div class="fixed"&gt;fixed&lt;/div&gt;
+&lt;div class="sticky"&gt;sticky&lt;/div&gt;</code></pre>
+        <h4>CSS</h4>
+        <pre><code>.static {
+  position: static;
+  border: 3px solid #73AD21;
+}
+
+.relative {
+  position: relative;
+  left: 30px;
+  border: 3px solid #73AD21;
+}
+
+.absolute {
+  position: absolute;
+  top: 80px;
+  right: 0;
+  width: 200px;
+  height: 100px;
+  border: 3px solid #73AD21;
+}
+
+.fixed {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 300px;
+  border: 3px solid #73AD21;
+}
+
+.sticky {
+  position: -webkit-sticky; /* Safari */
+  position: sticky;
+  top: 0;
+  border: 3px solid #73AD21;
+}</code></pre>
+      </div>
+      <h2>Soluzione</h2>
+      <p>La soluzione per questo esercizio è disponibile su CodePen:</p>
+      <a href="https://codepen.io/aschimmenti/pen/gOjLgLg" target="_blank" class="btn">Soluzione Esercizio</a>
+    </div>
+  </body>
+</html>

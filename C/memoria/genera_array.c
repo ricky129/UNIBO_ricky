@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int *genera_array(int n) {
+  int *a = calloc(n, sizeof(int)); // malloc ma inizializza tutti i valori di
+                                   // quella memoria a zero
+  return a;
+}
+
+int main() {
+  int size = 0;
+  int *array = NULL;
+  printf("Inserisci il size desiderato:\n");
+  scanf("%d", &size);
+  array = genera_array(size);
+  for (int i = 0; i < size; i++)
+    printf("%d\t", array[i]);
+  printf("\n");
+  return 0;
+}

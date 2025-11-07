@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 4 - CSS</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 4: Posizionamento</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, esploreremo i diversi tipi di posizionamento in CSS.</p>
+      <h3>Esercizio 1: Position Static</h3>
+      <p>Osserva come gli elementi si dispongono naturalmente e come cambia il loro comportamento con `float`.</p>
+      <h3>Esercizio 2: Position Relative</h3>
+      <p>Sposta un elemento dalla sua posizione normale utilizzando `position: relative` e le proprietà `top` e `left`.</p>
+      <h3>Esercizio 3: Position Absolute</h3>
+      <p>Posiziona un elemento in modo assoluto rispetto al suo contenitore posizionato.</p>
+      <h3>Esercizio 4: Position Fixed</h3>
+      <p>Posiziona un elemento in modo fisso rispetto alla finestra del browser.</p>
+      <h3>Esercizio 5: Position Sticky</h3>
+      <p>Crea un elemento "appiccicoso" che rimane fisso durante lo scroll.</p>
+      <h2>Materiali</h2>
+      <div class="code-block">
+        <h4>HTML</h4>
+        <pre><code>&lt;div class="container"&gt;
+    &lt;h1&gt;CSS: POSIZIONAMENTO&lt;/h1&gt;
+    &lt;p&gt;&lt;a href="https://github.com/gspinaci/esercizi_tw/blob/main/css-2/esercizio-4.html" target="_blank"&gt;Naviga al documento completo su GitHub&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;Obiettivo: comprendere e applicare i diversi tipi di posizionamento CSS attraverso esempi pratici.&lt;/p&gt;
+
+    &lt;h2&gt;ISTRUZIONI&lt;/h2&gt;
+    &lt;p&gt;Ogni sezione contiene un esempio di posizionamento CSS. Studia il codice HTML e CSS, poi completa gli esercizi proposti.&lt;/p&gt;
+    &lt;p&gt;Documentazione MDN: &lt;a href="https://developer.mozilla.org/en-US/docs/Web/CSS/position" target="_blank"&gt;CSS Position&lt;/a&gt; e &lt;a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Positioning" target="_blank"&gt;CSS Layout - Positioning&lt;/a&gt;.&lt;/p&gt;
+
+    &lt;h2&gt;ESERCIZIO 1: POSITION STATIC&lt;/h2&gt;
+    &lt;p&gt;Il posizionamento static è quello predefinito. Gli elementi seguono il normale flusso del documento.&lt;/p&gt;
+    &lt;p&gt;Compito: Osserva come gli elementi si dispongono naturalmente nel flusso del documento e dopo aver applicato il float left alla prima box, e float right alla terza box, nota come il loro comportamento cambia.&lt;/p&gt;
+    &lt;div class="static-container"&gt;
+      &lt;div class="box static-1"&gt;Static 1&lt;/div&gt;
+      &lt;div class="box static-2"&gt;Static 2&lt;/div&gt;
+      &lt;div class="box static-3"&gt;Static 3&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 2: POSITION RELATIVE&lt;/h2&gt;
+    &lt;p&gt;Obiettivo: Il posizionamento relative sposta l'elemento dalla sua posizione normale, ma mantiene lo spazio originale.&lt;/p&gt;
+    &lt;p&gt;Compito: Sposta la box "Relative" di 30px a destra e 20px in basso usando le proprietà top, left. Sperimenta anche con le altre proprietà e osserva come il layout cambia.&lt;/p&gt;
+    &lt;div class="relative-container"&gt;
+      &lt;div class="box relative"&gt;Relative&lt;/div&gt;
+      &lt;div class="box static-after"&gt;Static dopo&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 3: POSITION ABSOLUTE&lt;/h2&gt;
+    &lt;p&gt;Obiettivo: Il posizionamento absolute rimuove l'elemento dal flusso normale e lo posiziona rispetto al primo antenato posizionato.&lt;/p&gt;
+    &lt;p&gt;Compito: Posiziona la box "Absolute" nell'angolo in alto a destra del contenitore blu usando top: 10px e right: 10px.&lt;/p&gt;
+    &lt;div class="absolute-container"&gt;
+      Contenitore con position: relative
+      &lt;div class="box absolute"&gt;Absolute&lt;/div&gt;
+      &lt;div class="box static-normal"&gt;Static normale&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 4: POSITION FIXED&lt;/h2&gt;
+    &lt;p&gt;Obiettivo: Il posizionamento fixed posiziona l'elemento rispetto alla finestra del browser. Rimane fisso anche durante lo scroll.&lt;/p&gt;
+    &lt;p&gt;Compito: Posiziona la box "Fixed" nell'angolo in basso a destra della finestra usando bottom: 20px e right: 20px.&lt;/p&gt;
+    &lt;div class="fixed-container"&gt;
+      &lt;div class="box fixed"&gt;Fixed&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Nota: La box rossa dovrebbe apparire in una posizione fissa della pagina.&lt;/p&gt;
+
+    &lt;h2&gt;ESERCIZIO 5: POSITION STICKY&lt;/h2&gt;
+    &lt;p&gt;Obiettivo: Il posizionamento sticky combina relative e fixed: l'elemento è relativo fino a raggiungere una soglia, poi diventa fisso.&lt;/p&gt;
+    &lt;p&gt;Compito: Fai in modo che la box "Sticky" rimanga attaccata alla parte superiore del contenitore durante lo scroll usando top: 0.&lt;/p&gt;
+    &lt;div class="sticky-container"&gt;
+      &lt;div class="box sticky"&gt;Sticky&lt;/div&gt;
+      &lt;div class="long-content"&gt;
+        &lt;h3&gt;CONTENUTO LUNGO PER TESTARE LO SCROLL&lt;/h3&gt;
+        &lt;p&gt;Scorri verso il basso per vedere l'effetto sticky. La box verde dovrebbe rimanere in cima al contenitore quando scorri.&lt;/p&gt;
+        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.&lt;/p&gt;
+        &lt;p&gt;Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.&lt;/p&gt;
+        &lt;p&gt;Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.&lt;/p&gt;
+        &lt;p&gt;Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.&lt;/p&gt;
+        &lt;p&gt;Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.&lt;/p&gt;
+        &lt;p&gt;Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.&lt;/p&gt;
+        &lt;p&gt;Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.&lt;/p&gt;
+        &lt;p&gt;Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</code></pre>
+        <h4>CSS</h4>
+        <pre><code>/* Stili generali */
+body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+.container { max-width: 800px; margin: auto; }
+.box { padding: 20px; color: white; border-radius: 5px; }
+
+/* Esercizio 1: Static */
+.static-container { border: 2px solid #ccc; padding: 10px; }
+.static-1 { background-color: #3498db; /* float: left; */ }
+.static-2 { background-color: #2ecc71; }
+.static-3 { background-color: #e74c3c; /* float: right; */ }
+
+/* Esercizio 2: Relative */
+.relative-container { border: 2px solid #ccc; padding: 10px; margin-top: 20px; }
+.relative { background-color: #f1c40f; position: relative; /* top: 20px; left: 30px; */ }
+.static-after { background-color: #9b59b6; }
+
+/* Esercizio 3: Absolute */
+.absolute-container { border: 2px solid #3498db; padding: 10px; margin-top: 20px; position: relative; height: 200px; }
+.absolute { background-color: #e67e22; position: absolute; /* top: 10px; right: 10px; */ }
+.static-normal { background-color: #1abc9c; }
+
+/* Esercizio 4: Fixed */
+.fixed { background-color: #c0392b; position: fixed; /* bottom: 20px; right: 20px; */ }
+
+/* Esercizio 5: Sticky */
+.sticky-container { border: 2px solid #ccc; padding: 10px; margin-top: 20px; height: 300px; overflow-y: auto; }
+.sticky { background-color: #27ae60; position: sticky; /* top: 0; */ }
+.long-content { height: 600px; }</code></pre>
+      </div>
+      <h2>Soluzione</h2>
+      <p>La soluzione per questo esercizio è disponibile su CodePen:</p>
+      <a href="https://codepen.io/gspinaci/pen/gOjLgLg" target="_blank" class="btn">Soluzione Esercizio</a>
+    </div>
+  </body>
+</html>

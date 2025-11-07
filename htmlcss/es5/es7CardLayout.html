@@ -1,0 +1,340 @@
+<style>
+  /* --- Stili della pagina esercitazione (non fanno parte del compito) --- */
+  :root {
+    --bg: #0f172a;
+    --card: #111827;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #60a5fa;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font:
+      16px/1.5 system-ui,
+      -apple-system,
+      Segoe UI,
+      Roboto,
+      Helvetica,
+      Arial,
+      'Apple Color Emoji',
+      'Segoe UI Emoji';
+    color: var(--text);
+    background: radial-gradient(1000px 600px at 10% -10%, #1f2937, transparent), var(--bg);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .sheet {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 28px 28px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  h1 {
+    margin: 0.2rem 0 1rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  }
+
+  h2 {
+    margin: 1.2rem 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  p,
+  li {
+    color: var(--text);
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+
+  .copy-button {
+    background: #374151;
+    color: #e5e7eb;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+    margin-left: 10px;
+  }
+
+  .copy-button:hover {
+    background: #4b5563;
+  }
+
+  .copy-button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .copy-button.copied {
+    background: #10b981;
+  }
+
+  .copy-button.error {
+    background: #ef4444;
+  }
+
+  .download-button {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.45rem 0.75rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #e5e7eb;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .download-button:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .exercise-section {
+    margin: 30px 0;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    position: relative;
+  }
+
+  .exercise-section h2 {
+    color: var(--accent);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .exercise-description {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    margin: 20px 0;
+  }
+
+  .demo-area {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+    min-height: 150px;
+  }
+
+  /* === Stili per le demo flexbox === */
+  .demo-section {
+    margin: 30px 0;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .flex-container {
+    background: rgba(14, 165, 233, 0.1);
+    border: 2px dashed rgba(14, 165, 233, 0.5);
+    padding: 15px;
+    margin: 15px 0;
+    min-height: 120px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .flex-item {
+    background: var(--accent);
+    color: white;
+    padding: 15px;
+    margin: 5px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 80px;
+  }
+
+  .flex-item.item-1 {
+    background: var(--accent);
+  }
+
+  .flex-item.item-2 {
+    background: var(--muted);
+  }
+
+  .flex-item.item-3 {
+    background: #f59e0b;
+  }
+
+  .flex-item.item-4 {
+    background: #10b981;
+  }
+
+  .flex-item.item-5 {
+    background: #ef4444;
+  }
+
+  /* Varianti per dimensioni diverse */
+  .flex-item.small {
+    min-width: 60px;
+    padding: 10px;
+  }
+
+  .flex-item.large {
+    min-width: 120px;
+    padding: 20px;
+  }
+
+  .flex-item.text-content {
+    min-width: 150px;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  /* Stili per elementi specifici */
+  .demo-text {
+    font-weight: bold;
+    color: var(--accent);
+  }
+
+  .code-example {
+    font-family: monospace;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  .important-note {
+    color: #ef4444;
+    font-weight: 600;
+  }
+
+  .instructions {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .instructions h3 {
+    color: var(--accent);
+    margin-top: 0;
+  }
+
+  .task-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .task-list li {
+    background: rgba(255, 255, 255, 0.05);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .task-list li strong {
+    color: var(--accent);
+  }
+
+  a,
+  a:visited {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  
+  @media (min-width: 768px) {
+  .flex-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  }
+</style>
+
+<div id="esercizio-7" class="exercise-section" role="region" aria-labelledby="exercise7-heading">
+  <h2 id="exercise7-heading">
+    Esercizio 7: Card Layout
+    <button class="copy-button" onclick="copyExerciseHTML('esercizio-7')" aria-label="Copia codice esercizio 7">
+      Copia
+    </button>
+  </h2>
+  <div class="exercise-description">
+    <p><strong>Obiettivo:</strong> Esempio pratico: layout di card responsive.</p>
+    <p><strong>Compito:</strong> Crea un layout responsive che si adatta a diverse dimensioni dello schermo.</p>
+
+    <p>
+      Usa <span class="code-example">media query</span> e combina <span class="code-example">flex-direction</span>,
+      <span class="code-example">justify-content</span>, <span class="code-example">align-items</span>
+    </p>
+
+    <p></p>
+    <ol>
+      <li>
+        Per schermi grandi: imposta <span class="code-example">flex-direction: row</span> e
+        <span class="code-example">justify-content: space-between</span>
+      </li>
+      <li>
+        Per schermi più piccoli: imposta <span class="code-example">flex-direction: column</span> e
+        <span class="code-example">align-items: stretch</span>
+      </li>
+    </ol>
+    <br />
+    <strong>Consiglio:</strong> use <span class="code-example">@media (min-width: 768px)</span> per schermi grandi.
+    <p></p>
+
+    <p>
+      <strong>Documentazione MDN:</strong>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media" target="_blank">Media queries</a>
+    </p>
+  </div>
+  <div class="demo-area" id="card-layout" role="region" aria-label="Dimostrazione card layout">
+    <div class="flex-container">
+      <div class="flex-item text-content item-1" role="img" aria-label="Prima card">
+        <strong>Card 1</strong><br />
+        Contenuto della prima card con testo più lungo.
+      </div>
+      <div class="flex-item text-content item-2" role="img" aria-label="Seconda card">
+        <strong>Card 2</strong><br />
+        Seconda card.
+      </div>
+      <div class="flex-item text-content item-3" role="img" aria-label="Terza card">
+        <strong>Card 3</strong><br />
+        Terza card con contenuto variabile.
+      </div>
+    </div>
+  </div>
+  <style>
+    /* ESERCIZIO-7: Layout responsive (per Esercizio 7: Card Layout)
+           OBIETTIVO: Crea un layout responsive per le card:
+           - Su schermi grandi: flex-direction: row con spazio uguale tra le card
+           - Su schermi piccoli: flex-direction: column
+
+           Usa media query e combina flex-direction, justify-content, align-items */
+  </style>
+</div>

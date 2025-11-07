@@ -1,0 +1,132 @@
+:root {
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --vanilla: #dfd6a7;
+  --mustard: #f7ce5b;
+  --earth-yellow: #f7b05b;
+  --satin-sheen-gold: #af9b46;
+  --licorice: #1f1300;
+  --success-color: #5cb85c;
+  --error-color: #d9534f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.chat-body {
+  font-family: var(--font-family);
+  background-color: var(--vanilla);
+  color: var(--licorice);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1200px;
+  height: 85vh;
+  background-color: hsl(50, 47%, 95%);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--satin-sheen-gold);
+}
+
+.app-header {
+  padding: 1rem 1.5rem;
+  background-color: hsl(50, 47%, 90%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--satin-sheen-gold);
+  flex-shrink: 0;
+}
+
+#welcomeMessage {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--licorice);
+}
+
+.content-area {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+#chat-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#messages {
+  flex-grow: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+form {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-top: 1px solid var(--satin-sheen-gold);
+  background-color: hsl(50, 47%, 90%);
+  flex-shrink: 0;
+}
+
+#input {
+  flex-grow: 1;
+}
+
+input[type='text'] {
+  flex-grow: 1;
+  border: 1px solid var(--satin-sheen-gold);
+  background-color: white;
+  color: var(--licorice);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input[type='text']:focus {
+  outline: none;
+  border-color: var(--earth-yellow);
+  box-shadow: 0 0 0 3px hsla(33, 91%, 66%, 0.25);
+}
+
+button {
+  border: none;
+  background-color: var(--mustard);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+button:hover {
+  background-color: var(--mustard);
+}
+
+#logoutButton {
+  background-color: var(--error-color);
+  color: white;
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 2 - HTML</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 2: Tabelle</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>Crea una tabella HTML che riproduca l'orario delle lezioni mostrato nell'immagine.</p>
+      <img src="https://site212248.tw.cs.unibo.it/assets/images/ex2.png" alt="Orario delle lezioni">
+      <h2>Soluzione</h2>
+      <p>Il tuo codice HTML dovrebbe assomigliare a questo:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="it"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Orario Lezioni&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;table border="1"&gt;
+        &lt;caption&gt;Orario Lezioni&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Ora&lt;/th&gt;
+                &lt;th&gt;Lunedì&lt;/th&gt;
+                &lt;th&gt;Martedì&lt;/th&gt;
+                &lt;th&gt;Mercoledì&lt;/th&gt;
+                &lt;th&gt;Giovedì&lt;/th&gt;
+                &lt;th&gt;Venerdì&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;9:00-10:00&lt;/td&gt;
+                &lt;td&gt;Matematica&lt;/td&gt;
+                &lt;td&gt;Italiano&lt;/td&gt;
+                &lt;td&gt;Inglese&lt;/td&gt;
+                &lt;td&gt;Storia&lt;/td&gt;
+                &lt;td&gt;Geografia&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;10:00-11:00&lt;/td&gt;
+                &lt;td&gt;Storia&lt;/td&gt;
+                &lt;td&gt;Geografia&lt;/td&gt;
+                &lt;td&gt;Matematica&lt;/td&gt;
+                &lt;td&gt;Italiano&lt;/td&gt;
+                &lt;td&gt;Inglese&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;11:00-12:00&lt;/td&gt;
+                &lt;td colspan="2"&gt;Laboratorio di Informatica&lt;/td&gt;
+                &lt;td&gt;Scienze&lt;/td&gt;
+                &lt;td colspan="2"&gt;Educazione Fisica&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+  </body>
+</html>

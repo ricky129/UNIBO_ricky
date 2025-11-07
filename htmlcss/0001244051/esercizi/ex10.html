@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 10 - Javascript</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 10: JS #1</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, vedremo le basi di Javascript, inclusi booleani, istruzioni `if` e cicli `for`.</p>
+      <h3>Esercizio 1: Numeri di Fibonacci</h3>
+      <p>Crea una funzione che restituisca `n` numeri di Fibonacci.</p>
+      <h3>Esercizio 2: Visualizzazione di Fibonacci</h3>
+      <p>Crea un input e un pulsante per visualizzare i numeri di Fibonacci calcolati dalla funzione dell'esercizio precedente.</p>
+      <h2>Materiali</h2>
+      <div class="code-block">
+        <h4>Esercizio 1</h4>
+        <pre><code>function fibonacci(n) {
+  if (n === 1) {
+    return [0];
+  } else if (n === 2) {
+    return [0, 1];
+  } else {
+    let fib = [0, 1];
+    for (let i = 2; i < n; i++) {
+      fib.push(fib[i - 2] + fib[i - 1]);
+    }
+    return fib;
+  }
+}</code></pre>
+        <h4>Esercizio 2</h4>
+        <pre><code>&lt;input type="number" id="input"&gt;
+&lt;button onclick="displayFibonacci()"&gt;Mostra Fibonacci&lt;/button&gt;
+&lt;p id="output"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function displayFibonacci() {
+    let n = document.getElementById("input").value;
+    let output = document.getElementById("output");
+    output.innerHTML = fibonacci(n);
+  }
+&lt;/script&gt;</code></pre>
+      </div>
+      <h2>Soluzione</h2>
+      <p>La soluzione per questo esercizio è disponibile su CodePen:</p>
+      <a href="https://codepen.io/aschimmenti/pen/abzQyqL" target="_blank" class="btn">Soluzione Esercizio</a>
+    </div>
+  </body>
+</html>

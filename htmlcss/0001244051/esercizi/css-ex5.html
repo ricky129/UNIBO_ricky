@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 5 - CSS</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 5: Flexbox & Grid</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, esploreremo le potentissime funzionalità di layout di CSS Flexbox.</p>
+      <h3>Esercizio 1: Display Flex</h3>
+      <p>Attiva il layout Flexbox e osserva come gli elementi si dispongono orizzontalmente.</p>
+      <h3>Esercizio 2: Flex Direction</h3>
+      <p>Controlla la direzione dell'asse principale con `flex-direction`.</p>
+      <h3>Esercizio 3: Justify Content</h3>
+      <p>Allinea gli elementi lungo l'asse principale con `justify-content`.</p>
+      <h3>Esercizio 4: Align Items</h3>
+      <p>Allinea gli elementi lungo l'asse trasversale con `align-items`.</p>
+      <h3>Esercizio 5: Flex Properties</h3>
+      <p>Controlla la crescita e la riduzione degli elementi con `flex-grow`, `flex-shrink` e `flex-basis`.</p>
+      <h3>Esercizio 6: Flex Wrap</h3>
+      <p>Controlla il wrapping degli elementi con `flex-wrap`.</p>
+      <h3>Esercizio 7: Card Layout</h3>
+      <p>Crea un layout di card responsive utilizzando le media query e le proprietà di Flexbox.</p>
+      <h2>Materiali</h2>
+      <div class="code-block">
+        <h4>HTML</h4>
+        <pre><code>&lt;div class="container"&gt;
+    &lt;h1&gt;CSS Flexbox Layout&lt;/h1&gt;
+    &lt;p&gt;Obiettivo: Comprendere e applicare le proprietà di Flexbox per creare layout flessibili e responsive.&lt;/p&gt;
+
+    &lt;h2&gt;ESERCIZIO 1: DISPLAY FLEX&lt;/h2&gt;
+    &lt;div class="flex-container exercise-1"&gt;
+      &lt;div class="item"&gt;1&lt;/div&gt;
+      &lt;div class="item"&gt;2&lt;/div&gt;
+      &lt;div class="item"&gt;3&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 2: FLEX DIRECTION&lt;/h2&gt;
+    &lt;div class="flex-container exercise-2"&gt;
+      &lt;div class="item"&gt;1&lt;/div&gt;
+      &lt;div class="item"&gt;2&lt;/div&gt;
+      &lt;div class="item"&gt;3&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 3: JUSTIFY CONTENT&lt;/h2&gt;
+    &lt;div class="flex-container exercise-3"&gt;
+      &lt;div class="item"&gt;1&lt;/div&gt;
+      &lt;div class="item"&gt;2&lt;/div&gt;
+      &lt;div class="item"&gt;3&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 4: ALIGN ITEMS&lt;/h2&gt;
+    &lt;div class="flex-container exercise-4"&gt;
+      &lt;div class="item"&gt;1&lt;/div&gt;
+      &lt;div class="item tall"&gt;2&lt;/div&gt;
+      &lt;div class="item"&gt;3&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 5: FLEX PROPERTIES&lt;/h2&gt;
+    &lt;div class="flex-container exercise-5"&gt;
+      &lt;div class="item item-1"&gt;1&lt;/div&gt;
+      &lt;div class="item item-2"&gt;2&lt;/div&gt;
+      &lt;div class="item item-3"&gt;3&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 6: FLEX WRAP&lt;/h2&gt;
+    &lt;div class="flex-container exercise-6"&gt;
+      &lt;div class="item"&gt;1&lt;/div&gt;
+      &lt;div class="item"&gt;2&lt;/div&gt;
+      &lt;div class="item"&gt;3&lt;/div&gt;
+      &lt;div class="item"&gt;4&lt;/div&gt;
+      &lt;div class="item"&gt;5&lt;/div&gt;
+      &lt;div class="item"&gt;6&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;ESERCIZIO 7: CARD LAYOUT&lt;/h2&gt;
+    &lt;div class="card-container exercise-7"&gt;
+      &lt;div class="card"&gt;Card 1&lt;/div&gt;
+      &lt;div class="card"&gt;Card 2&lt;/div&gt;
+      &lt;div class="card"&gt;Card 3&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</code></pre>
+        <h4>CSS</h4>
+        <pre><code>/* Stili generali */
+body { font-family: sans-serif; padding: 20px; }
+.flex-container { border: 2px solid #ccc; padding: 10px; margin-bottom: 20px; display: flex; }
+.item { background-color: #3498db; color: white; padding: 20px; margin: 5px; border-radius: 5px; }
+.tall { height: 100px; }
+.card-container { border: 2px solid #ccc; padding: 10px; }
+.card { background-color: #f1c40f; padding: 20px; margin: 10px; border-radius: 5px; }
+
+/* Esercizio 1: Display Flex */
+.exercise-1 { /* display: flex; */ }
+
+/* Esercizio 2: Flex Direction */
+.exercise-2 { /* flex-direction: column; */ }
+
+/* Esercizio 3: Justify Content */
+.exercise-3 { /* justify-content: center; */ }
+
+/* Esercizio 4: Align Items */
+.exercise-4 { height: 150px; /* align-items: center; */ }
+
+/* Esercizio 5: Flex Properties */
+.exercise-5 .item-1 { /* flex-grow: 2; */ }
+.exercise-5 .item-2 { /* flex-basis: 200px; */ }
+.exercise-5 .item-3 { /* flex-shrink: 0; */ }
+
+/* Esercizio 6: Flex Wrap */
+.exercise-6 { /* flex-wrap: wrap; */ }
+
+/* Esercizio 7: Card Layout */
+.exercise-7 { display: flex; }
+@media (min-width: 768px) {
+  .exercise-7 { /* flex-direction: row; justify-content: space-between; */ }
+}
+@media (max-width: 767px) {
+  .exercise-7 { /* flex-direction: column; align-items: stretch; */ }
+}</code></pre>
+      </div>
+      <h2>Soluzione</h2>
+      <p>La soluzione per questo esercizio è disponibile su CodePen:</p>
+      <a href="https://codepen.io/gspinaci/pen/dyjYqQx" target="_blank" class="btn">Soluzione Esercizio</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esercizio 5 - HTML</title>
+    <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+    <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>
+  <body>
+    <h1>Esercizio 5: Tipografia</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, esploreremo le diverse unità di misura per i font in CSS.</p>
+      <h3>Esercizio 1: Unità Relative (rem)</h3>
+      <p>Utilizzando solo `rem`, imposta la dimensione del font per ogni paragrafo come descritto nel testo.</p>
+      <div class="code-block">
+        <h4>HTML</h4>
+        <pre><code>&lt;div&gt;
+    &lt;p id="yellow"&gt;Dimensione static&lt;/p&gt;
+    &lt;p id="blue"&gt;Tre volte la statica&lt;/p&gt;
+    &lt;p id="magenta"&gt;Quattro volte il font del div giallo!&lt;/p&gt;
+    &lt;p id="red"&gt;Quattro volte la dimensione statica - 12px&lt;/p&gt;
+    &lt;p id="green"&gt;2 rem&lt;/p&gt;
+    &lt;p id="orange"&gt;1px&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        <h4>CSS</h4>
+        <pre><code>html {
+    font-size: 16px;
+}</code></pre>
+      </div>
+      <h3>Esercizio 2: Unità di Viewport (vh, vw)</h3>
+      <p>Utilizzando solo `vh` e `vw`, imposta la dimensione per ogni `div` come descritto nel testo.</p>
+      <div class="code-block">
+        <h4>HTML</h4>
+        <pre><code>&lt;div&gt;
+  &lt;div id="yellow"&gt;&lt;p&gt;Un quarto della viewport.&lt;/p&gt;&lt;/div&gt;
+  &lt;div id="blue"&gt;&lt;p&gt;Metà viewport&lt;/p&gt;&lt;/div&gt;
+  &lt;div id="magenta"&gt;&lt;p&gt;Due volte il primo + 100px&lt;/p&gt;&lt;/div&gt;
+  &lt;div id="red"&gt;&lt;p&gt;1/2 della viewport - 15px&lt;/p&gt;&lt;/div&gt;
+  &lt;div id="green"&gt;&lt;p&gt;Alto metà viewport, largo metà dell'altezza della viewport&lt;/p&gt;&lt;/div&gt;
+  &lt;div id="orange"&gt;&lt;p&gt;75/100 della viewport diviso 2&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <h4>CSS</h4>
+        <pre><code>html {
+    font-size: 16px;
+    margin: 0px;
+    padding: 0px;
+    width: 100vw;
+    height: 100vh;
+}</code></pre>
+      </div>
+      <h2>Soluzioni</h2>
+      <p>Le soluzioni per questi esercizi sono disponibili su CodePen:</p>
+      <ul>
+        <li><a href="https://codepen.io/aschimmenti/pen/gOjLgLg" target="_blank" class="btn">Soluzione Esercizio 1</a></li>
+        <li><a href="https://codepen.io/aschimmenti/pen/dyjYqQx" target="_blank" class="btn">Soluzione Esercizio 2</a></li>
+      </ul>
+    </div>
+  </body>
+</html>

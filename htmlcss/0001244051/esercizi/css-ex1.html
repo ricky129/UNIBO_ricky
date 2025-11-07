@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Esercizio 1 - CSS</title>
+      <link type="text/css" rel="stylesheet" href="../assets/css/base.css" />
+      <link type="text/css" rel="stylesheet" href="../assets/css/level3.css" />
+  </head>  <body>
+    <h1>Esercizio 1: Cascata & Nesting</h1>
+    <div class="container">
+      <h2>Contenuto dell'esercizio</h2>
+      <p>In questo esercizio, esploreremo i concetti di cascata, specificità e nesting in CSS.</p>
+      <h3>Esercizio 1: Specificità</h3>
+      <p>Aggiungi una regola più specifica per modificare il colore del titolo principale.</p>
+      <h3>Esercizio 2: Conflitti</h3>
+      <p>Risolvi il conflitto dei link nella prima sezione, rendendo i link del primo paragrafo blu scuro.</p>
+      <h3>Esercizio 3: Ordine nella Cascata</h3>
+      <p>Aggiungi una regola per modificare il colore dei link nel footer in verde scuro.</p>
+      <h3>Esercizio 4: Messaggio Segreto</h3>
+      <p>Trova il messaggio segreto nascosto nella sezione "Challenge" modificando il colore del testo della classe corretta.</p>
+      <h2>Materiali</h2>
+      <div class="code-block">
+        <h4>HTML</h4>
+        <pre><code>&lt;nav&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt; &middot; &lt;a href="#"&gt;Articoli&lt;/a&gt; &middot; &lt;a href="#"&gt;Contatti&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;article class="post featured"&gt;
+    &lt;h1&gt;Titolo della Feature&lt;/h1&gt;
+
+    &lt;section class="content intro"&gt;
+        &lt;h2&gt;Introduzione&lt;/h2&gt;
+        &lt;p&gt;Benvenuto in questo tutorial su CSS!
+            Qui imparerai i concetti di &lt;span class="highlight"&gt;specificità&lt;/span&gt; e &lt;span
+                class="highlight"&gt;cascata&lt;/span&gt;.&lt;/p&gt;
+        &lt;p&gt;Questo è il primo paragrafo con un link alla documentazione sui &lt;a target="_blank" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors"&gt;selettori&lt;/a&gt; e &lt;a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements" target="_blank"&gt;pseudo classi/elementi&lt;/a&gt;.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="content tutorial"&gt;
+        &lt;h2&gt;Tutorial Base&lt;/h2&gt;
+        &lt;p&gt;I selettori CSS hanno diversi livelli di &lt;span class="important"&gt;specificità&lt;/span&gt;. Esempio:&lt;/p&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Gli &lt;span class="code-snippet"&gt;ID&lt;/span&gt; hanno specificità 100&lt;/li&gt;
+            &lt;li&gt;Le &lt;span class="code-snippet"&gt;classi&lt;/span&gt; hanno specificità 10&lt;/li&gt;
+            &lt;li&gt;Gli &lt;span class="code-snippet"&gt;elementi&lt;/span&gt; hanno specificità 1&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;p&gt;Secondo paragrafo con un altro link alla documentazione e a come vengono gestiti i &lt;a target="_blank" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts"&gt;conflitti (specificità)&lt;/a&gt; e &lt;a target="_blank" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Combinators"&gt;combinati&lt;/a&gt; i selettori.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="content examples"&gt;
+        &lt;h2&gt;Esempi Pratici&lt;/h2&gt;
+        &lt;p&gt;Osserva come i diversi selettori interagiscono tra loro. Il selettore &lt;span class="code-snippet"&gt;.post
+                &gt; h1&lt;/span&gt; ha una specificità maggiore di &lt;span class="code-snippet"&gt;article h1&lt;/span&gt;.&lt;/p&gt;
+        &lt;p&gt;Prova a modificare i &lt;a href="#"&gt;link in questa sezione&lt;/a&gt; per vedere gli effetti!&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="content challenge secret-container"&gt;
+        &lt;h2&gt;Sfida Finale&lt;/h2&gt;
+        &lt;p&gt;Ora che hai imparato le basi, è tempo di una &lt;span class="important"&gt;sfida&lt;/span&gt;!&lt;/p&gt;
+        &lt;div class="secret-message"&gt;YOU SHALL NOT PASS&lt;/div&gt;
+        &lt;p&gt;Cerca attentamente in questa sezione... c'è qualcosa di nascosto che puoi rivelare solo modificando la regola CSS giusta!&lt;/p&gt;
+        &lt;p&gt;Suggerimento: guarda l'ESERCIZIO-4 nelle istruzioni CSS e modifica il colore del testo della classe indicata.&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/article&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;Link utili: &lt;a href="#"&gt;privacy&lt;/a&gt; &middot; &lt;a href="#"&gt;note legali&lt;/a&gt;&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+        <h4>CSS</h4>
+        <pre><code>/* === Regole base (candidati alla cascata) === */
+:root {
+    --brand: #2563eb;
+    --neutral: #475569;
+}
+
+nav {
+    font-family: system-ui, sans-serif;
+
+    a {
+        color: var(--brand);
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+/* === Stili per le sezioni multiple === */
+.content-section {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.intro {
+    background-color: #f0f8ff;
+}
+
+.tutorial {
+    background-color: #f5f5dc;
+}
+
+.examples {
+    background-color: #f0fff0;
+}
+
+.challenge {
+    background-color: #fff5ee;
+}
+
+/* Stili per elementi specifici */
+.highlight {
+    font-weight: bold;
+    color: #d2691e;
+}
+
+.code-snippet {
+    font-family: monospace;
+    background: #f4f4f4;
+    padding: 2px 4px;
+}
+
+.important {
+    color: #dc143c;
+    text-decoration: underline;
+}
+
+/* MESSAGGIO SEGRETO - Non modificare queste regole! */
+.secret-container {
+    position: relative;
+    background-color: #fff5ee;
+}
+
+.secret-message {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #fff5ee;
+    background-color: #fff5ee;
+    padding: 5px;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+/* === Area per i tuoi esperimenti durante gli esercizi === */
+
+/* ESERCIZIO-1: Aggiungi qui una regola più specifica, che vinca sulle tre regole di seguito,
+   che modifichi il colore del titolo principale dentro <article class="post featured"> */
+
+h1 {
+  color: var(--neutral);
+}
+
+article h1 {
+  color: teal;
+}
+
+.post > h1 {
+  color: rebeccapurple;
+}
+
+
+/* ESERCIZIO-2: */
+
+/* Quale regola ha la precedenza? e perché */
+
+.content a {
+  color: crimson;
+}
+
+.content p a {
+  color: darkorange;
+}
+
+/* Risolvi il conflitto dei link nella prima sezione aggiungendo una
+   regola che renda i link del primo paragrafo blu scuro */
+
+/* === Ordine nella cascata === */
+footer a {
+  color: gray;
+}
+
+/* ESERCIZIO-3: Aggiungi più sotto un'altra regola equivalente che modifichi
+   il colore dei link nel footer in verde scuro. */
+
+/* ESERCIZIO-4: Trova il messaggio segreto nascosto nella sezione "Challenge".
+   Per svelarlo, devi modificare SOLO il colore del testo della classe corretta.*/
+
+/* ESERCIZIO bonus: segui questi esercizi:
+- https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Styling_a_bio_page
+- https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Test_your_skills/Selectors */</code></pre>
+      </div>
+      <h2>Soluzione</h2>
+      <p>La soluzione per questo esercizio è disponibile su CodePen:</p>
+      <a href="https://codepen.io/gspinaci/pen/gOjLgLg" class="btn" target="_blank">Soluzione Esercizio</a>
+    </div>
+  </body>
+</html>
