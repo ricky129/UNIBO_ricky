@@ -1,5 +1,13 @@
+/*
+ * Questo programma scambia il valore di due variabili intere
+ * utilizzando i puntatori.
+ */
 #include <stdio.h>
 
+/*
+ * La funzione swap prende in input due puntatori a interi e
+ * scambia i valori a cui puntano.
+ */
 void swap(int *a, int *b) {
   int tmp = *a;
   *a = *b;

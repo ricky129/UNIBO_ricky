@@ -1,3 +1,25 @@
+/*
+ * Questo file contiene uno pseudocodice per un problema di
+ * sincronizzazione tra processi.
+ *
+ * L'idea è di avere N processi che eseguono un ciclo infinito.
+ * Ogni processo deve entrare in una sezione critica, elaborare
+ * per 3 secondi e poi uscire.
+ *
+ * Le variabili globali sono:
+ * - wcount: contatore dei processi in attesa di entrare nella
+ *   sezione critica.
+ * - waiting1: non utilizzato in questo pseudocodice.
+ * - processing: contatore dei processi attualmente nella sezione
+ *   critica.
+ * - mutex: semaforo per la mutua esclusione nell'accesso alle
+ *   variabili condivise.
+ * - waiting: semaforo per bloccare i processi in attesa.
+ *
+ * La funzione enter() gestisce l'ingresso nella sezione critica.
+ * Un processo può entrare solo se ci sono almeno 3 processi in
+ * attesa e nessun processo è attualmente in elaborazione.
+ */
 proc Pn;
 
 int main () {
