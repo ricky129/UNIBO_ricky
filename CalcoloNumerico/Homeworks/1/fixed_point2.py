@@ -1,0 +1,30 @@
+import numpy as np
+from matplotlib import pyplot as plt
+from numpy import cos
+
+
+def f_1(x): return np.log(x + 1) - x
+def g_1(x): return np.log(x + 1)
+
+g=g_1
+a=?
+b=?
+x=np.linspace(a,b)
+iterations=10
+
+# Inizia da sinistra
+
+x_k=a
+plt.figure()
+plt.title ("iterazioni di punto fisso")
+plt.plot(x,x,'g')
+plt.plot(x,g(x),'r')
+for k in range(iterations):
+     g_x_k=g(x_k)
+     plt.plot([x_k,x_k], [x_k,g(x_k)],'b')
+     x_k_plus_1=g(x_k)
+     # collega il nuovo x_k sulla retta y=x
+     plt.plot([x_k,g(x_k)],[x_k_plus_1,x_k_plus_1],'b')
+     x_k=x_k_plus_1
+     print(f"x_{k+1}={x_k_plus_1}")
+plt.show()

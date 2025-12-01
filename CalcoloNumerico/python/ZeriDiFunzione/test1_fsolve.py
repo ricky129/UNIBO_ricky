@@ -4,7 +4,7 @@ f=lambda x: np.cos(x)-x
 r=optimize.fsolve(f,-2)
 print("r=",r)
 
-#verify that the solution is a root
+# verifica che la soluzione sia una radice
 result=f(r)
 print("result=",result)
 

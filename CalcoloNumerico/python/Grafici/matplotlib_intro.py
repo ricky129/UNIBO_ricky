@@ -1,5 +1,5 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 a = 0
 b = 2 * np.pi
@@ -7,6 +7,7 @@ N = 50
 
 x = np.linspace(a, b, N)  # vettore equispaziato tra a e b compresi
 y = np.sin(x)  # stesso numero di elementi di x e come elementi sin(x)
+
 
 # Visualizzazione
 plt.plot(x, y)

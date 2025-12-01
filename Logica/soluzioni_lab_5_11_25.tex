@@ -1,0 +1,226 @@
+\documentclass{article}
+\usepackage{bussproofs}
+\usepackage{ifthen}
+\usepackage{lscape}
+\usepackage{graphicx}
+
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[a4paper,top=2cm,bottom=2cm,left=0cm,right=0cm,marginparwidth=1.75cm]{geometry}
+
+\newenvironment{scaledprooftree}[1]
+  {\gdef\scalefactor{#1}\begin{center}\proofSkipAmount \leavevmode}%
+  {\scalebox{\scalefactor}{\DisplayProof}\proofSkipAmount \end{center} }
+
+
+
+\title{Laboratorio di deduzione naturale}
+\begin{document}
+\date{23 Ottobre 2024}
+\maketitle
+
+\section*{\qquad Esercizio 1: {$ A \vdash   B\to A $} }
+\begin{scaledprooftree}{1.5} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.4 cm}
+
+                \AxiomC{$ A $}
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ B\to A $} 
+\end{scaledprooftree}
+
+\hfill
+
+\section*{\qquad Esercizio 2: {$ B \vdash   A\to A $} }
+\begin{scaledprooftree}{1.5} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.4 cm}
+
+                \AxiomC{$ [A] $}
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ A\to A $} 
+\end{scaledprooftree}
+
+\hfill
+
+\section*{\qquad Esercizio 3: {$ A\to A \vdash   A\to A $} }
+\begin{scaledprooftree}{1.5} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.4 cm}
+
+                
+                \AxiomC{$ A\to A $}
+                \AxiomC{$ [A] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ A $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ A\to A $} 
+\end{scaledprooftree}
+
+\hfill
+
+\section*{\qquad Esercizio 4: {$ A \vdash   A\vee A $} }
+\begin{scaledprooftree}{1.5} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.4 cm}
+
+                \AxiomC{$ A $}
+                \RightLabel{$ \wedge _{i_L} $} 
+                \UnaryInfC{$ A\vee A $} 
+\end{scaledprooftree}
+
+\hfill
+
+\section*{\qquad Esercizio 5: {$  \vdash   (A\to B\to C)\to (A\to B)\to A\to C $} }
+\begin{scaledprooftree}{1.2} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.4 cm}
+
+                
+                
+                
+                
+                \AxiomC{$ [A\to B\to C] $}
+                \AxiomC{$ [A] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ B\to C $} 
+                
+                \AxiomC{$ [A\to B] $}
+                \AxiomC{$ [A] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ B $} 
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ C $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ A\to C $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ (A\to B)\to A\to C $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ (A\to B\to C)\to (A\to B)\to A\to C $} 
+\end{scaledprooftree}
+
+\newpage
+
+
+\section*{\qquad Esercizio 6: {$ E, A\wedge B\to C\vee D \vdash   ((C\to D)\to B\to A\to D)\wedge E $} }
+\begin{scaledprooftree}{1.2} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.4 cm}  
+                \AxiomC{$ A\wedge B\to C\vee D $}
+                
+                \AxiomC{$ [A] $}
+                \AxiomC{$ [B] $}
+                \RightLabel{$ \wedge _i $} 
+                \BinaryInfC{$ A\wedge B $} 
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ C\vee D $} 
+                
+                \AxiomC{$ [C\to D] $}
+                \AxiomC{$ [C] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ D $} 
+                \AxiomC{$ [D] $}
+                \RightLabel{$ \vee _e $} 
+                \TrinaryInfC{$ D $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ A\to D $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ B\to A\to D $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ (C\to D)\to B\to A\to D $} 
+                \AxiomC{$ E $}
+                \RightLabel{$ \wedge _i $} 
+                \BinaryInfC{$ ((C\to D)\to B\to A\to D)\wedge E $} 
+\end{scaledprooftree}
+
+\hfill
+
+\section*{\qquad lab1 ex7: {$ A, (B\to C\vee D)\wedge (C\to \neg A\vee D) \vdash   (A\to B)\to D $} }
+\begin{scaledprooftree}{.9} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.4 cm}
+
+                
+                \AxiomC{$ (B\to C\vee D)\wedge (C\to \neg A\vee D) $}
+                
+                
+                \AxiomC{$ [B\to C\vee D] $}
+                
+                \AxiomC{$ [A\to B] $}
+                \AxiomC{$ A $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ B $} 
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ C\vee D $} 
+                
+                
+                \AxiomC{$ [C\to \neg A\vee D] $}
+                \AxiomC{$ [C] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ \neg A\vee D $} 
+                
+                
+                \AxiomC{$ [\neg A] $}
+                \AxiomC{$ A $}
+                \RightLabel{$ \neg _e $} 
+                \BinaryInfC{$ \bot  $} 
+                \RightLabel{$ \bot _e $} 
+                \UnaryInfC{$ D $} 
+                \AxiomC{$ [D] $}
+                \RightLabel{$ \vee _e $} 
+                \TrinaryInfC{$ D $} 
+                \AxiomC{$ [D] $}
+                \RightLabel{$ \vee _e $} 
+                \TrinaryInfC{$ D $} 
+                \RightLabel{$ \wedge _e $} 
+                \BinaryInfC{$ D $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ (A\to B)\to D $} 
+\end{scaledprooftree}
+
+\hfill
+
+\section*{\qquad Esercizio 8: {$ A\to D\vee B, D\to C\to \bot , B\wedge C\to E \vdash   A\wedge C\to E $} }
+\begin{scaledprooftree}{1.2} %set scaling factor
+  \def\defaultHypSeparation{\hskip 0.2 cm}
+
+                
+                \AxiomC{$ [A\wedge C] $}
+                
+                
+                \AxiomC{$ A\to D\vee B $}
+                \AxiomC{$ [A] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ D\vee B $} 
+                
+                
+                
+                \AxiomC{$ D\to C\to \bot  $}
+                \AxiomC{$ [D] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ C\to \bot  $} 
+                \AxiomC{$ [C] $}
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ \bot  $} 
+                \RightLabel{$ \bot _e $} 
+                \UnaryInfC{$ E $} 
+                
+                \AxiomC{$ B\wedge C\to E $}
+                
+                \AxiomC{$ [B] $}
+                \AxiomC{$ [C] $}
+                \RightLabel{$ \wedge _i $} 
+                \BinaryInfC{$ B\wedge C $} 
+                \RightLabel{$ \to _e $} 
+                \BinaryInfC{$ E $} 
+                \RightLabel{$ \vee _e $} 
+                \TrinaryInfC{$ E $} 
+                \RightLabel{$ \wedge _e $} 
+                \BinaryInfC{$ E $} 
+                \RightLabel{$ \to _i $} 
+                \UnaryInfC{$ A\wedge C\to E $} 
+\end{scaledprooftree}
+
+
+
+
+
+
+
+
+
+\end{document}
