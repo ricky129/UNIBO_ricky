@@ -1,11 +1,10 @@
 import numpy as np
-from numpy.fft import fftn, fftshift, ifftn
+from numpy.fft import fftshift, fftn, ifftn
 
 
 class Operator:
     r"""
-    The main class of the library. It defines the abstract
-    Operator that will be subclassed for any specific case.
+    The main class of the library. It defines the abstract Operator that will be subclassed for any specific case.
     """
 
     def __call__(self, x):
@@ -25,10 +24,8 @@ class Operator:
 class ConvolutionOperator(Operator):
     def __init__(self, kernel):
         r"""
-        Represent the action of a convolution matrix A.
-        A is obtained by a convolution operator K of
-        dimension k x k and variance sigma, applied to an
-        image x of shape n x n.
+        Represent the action of a convolution matrix A. A is obtained by a convolution operator K
+        of dimension k x k and variance sigma, applied to an image x of shape n x n.
         """
         super().__init__()
         self.kernel = kernel
@@ -36,8 +33,7 @@ class ConvolutionOperator(Operator):
 
     def pad_kernel(self, kernel, target_shape):
         """
-        Pad a PSF of shape k x k and returns a psf of
-        dimension n x n, ready to be applied to x.
+        Pad a PSF of shape k x k and returns a psf of dimension n x n, ready to be applied to x.
         """
         K_full = np.zeros(target_shape)
         K_full[
@@ -72,8 +68,7 @@ class ConvolutionOperator(Operator):
 
 class Identity(Operator):
     r"""
-    Defines the Identity operator (i.e. an operator that
-    does not affect the input data).
+    Defines the Identity operator (i.e. an operator that does not affect the input data).
     """
 
     def __init__(self, *args, **kwargs):
@@ -120,8 +115,7 @@ class GradientTranspose(Operator):
 
 class TikhonovOperator(Operator):
     """
-    Given matrices A and L, returns the operator that acts
-    like [A; L], concatenated vertically.
+    Given matrices A and L, returns the operator that acts like [A; L], concatenated vertically.
     """
 
     def __init__(self, A, L, lmbda):

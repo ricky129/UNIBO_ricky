@@ -4,22 +4,16 @@ from skimage.metrics import structural_similarity
 
 def gaussian1d_kernel(k, sigma):
     """
-    Creates 1-dimensional gaussian kernel with kernel size
-    'k' and a variance of 'sigma'
+    Creates 1-dimensional gaussian kernel with kernel size 'k' and a variance of 'sigma'
     """
     ax = np.linspace(-(k - 1) / 2.0, (k - 1) / 2.0, k)
-    # np.exp = funzione che ottengo con e^(- x^2/e) con x
-    # \in [-1,1], funzione a campana.
     kernel = np.exp(-0.5 * np.square(ax) / np.square(sigma))
     return kernel / np.sum(kernel)
 
-# k = dimensione del kernel, sigma =
-# dimensione della sfocatura
-def gaussian2d_kernel(k: int, sigma: float) -> np.ndarray | None:   # il kernel gaussiano 2d
-                                    #serve per la deblurring
+
+def gaussian2d_kernel(k, sigma):
     """
-    Creates 2-dimensional gaussian kernel with kernel size
-    'k' and a variance of 'sigma'.
+    Creates 2-dimensional gaussian kernel with kernel size 'k' and a variance of 'sigma'.
 
     NOTE: k MUST be odd.
     """
@@ -52,9 +46,7 @@ def motion_blur_kernel(k):
 
 def gaussian_noise(y, noise_level):
     r"""
-    Samples and returns a realization of Gaussian noise with
-    the same shape of y, with norm equal to noise_level
-    * || y ||_2.
+    Samples and returns a realization of Gaussian noise with the same shape of y, with norm equal to noise_level * || y ||_2.
     """
     # Sample noise
     e = np.random.normal(loc=0, scale=1, size=y.shape)
