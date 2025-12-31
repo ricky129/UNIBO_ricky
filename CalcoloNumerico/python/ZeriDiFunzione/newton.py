@@ -1,4 +1,5 @@
-from numpy import cos,sin
+from numpy import cos, sin
+
 
 # Definisci la funzione e la sua derivata
 def f(x):
@@ -8,8 +9,8 @@ def Df(x):
     return 1.+sin(x) # Derivata corretta (1 - (-sin(x)))
 
 def newton(f,Df,x0,errorTol,errorTol2,maxIter=20):
-    
-    x=x0 
+
+    x=x0
     errorestimate=1
     functionestimate=1
     k=0

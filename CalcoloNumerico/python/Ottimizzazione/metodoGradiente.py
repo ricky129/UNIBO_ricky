@@ -1,15 +1,18 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+
+rho = 0.5  # fattore di riduzione del passo nel backtracking
 
 # riduce il passo se è troppo grande per raggiungere il minimo f(x_k - alpha * grad(f(x_k))) < f(x_k) + beta * alpha * grad(f(x_k))^2
 def backtracking (f, df, x):
   alpha = 1
-  while f(x+alpha*df(x)) > f(x) + 0.25*alpha*np.linalg.norm(df(x)):
+  while f(x-alpha*df(x)) > f(x) + 0.25*alpha*np.linalg.norm(df(x)):
     alpha = rho*alpha
   return alpha
 
 def GD(f, df, x0, alpha, maxit, x_true):
   k = 0
+  x = x0  # initialize x to avoid possibly unbound variable
   errore = np.zeros((maxit,)) # crea un numpy array di dimensioni date dalla tupla, in questo caso un vettore colonna
   fun = np.zeros((maxit,))
   grad = np.zeros((maxit,))
