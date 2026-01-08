@@ -35,4 +35,4 @@ def plot_function(func, a: float, b: float, N=50, title=None, xlabel='x', ylabel
     plt.ylabel(ylabel)
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.show()
+    # plt.show()
