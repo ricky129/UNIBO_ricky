@@ -111,7 +111,9 @@ ax = axes[0]
 colors = plt.cm.RdYlGn_r(np.linspace(0.2, 0.8, len(feature_names_plot)))
 bars = ax.barh(feature_names_plot, r2_drops, color=colors)
 ax.set_xlabel("Calo di R² quando feature è eliminata")
-ax.set_title("Feature Importance (LinearRegression)\n(Calo R² = Importanza della feature)")
+ax.set_title(
+    "Feature Importance (LinearRegression)\n(Calo R² = Importanza della feature)"
+)
 ax.grid(True, alpha=0.3, axis="x")
 
 for i, (bar, val) in enumerate(zip(bars, r2_drops)):
@@ -162,7 +164,6 @@ least_important = feature_importance_sorted[-1]["feature"]
 
 print(
     f"""
-
  RISULTATI REGRESSIONE LINEARE MULTIPLA (sklearn):
 
   Modello completo (tutte le features):
@@ -182,4 +183,6 @@ print(
     (rimuoverla abbassa R² di {feature_importance_sorted[0]['r2_drop']:.4f})
 
   - {least_important} è la FEATURE MENO IMPORTANTE
-    (rimuoverla abbassa R² solo di {feature_importance_sorted[3]['r2_drop']:.4f}))
+    (rimuoverla abbassa R² solo di {feature_importance_sorted[3]['r2_drop']:.4f})
+"""
+)

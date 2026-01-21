@@ -3,17 +3,9 @@ import os
 import matplotlib.pyplot as plt
 from PIL import Image
 
-plt.rcParams.update({'font.size': 10})
+plt.rcParams.update({"font.size": 10})
 
-try:
-    img = Image.open("Homeworks/4/compress/parrot.jpg").convert("L")
-except FileNotFoundError:
-    print("Errore: 'parrot.jpg' non trovata.")
-    exit(1)
-
-A = np.array(img, dtype=np.float32)
-del img
-
+A = np.array(Image.open("parrot.jpg").convert("L"), dtype=np.float32) / 255.0
 print(f"Dimensioni immagine: {A.shape}")
 m, n = A.shape
 
@@ -69,35 +61,36 @@ axes[0].axis("off")
 
 for idx, p in enumerate(p_values):
     if p in A_p_dict:
-        axes[idx+1].imshow(A_p_dict[p], cmap="gray")
-        axes[idx+1].set_title(f"p={p}\nErr={errors_dict[p]:.4f}")
-        axes[idx+1].axis("off")
+        axes[idx + 1].imshow(A_p_dict[p], cmap="gray")
+        axes[idx + 1].set_title(f"p={p}\nErr={errors_dict[p]:.4f}")
+        axes[idx + 1].axis("off")
 
 plt.tight_layout()
 
 fig_plots, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
 
-ax1.plot(p_range, errors_all, 'b-', linewidth=2, label='Errore Relativo (Norma 2)')
-ax1.scatter(p_values, [errors_dict[p] for p in p_values], color='red', zorder=5)
+ax1.plot(p_range, errors_all, "b-", linewidth=2, label="Errore Relativo (Norma 2)")
+ax1.scatter(p_values, [errors_dict[p] for p in p_values], color="red", zorder=5)
 for p in p_values:
-    ax1.annotate(f"p={p}", (p, errors_dict[p]), xytext=(5, 5), textcoords='offset points')
+    ax1.annotate(
+        f"p={p}", (p, errors_dict[p]), xytext=(5, 5), textcoords="offset points"
+    )
 
-ax1.set_xlabel('p (valori singolari mantenuti)')
-ax1.set_ylabel(r'$\|A - A_p\|_2 / \|A\|_2$')
-ax1.set_title('Errore Relativo vs p')
+ax1.set_xlabel("p (valori singolari mantenuti)")
+ax1.set_ylabel(r"$\|A - A_p\|_2 / \|A\|_2$")
+ax1.set_title("Errore Relativo vs p")
 ax1.grid(True, which="both", ls="-", alpha=0.5)
-ax1.set_yscale('log')
+ax1.set_yscale("log")
 ax1.legend()
 
-ax2.plot(p_range, compressions_all, 'g-', linewidth=2, label='Fattore Compressione')
-ax2.scatter(p_values, [compressions_dict[p] for p in p_values], color='red', zorder=5)
+ax2.plot(p_range, compressions_all, "g-", linewidth=2, label="Fattore Compressione")
+ax2.scatter(p_values, [compressions_dict[p] for p in p_values], color="red", zorder=5)
 
-ax2.set_xlabel('p')
-ax2.set_ylabel(r'$c_p = \frac{1}{p}\min(m,n) - 1$')
-ax2.set_title('Fattore di Compressione vs p')
+ax2.set_xlabel("p")
+ax2.set_ylabel(r"$c_p = \frac{1}{p}\min(m,n) - 1$")
+ax2.set_title("Fattore di Compressione vs p")
 ax2.grid(True, which="both", ls="-", alpha=0.5)
 ax2.legend()
 
 plt.tight_layout()
-
-print("\nGenerazione grafici completata.")
+plt.show()

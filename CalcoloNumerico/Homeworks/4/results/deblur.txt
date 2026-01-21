@@ -1,0 +1,32 @@
+Analisi Scenario: Scenario Base (Rumore: 0.05, Sigma: 3.5)
+  Calcolo soluzione Naive...
+  Calcolo soluzioni Tikhonov (Ricerca su Griglia)...
+  Calcolo soluzione TV (Ricerca su Griglia - potrebbe richiedere tempo)...
+
+Analisi Scenario: Rumore Basso / PSF Piccola (Rumore: 0.02, Sigma: 1.5)
+  Calcolo soluzione Naive...
+  Calcolo soluzioni Tikhonov (Ricerca su Griglia)...
+  Calcolo soluzione TV (Ricerca su Griglia - potrebbe richiedere tempo)...
+
+Analisi Scenario: Rumore Alto / PSF Grande (Rumore: 0.1, Sigma: 5.0)
+  Calcolo soluzione Naive...
+  Calcolo soluzioni Tikhonov (Ricerca su Griglia)...
+  Calcolo soluzione TV (Ricerca su Griglia - potrebbe richiedere tempo)...
+
+================================================================================
+RIEPILOGO FINALE DEI RISULTATI
+================================================================================
+                  Scenario      Metodo       ER      PSNR     SSIM   lambda
+      Base (N=0.05, S=3.5)       Naive 2.477322 -4.217530 0.011700      NaN
+      Base (N=0.05, S=3.5) Tikhonov_DP 0.169817 19.062502 0.428955 0.011721
+      Base (N=0.05, S=3.5) Tikhonov_GT 0.169660 19.070523 0.440363 0.016238
+      Base (N=0.05, S=3.5)       TV_GT 0.165022 19.311301 0.496075 0.000100
+Rumore Basso / PSF Piccola       Naive 0.766204  5.975226 0.102762      NaN
+Rumore Basso / PSF Piccola Tikhonov_DP 0.113234 22.582592 0.695877 0.004894
+Rumore Basso / PSF Piccola Tikhonov_GT 0.112178 22.664001 0.709076 0.006158
+Rumore Basso / PSF Piccola       TV_GT 0.108820 22.927942 0.770547 0.000100
+  Rumore Alto / PSF Grande       Naive 4.685153 -9.752356 0.002168      NaN
+  Rumore Alto / PSF Grande Tikhonov_DP 0.198092 17.724772 0.314612 0.028072
+  Rumore Alto / PSF Grande Tikhonov_GT 0.199342 17.670150 0.293613 0.016238
+  Rumore Alto / PSF Grande       TV_GT 0.188987 18.133478 0.395915 0.005179
+================================================================================

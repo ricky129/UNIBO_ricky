@@ -60,10 +60,6 @@ if __name__ == "__main__":
     all_errors, all_values, all_grads, solutions = [], [], [], []
     summary_data = []
 
-    print(
-        "Dato che la funzione converge per tutti i valori di alpha dati, proviamo con un valore troppo grande per cui non convergerà."
-    )
-
     for alpha_init in alpha_values:
         print(f"\n--- Esecuzione con alpha_init = {alpha_init} ---")
         bt_flag = False if alpha_init == 0.5 else use_backtracking
@@ -166,3 +162,4 @@ if __name__ == "__main__":
     ax_contour.legend(fontsize="x-small", loc="upper left")
 
     plt.tight_layout()
+plt.show()
