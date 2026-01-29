@@ -1,12 +1,13 @@
-from ProblemiInversi import operators, utilities, solvers
-import numpy as np
-from PIL import Image
-import matplotlib.pyplot as plt
-import os
 import concurrent.futures
+import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from PIL import Image
+from ProblemiInversi import operators, solvers, utilities
 from skimage.metrics import peak_signal_noise_ratio as psnr
 from skimage.metrics import structural_similarity as ssim
-import pandas as pd
 
 SEARCH_KMAX = 40
 FINAL_KMAX = 150
@@ -202,7 +203,9 @@ def run_analysis(x, kernel_k, kernel_sigma, noise_level, label, do_plots=True):
         ax_dp_g = fig.add_subplot(gs[1, 2])
         ax_dp_g.loglog(sorted_lambdas_dp, residuals, "g-o", label="Residuo")
         ax_dp_g.axhline(target_residual, color="r", linestyle="--", label="Target")
-        ax_dp_g.scatter([lambda_DP], [residuals[idx_dp]], c="orange", s=100, label="Scelto")
+        ax_dp_g.scatter(
+            [lambda_DP], [residuals[idx_dp]], c="orange", s=100, label="Scelto"
+        )
         ax_dp_g.set_title(r"Ricerca $\lambda$ Tikhonov (DP)")
         ax_dp_g.set_xlabel(r"$\lambda$")
         ax_dp_g.set_ylabel("Residuo")
@@ -211,7 +214,9 @@ def run_analysis(x, kernel_k, kernel_sigma, noise_level, label, do_plots=True):
 
         ax_tv_g = fig.add_subplot(gs[1, 3])
         ax_tv_g.loglog(sorted_lambdas_tv, errors_abs_tv, "m-o", label="Errore")
-        ax_tv_g.scatter([lambda_TV_GT], [min(errors_abs_tv)], c="r", s=100, label="Minimo")
+        ax_tv_g.scatter(
+            [lambda_TV_GT], [min(errors_abs_tv)], c="r", s=100, label="Minimo"
+        )
         ax_tv_g.set_title(r"Ricerca $\lambda$ TV (GT)")
         ax_tv_g.set_xlabel(r"$\lambda$")
         ax_tv_g.set_ylabel("Errore Assoluto")

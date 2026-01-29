@@ -2,21 +2,22 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-def f(x):
 
+def f(x):
     return (1 - x[0]) ** 2 + 100 * (x[1] - x[0] ** 2) ** 2
 
-def df(x):
 
+def df(x):
     df_dx1 = -2 * (1 - x[0]) - 400 * x[0] * (x[1] - x[0] ** 2)
     df_dx2 = 200 * (x[1] - x[0] ** 2)
     return np.array([df_dx1, df_dx2])
 
-def backtracking(f, df, x, alpha, rho, c):
 
+def backtracking(f, df, x, alpha, rho, c):
     while f(x - alpha * df(x)) > f(x) - c * alpha * np.linalg.norm(df(x)) ** 2:
         alpha *= rho
     return alpha
+
 
 def GD(f, df, x0, x_true, alpha_init, rho, c, maxit, tolf, tolx, use_backtracking):
     k = 0
@@ -49,6 +50,7 @@ def GD(f, df, x0, x_true, alpha_init, rho, c, maxit, tolf, tolx, use_backtrackin
         x = x_new
         k += 1
     return x, np.array(rel_err), np.array(obj_val), np.array(grad_norm)
+
 
 if __name__ == "__main__":
     x0 = np.array([0.0, 0.0])
@@ -162,4 +164,4 @@ if __name__ == "__main__":
     ax_contour.legend(fontsize="x-small", loc="upper left")
 
     plt.tight_layout()
-plt.show()
+    plt.show()

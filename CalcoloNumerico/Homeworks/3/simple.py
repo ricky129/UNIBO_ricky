@@ -1,9 +1,8 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 
-# --- FUNZIONI DI SUPPORTO ---
 def f(x, alpha):
     d = alpha.shape[0] - 1
     y = np.zeros_like(x)
@@ -20,7 +19,6 @@ def residuo(X, y, alpha):
     return np.linalg.norm(X @ alpha - y) ** 2
 
 
-# Funzione suggerita dal notebook del prof
 def risolvi_svd(x, y, d):
     X = vandermonde(x, d)
     U, s, VT = np.linalg.svd(X, full_matrices=False)
@@ -30,13 +28,10 @@ def risolvi_svd(x, y, d):
     return alpha_svd, residuo(X, y, alpha_svd)
 
 
-# ==========================================
-# 1. PROBLEMA TEST (Dati Sintetici)
-# ==========================================
 print("--- ESECUZIONE PROBLEMA TEST ---")
 d_vero = 3
 alpha_vero = np.ones(d_vero + 1)
-n_test = 15  # Usiamo meno punti per evidenziare meglio l'overfitting
+n_test = 15
 sigma = 0.1
 
 print(f"Generazione di {n_test} punti con rumore gaussiano (sigma={sigma})...")
@@ -45,14 +40,10 @@ print(f"Polinomio vero di grado {d_vero} con coefficienti: {alpha_vero}")
 x_test = np.linspace(0, 1, n_test)
 y_test = f(x_test, alpha_vero) + np.random.normal(0, sigma, n_test)
 
-# Testiamo i gradi richiesti dal PDF
-alpha_under, res_under = risolvi_svd(x_test, y_test, 1)  # Grado 1: Underfit
-alpha_ottimo, res_ottimo = risolvi_svd(x_test, y_test, 3)  # Grado 3: Corretto
-alpha_over, res_over = risolvi_svd(
-    x_test, y_test, 14
-)  # Grado 14: Overfit (interpolazione)
+alpha_under, res_under = risolvi_svd(x_test, y_test, 1)
+alpha_ottimo, res_ottimo = risolvi_svd(x_test, y_test, 3)
+alpha_over, res_over = risolvi_svd(x_test, y_test, 14)
 
-# Calcolo errore relativo per il caso ottimo
 err_relativo = np.linalg.norm(alpha_ottimo - alpha_vero) / np.linalg.norm(alpha_vero)
 
 print(f"\nRisultati Regressione:")
@@ -62,7 +53,6 @@ print(
 )
 print(f"  - Grado 14 (Overfit): Residuo = {res_over:.2e} (tende a zero)")
 
-# Plot del Problema Test
 xx = np.linspace(0, 1, 100)
 plt.figure(figsize=(10, 6))
 plt.scatter(x_test, y_test, color="red", label="Dati rumorosi")
@@ -74,15 +64,11 @@ plt.legend()
 plt.grid(True)
 plt.show()
 
-# ==========================================
-# 2. ANALISI DATASET REALE (Salary)
-# ==========================================
 print("\n--- ANALISI DATASET KAGGLE ---")
 data = pd.read_csv("Salary_dataset.csv")
 x = data["YearsExperience"].values
 y = data["Salary"].values
 
-# Normalizzazione (Importante per Vandermonde)
 x_norm = (x - x.min()) / (x.max() - x.min())
 
 gradi = [1, 2, 3, 4, 5]
@@ -91,7 +77,6 @@ axs = axs.flatten()
 residui = []
 
 for idx, d_modello in enumerate(gradi):
-    # Uso della funzione pulita
     alpha_svd, res_finale = risolvi_svd(x_norm, y, d_modello)
     residui.append(res_finale)
 
@@ -104,7 +89,6 @@ for idx, d_modello in enumerate(gradi):
     ax.set_title(f"Grado {d_modello} | Res: {res_finale:.2e}")
     ax.grid(True, alpha=0.3)
 
-# Plot dei residui nell'ultimo riquadro
 axs[5].plot(gradi, residui, "bo-", linewidth=2)
 axs[5].set_title("Andamento del Residuo")
 axs[5].set_xticks(gradi)

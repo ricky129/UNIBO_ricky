@@ -13,7 +13,6 @@ def df(x):
     return A.T @ (A @ x - b)
 
 def backtracking(f, df, x, alpha, rho, c):
-
     while f(x - alpha * df(x)) > f(x) - c * alpha * np.linalg.norm(df(x)) ** 2:
         alpha *= rho
     return alpha
@@ -144,3 +143,7 @@ if __name__ == "__main__":
         ax.legend(fontsize="small", loc="upper right")
 
     plt.tight_layout()
+    plt.show()
+```
+
+Continuo con f.py:

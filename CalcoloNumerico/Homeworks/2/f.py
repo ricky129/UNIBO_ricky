@@ -2,32 +2,33 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-def f(x):
 
+def f(x):
     if np.any(x <= 0):
         return np.inf
     n = len(x)
-    term1 = np.sum((x - np.arange(1, n+1))**2)
+    term1 = np.sum((x - np.arange(1, n + 1)) ** 2)
     term2 = np.sum(np.log(x))
     return term1 - term2
 
-def df(x):
 
+def df(x):
     if np.any(x == 0):
         return np.full_like(x, np.inf)
     n = len(x)
-    return 2*(x - np.arange(1, n+1)) - 1/x
+    return 2 * (x - np.arange(1, n + 1)) - 1 / x
+
 
 def x_optimal(n):
-
-    i = np.arange(1, n+1)
+    i = np.arange(1, n + 1)
     return (i + np.sqrt(i**2 + 2)) / 2
 
-def backtracking(f, df, x, alpha, rho, c):
 
+def backtracking(f, df, x, alpha, rho, c):
     while f(x - alpha * df(x)) > f(x) - c * alpha * np.linalg.norm(df(x)) ** 2:
         alpha *= rho
     return alpha
+
 
 def GD(f, df, x0, x_true, alpha_init, rho, c, maxit, tolf, tolx, use_backtracking):
     k = 0
@@ -36,7 +37,9 @@ def GD(f, df, x0, x_true, alpha_init, rho, c, maxit, tolf, tolx, use_backtrackin
     while k < maxit:
         grad = df(x)
         if not np.all(np.isfinite(grad)) or np.linalg.norm(grad) > 1e10:
-            print(f"Divergenza rilevata all'iterazione {k}. Interruzione per overflow o dominio invalido.")
+            print(
+                f"Divergenza rilevata all'iterazione {k}. Interruzione per overflow o dominio invalido."
+            )
             break
 
         norm_grad = np.linalg.norm(grad)
@@ -61,6 +64,7 @@ def GD(f, df, x0, x_true, alpha_init, rho, c, maxit, tolf, tolx, use_backtrackin
         k += 1
     return x, np.array(rel_err), np.array(obj_val), np.array(grad_norm)
 
+
 if __name__ == "__main__":
     n = 5
     x_true = x_optimal(n)
@@ -74,9 +78,9 @@ if __name__ == "__main__":
     all_errors, all_values, all_grads, solutions = [], [], [], []
     summary_data = []
 
-    print("\n" + "="*60)
+    print("\n" + "=" * 60)
     print("FUNZIONE (f): f(x) = Σ(x_i - i)² - Σln(x_i)")
-    print("="*60)
+    print("=" * 60)
 
     for alpha_init in alpha_values:
         print(f"\n--- Esecuzione con alpha_init = {alpha_init} ---")
@@ -97,11 +101,9 @@ if __name__ == "__main__":
         solutions.append(x_sol)
 
         err_val = errors[-1] if len(errors) > 0 else np.nan
-        summary_data.append(
-            ["Twos", alpha_init, bt_flag, len(errors), err_val]
-        )
+        summary_data.append(["Twos", alpha_init, bt_flag, len(errors), err_val])
 
-    x0_alt = np.arange(1, n+1, dtype=float) + 0.5
+    x0_alt = np.arange(1, n + 1, dtype=float) + 0.5
     print(f"\n--- Esecuzione con x0 alternativo (1.5, 2.5, ...) e alpha = 0.01 ---")
     x_sol_alt, err_alt, val_alt, grad_alt = GD(
         f, df, x0_alt, x_true, 0.01, rho, c, maxit, tolf, tolx, use_backtracking
@@ -118,9 +120,7 @@ if __name__ == "__main__":
     solutions.append(x_sol_alt)
 
     err_val_alt = err_alt[-1] if len(err_alt) > 0 else np.nan
-    summary_data.append(
-        ["NearOpt", 0.01, True, len(err_alt), err_val_alt]
-    )
+    summary_data.append(["NearOpt", 0.01, True, len(err_alt), err_val_alt])
 
     df_results = pd.DataFrame(summary_data)
     df_results.columns = [
@@ -144,7 +144,8 @@ if __name__ == "__main__":
     ]
 
     for i in range(len(all_errors)):
-        if len(all_errors[i]) == 0: continue
+        if len(all_errors[i]) == 0:
+            continue
         axs[0].plot(all_errors[i], "-", label=plot_labels[i], linewidth=1.2)
         axs[1].plot(all_values[i], "-", label=plot_labels[i], linewidth=1.2)
         axs[2].plot(all_grads[i], "-", label=plot_labels[i], linewidth=0.5, alpha=0.7)
@@ -157,3 +158,4 @@ if __name__ == "__main__":
         ax.legend(fontsize="small", loc="upper right")
 
     plt.tight_layout()
+    plt.show()

@@ -1,5 +1,5 @@
 import numpy as np
-from numpy.fft import fftshift, fftn, ifftn
+from numpy.fft import fftn, fftshift, ifftn
 
 
 class Operator:
@@ -48,12 +48,7 @@ class ConvolutionOperator(Operator):
         return K_full
 
     def _matvec(self, x):
-        """
-        1 - Pad the kernel K to match the shape of x
-        2 - Lunch fft_convolve between x and K
-        """
         K_full = self.pad_kernel(self.kernel, x.shape)
-
         return self.fftconvolve(K_full, x)
 
     def _transpose(self):

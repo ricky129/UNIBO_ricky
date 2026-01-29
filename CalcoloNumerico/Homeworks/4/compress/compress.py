@@ -1,6 +1,7 @@
-import numpy as np
 import os
+
 import matplotlib.pyplot as plt
+import numpy as np
 from PIL import Image
 
 plt.rcParams.update({"font.size": 10})
@@ -39,7 +40,7 @@ for p in p_values:
         continue
 
     A_p = U[:, :p] @ np.diag(sigma[:p]) @ Vt[:p, :]
-    A_p_clipped = np.clip(A_p, 0, 255)
+    A_p_clipped = np.clip(A_p, 0, 1)
     A_p_dict[p] = A_p_clipped
 
     idx = p - 1

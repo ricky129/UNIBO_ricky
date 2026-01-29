@@ -1,5 +1,4 @@
 import numpy as np
-
 from ProblemiInversi import operators
 
 
@@ -17,16 +16,13 @@ class TSVD:
     def __init__(self, A):
         self.A = A
 
-        # Compute SVD of A
         self.U, self.s, self.VT = np.linalg.svd(A)
 
     def solve(self, y, k):
-        # Compute truncated matrix Uk, sk, VkT
         Uk = self.U[:, :k]
         sk = self.s[:k]
         VkT = self.VT[:k, :]
 
-        # Compute TSVD solution
         phi = (Uk.T @ y) / sk
         a = phi[:, None] * VkT
         x_sol = np.sum(a, axis=0)
@@ -46,14 +42,11 @@ class Tikhonov:
         self.A = A
 
     def solve(self, y, lmbda, L=None):
-        # If L is None -> L = I
         if L is None:
             L = np.eye(y.shape[0])
 
-        # Compute M = A^T A + lmbda L^T L
         M = self.A.T @ self.A + lmbda * L.T @ L
 
-        # Compute solution to normal equations
         L = np.linalg.cholesky(M)
         z = np.linalg.solve(L, self.A.T @ y)
         x_sol = np.linalg.solve(L.T, z)
@@ -80,13 +73,11 @@ class CGLS:
     def solve(self, y, x0, kmax=100, tolf=1e-6, tolx=1e-6, x_true=None):
         mx, nx = x0.shape
 
-        x = np.zeros((mx, nx))  # Initialize solution image
-        r = y.copy()  # Residual: r = b - A(x)
+        x = np.zeros((mx, nx))
+        r = y.copy()
 
-        # Compute projected residual s = A^T r
         s = self.A.T(r)
 
-        # Apply regularization
         if self.L is not None:
             s -= self.lmbda * self.L.T(self.L(x))
 
@@ -95,18 +86,18 @@ class CGLS:
 
         errors = []
         if x_true is not None:
-             errors.append(np.linalg.norm(x - x_true) / np.linalg.norm(x_true))
+            errors.append(np.linalg.norm(x - x_true) / np.linalg.norm(x_true))
 
         for k in range(kmax):
-            Ap = self.A(p)  # Shape (my, ny)
-            AtAp = self.A.T(Ap)  # Shape (mx, nx)
+            Ap = self.A(p)
+            AtAp = self.A.T(Ap)
             if self.L is not None:
-                Lp = self.L(p)  # Shape (mx, nx)
-                LtLp = self.L.T(Lp)  # Shape (mx, nx)
+                Lp = self.L(p)
+                LtLp = self.L.T(Lp)
 
             q = AtAp
             if self.L is not None:
-                q += self.lmbda * LtLp  # Correctly accumulate terms in (mx, nx) space
+                q += self.lmbda * LtLp
 
             alpha = rho_old / np.sum(p * q)
             x += alpha * p
@@ -158,43 +149,33 @@ class GDTotalVariation:
         tolf (float): tollerance of || grad(f) ||_2
         tolx (float): tollerance of || x_{k+1} - x_k ||_2
         """
-        # Inizializzazione
         k = 0
         obj_val = np.zeros((kmax + 1,))
         grad_norm = np.zeros((kmax + 1,))
 
-        # Ciclo iterativo (uso un ciclo while)
         condizione = True
         while condizione:
-            # Calcolo gradiente
             df = self.grad_f(x0, y, lmbda)
 
-            # Scelta di alpha_k con backtracking
             alpha = self.backtracking(df, x0, y, lmbda, alpha=1)
 
-            # Aggiornamento x_{k+1} = x_k - alpha_k df(x_k)
             x = x0 - alpha * df
 
-            # Salvataggio
             obj_val[k] = self.f(x, y, lmbda)
             grad_norm[k] = np.linalg.norm(df)
 
-            # Check condizioni di arresto
             condizione = (
                 (k < kmax)
                 and (np.linalg.norm(df) > tolf)
                 and (np.linalg.norm(x - x0) > tolx)
             )
 
-            # Se l'algoritmo termina per || x_{k+1} - x_k || < tolx, stampare il warning
             if np.linalg.norm(x - x0) < tolx:
                 print(f"Algoritmo terminato per condizione su tolx.")
 
-            # Preparazione per step successivo
             k = k + 1
             x0 = x
 
-        # Se l'algoritmo si ferma prima di kmax, tagliare i valori inutilizzati delle metriche
         if k < kmax:
             obj_val = obj_val[:k]
             grad_norm = grad_norm[:k]
@@ -218,8 +199,6 @@ class GDTotalVariation:
         return grad_J + lmbda * grad_R
 
     def grad_TV_beta(self, x):
-        # The gradient of smoothed TV is:
-        # - div(Dx / gradient_magnitude(x))
         D_h, D_v = self.D(x)
         GM = self.gradient_magnitude(x)
 
@@ -291,13 +270,10 @@ class ChambollePockTpV:
         self.A = A
         self.mx, self.nx = img_shape
 
-        # Initialization
         self.gradient = operators.Gradient()
 
-        # Compute the 2-norm of M = [grad; K]
         self.L = np.sqrt(self.power_method(self.A, self.gradient, maxit=10))
 
-        # Compute nu
         self.nu = np.sqrt(
             self.power_method(self.A, maxit=10)
             / self.power_method(self.gradient, maxit=10)
@@ -331,7 +307,6 @@ class ChambollePockTpV:
             verbose (bool): if you want to visualize printings during execution
             return_obj (bool): if a vector containing the values of f(x_k) should be returned as well
         """
-        # Initialization
         if return_obj:
             obj = np.zeros((maxit + 1,))
             obj[0] = self.obj_function(x0, y_delta, lmbda)
@@ -355,43 +330,33 @@ class ChambollePockTpV:
         k = 0
         stopping = False
         while not stopping:
-            # Update dual variables
             q = (q + self.sigma * (self.A(x_tilde) - y_delta)) / (1 + self.sigma)
             s = self.prox_l1(s + self.sigma * self.gradient(x_tilde), lmbda)
 
-            # Update primal variables
             x_old = x
             x = x - self.tau * (self.nu * self.gradient.T(s) + self.A.T(q))
 
-            # Project x to (x>0)
             x[x < 0] = 0
 
-            # Update x_tilde
             x_tilde = x + self.theta * (x - x_old)
 
-            # Update k
             k = k + 1
 
-            # Update objective function (if required)
             if return_obj:
                 obj[k] = self.obj_function(x, y_delta, lmbda)
 
-            # Compute rel. err.
             if x_true is not None:
                 rel_err[k] = np.linalg.norm(
                     x.flatten() - x_true.flatten()
                 ) / np.linalg.norm(x_true.flatten())
-            # Print rel.err.
             if verbose and (x_true is not None):
                 print(f"{k=}: Rel. Err. = {rel_err[k]:0.4f}.")
 
-            # Compute residual and iterates distance for stopping conditions
             res = np.linalg.norm(self.A(x) - y_delta) / np.max(y_delta)
             dist = np.linalg.norm(x_old.flatten() - x.flatten()) / (
                 np.linalg.norm(x.flatten()) + 1e-6
             )
 
-            # Update stopping condition
             stopping = (
                 (dist < tolx) or ((res / np.sqrt(len(y_delta))) < tolf) or (k >= maxit)
             )
@@ -416,10 +381,8 @@ class ChambollePockTpV:
         return x
 
     def obj_function(self, x, y_delta, lmbda):
-        # Compute reweighted gradient of x
         grad_mag = self.gradient_magnitude(x)
 
-        # Compute the residual and the regularization term
         res = np.linalg.norm(self.A(x).flatten() - y_delta.flatten(), 2)
         tv = np.sum(grad_mag)
 

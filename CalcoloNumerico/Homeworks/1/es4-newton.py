@@ -29,9 +29,7 @@ def newton_track(f, Df, x0, tol_res, tol_step, max_iter=20):
         fx = f(x)
         dfx = Df(x)
 
-        if (
-            dfx == 0
-        ):  # Punti di minimo o massimo locale: Se scegli un $x_0$ in prossimità di un punto stazionario (dove $f'(x) = 0$), la tangente è quasi orizzontale e il metodo fallisce perché non può calcolare il passo successivo;Bacini di attrazione: Ogni radice ha un "bacino di attrazione". Se scegli un punto iniziale "sopra" un minimo locale, il metodo potrebbe essere "sparato" lontano verso un'altra radice o verso l'infinito invece di convergere a quella desiderata;
+        if dfx == 0:
             break
 
         step = fx / dfx
@@ -85,6 +83,7 @@ for x0_test, tol_res, tol_step in test_cases:
             "converged": conv,
         }
     )
+
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
 
 x_plot = np.linspace(-0.5, 3.5, 200)
@@ -125,12 +124,3 @@ ax2.legend()
 
 plt.tight_layout()
 plt.show()
-"""La differenza tra la "lontananza" sulle ascisse e sulle ordinate riguarda il modo in cui misuriamo quanto siamo vicini alla soluzione del problema. Immagina il punto di soluzione come il punto , dove la curva tocca l'asse orizzontale.
-
-Ecco la distinzione matematica:
-
-* **Lontananza sulle ascisse (Errore):** Si riferisce alla distanza orizzontale  tra la tua approssimazione attuale  e la radice vera . È lo scarto "di posizione" sull'asse . Questo è l'errore reale che vorremmo eliminare, ma che non possiamo calcolare esattamente perché non conosciamo il valore di  finché non abbiamo finito;
-* **Lontananza sulle ordinate (Residuo):** Si riferisce alla distanza verticale , ovvero semplicemente . È lo scarto tra il valore della funzione nel punto attuale e lo zero. Nei tuoi grafici di convergenza, è proprio questo valore che viene plottato sull'asse delle ordinate per vedere come "precipita" verso il basso man mano che le iterazioni procedono;
-* **Relazione tra le due:** Le due misure sono collegate dalla pendenza (derivata) della funzione. Se la funzione è molto ripida, una piccola distanza sulle ascisse produce una grande distanza sulle ordinate; viceversa, se la funzione è quasi piatta, il residuo  potrebbe sembrare piccolissimo anche se sei ancora lontano dalla radice  sulle ascisse.
-
-Nel metodo di Newton che hai implementato in **es4-newton.py**, utilizzi entrambi i criteri per sicurezza: controlli sia che lo spostamento sulle ascisse sia piccolo (`abs(step) < tol_step`), sia che il valore sulle ordinate sia vicino allo zero (`f_val < tol_res`)."""

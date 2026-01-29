@@ -14,15 +14,12 @@ def shaw(n):
         Discretization of a first kind Fredholm integral equation with [-pi/2, pi/2]
         as both integration intervals. Produces matrix A, and solution vector x.
     """
-    # Check input
     if n % 2 != 0:
         raise ValueError("The order n must be even")
 
-    # Initialization
     h = np.pi / n
     A = np.zeros((n, n))
 
-    # Compute the matrix A
     co = np.cos(-np.pi / 2 + (np.arange(0.5, n, 1) * h))
     psi = np.pi * np.sin(-np.pi / 2 + (np.arange(0.5, n, 1) * h))
 
@@ -36,7 +33,6 @@ def shaw(n):
     A = A + np.triu(A, 1).T
     A = A * h
 
-    # Compute the vectors x and b
     a1, c1, t1 = 2, 6, 0.8
     a2, c2, t2 = 1, 2, -0.5
 
@@ -65,7 +61,6 @@ def gravity(n, example=1, a=0, b=1, d=0.25):
     A, x : np.array
         Discretization of a 1-D model problem in gravity surveying. Produces matrix A, and solution vector x.
     """
-    # Set up abscissas and matrix
     dt = 1 / n
     ds = (b - a) / n
     t = dt * (np.arange(1, n + 1) - 0.5)
@@ -75,7 +70,6 @@ def gravity(n, example=1, a=0, b=1, d=0.25):
 
     A = dt * d * np.ones((n, n)) / (d**2 + (S - T) ** 2) ** (3 / 2)
 
-    # Set up solution vector and right-hand side
     nt = round(n / 3)
     nn = round(n * 7 / 8)
     x = np.ones(n)
