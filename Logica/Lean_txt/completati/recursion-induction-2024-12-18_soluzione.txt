@@ -1,0 +1,323 @@
+/-
+
+Riempire i seguenti dati con i membri del gruppo, formando gruppi da 2 (da 3 solo se autorizzati dal docente):
+
+Matricola: __________________  Cognome: ____________________ Nome: _______________________
+Matricola: __________________  Cognome: ____________________ Nome: _______________________
+Matricola: __________________  Cognome: ____________________ Nome: _______________________
+
+Ricordatevi di salvare spesso, scaricando su disco il file modificato.
+Nel caso il sistema smetta di funzionare, per farlo ripartire ricaricare la pagina premendo invio sulla URL della pagina.
+Alla fine dell'esercitazione o del tempo consegnate il file seguendo i seguenti passi (1 e 3 dati da una shell):
+ 1.     rm ~/Downloads/Lean4WebDownload.lean
+ 2.     scaricate nuovamente il file
+ 3.     ~sacerdot/logica2223/ConsegnaLogica ~/Downloads/Lean4WebDownload.lean
+
+Trovate gli esercizi a partire dalla riga 161.
+
+-/
+import Lean
+
+open Lean
+open Lean.Elab.Tactic
+
+namespace matita
+
+syntax "_last_hypothesis_" : term
+
+elab_rules : term
+ |`(term| _last_hypothesis_) => do ((← Lean.getLCtx).lastDecl.map (fun x ↦ x.toExpr)).getM -- bug here exclude recursive call to theorem
+
+declare_syntax_cat matitaEquivalent
+
+syntax "that " "is " "equivalent " "to " term : matitaEquivalent
+
+syntax "assume " ident " : " term (matitaEquivalent)? : tactic
+
+macro_rules
+  | `(tactic| assume $ident : $type) => `(tactic| intro $ident:ident <;> guard_hyp _last_hypothesis_ :ₛ $type)
+  | `(tactic| assume $ident : $type that is equivalent to $type₂) =>
+    `(tactic| assume $ident : $type <;> change $type₂ at _last_hypothesis_)
+
+
+syntax "suppose " term (matitaEquivalent)? (" as " ident)? : tactic
+
+macro_rules
+  | `(tactic| suppose $term as $ident) => `(tactic| intro $ident:ident <;> guard_hyp _last_hypothesis_ :ₛ $term)
+  | `(tactic| suppose $term) => `(tactic| intro <;> guard_hyp _last_hypothesis_ :ₛ $term)
+  | `(tactic| suppose $term that is equivalent to $type $[as $ident]? ) =>
+    `(tactic| suppose $term $[as $ident]? <;> change $type at _last_hypothesis_)
+
+
+-- one more bug here
+--macro_rules
+--  | `(matitaJust | by ) =>
+--    `(Lean.Parser.Tactic.SolveByElim.arg | [])
+
+theorem iff_e: ∀A B: Prop, (A ↔ B) → (A → B) ∧ (B → A) := by
+ intros A B U ; cases U ; constructor <;> solve_by_elim
+
+declare_syntax_cat matitaJust
+
+syntax "thus "? ("by " ident,+)? : matitaJust
+
+-- simplify the code now that after by the list must be non empty?
+-- factorize Or.inr/Or.inl
+def matitaJust_to_solveByElimArg : TSyntax `matitaJust -> MacroM (TSyntax ``Lean.Parser.Tactic.SolveByElim.args)
+  | `(matitaJust | thus by $[$terms],* ) => do
+    let args ← terms.mapM fun x => `(Lean.Parser.Tactic.SolveByElim.arg| $x:ident)
+    `(Lean.Parser.Tactic.SolveByElim.args| [$(args.push (← `(Lean.Parser.Tactic.SolveByElim.arg| _last_hypothesis_))),*, Or.inr, Or.inl, matita.iff_e])
+  | `(matitaJust | by $[$terms],* ) =>
+    `(Lean.Parser.Tactic.SolveByElim.args| [$[$terms:ident],*, Or.inr, Or.inl, matita.iff_e])
+  | `(matitaJust | thus ) =>
+    `(Lean.Parser.Tactic.SolveByElim.args| [_last_hypothesis_, Or.inr, Or.inl, matita.iff_e])
+--  | `(matitaJust | ) =>
+--    `(Lean.Parser.Tactic.SolveByElim.args| [])
+  | _ => -- panic! "xxx" -- thereis  the right throwXXX
+    `(Lean.Parser.Tactic.SolveByElim.args| [Or.inr, Or.inl, matita.iff_e])
+
+syntax matitaJust " done" : tactic
+
+macro_rules
+  | `(tactic | $mj:matitaJust done) => do
+    `(tactic | solve_by_elim only $(← matitaJust_to_solveByElimArg mj))
+  | `(tactic | done) => do
+    `(tactic | solve_by_elim only [Or.inr, Or.inl, matita.iff_e])
+
+syntax (matitaJust)? "we " " proved " term ("as " ident)? : tactic
+syntax (matitaJust)? "we " " proved " term "as " ident "and " term "as " ident : tactic
+syntax (matitaJust)? "let " ident ": " term "such " "that " term "as " ident : tactic
+
+-- duplicated code, not nice
+-- idea: factorize a bit using a _empty_matita_just ?  or just use obviously?
+macro_rules
+  | `(tactic | $mj:matitaJust we proved $term as $ident) => do
+    let x ← matitaJust_to_solveByElimArg mj
+    `(tactic | have $ident : $term := by solve_by_elim only $x)
+  | `(tactic | $mj:matitaJust we proved $term) => do
+    let x ← matitaJust_to_solveByElimArg mj
+    `(tactic | have _ : $term := by solve_by_elim only $x)
+  | `(tactic | we proved $term as $ident) =>
+    `(tactic | have $ident : $term := by solve_by_elim only [Or.inr, Or.inl, matita.iff_e])
+  | `(tactic | we proved $term) =>
+    `(tactic | have _ : $term := by solve_by_elim only [Or.inr, Or.inl, matita.iff_e])
+  | `(tactic | $mj:matitaJust we proved $term₁ as $ident₁ and $term₂ as $ident₂) =>
+    `(tactic | $mj:matitaJust we proved $term₁ ∧ $term₂ <;> cases _last_hypothesis_ <;> case' _ $ident₁:ident $ident₂:ident => skip)
+  | `(tactic | we proved $term₁ as $ident₁ and $term₂ as $ident₂) =>
+    `(tactic | we proved $term₁ ∧ $term₂ <;> cases _last_hypothesis_ <;> case' _ $ident₁:ident $ident₂:ident => skip)
+  | `(tactic | $mj:matitaJust let $ident₁ : $term₁ such that $term₂ as $ident₂) =>
+    `(tactic | $mj:matitaJust we proved ∃$ident₁:ident : $term₁, $term₂ <;> cases _last_hypothesis_ <;> case' _ $ident₁:ident $ident₂:ident => skip)
+  | `(tactic | let $ident₁ : $term₁ such that $term₂ as $ident₂) =>
+    `(tactic | we proved ∃$ident₁:ident : $term₁, $term₂ <;> cases _last_hypothesis_ <;> case' _ $ident₁:ident $ident₂:ident => skip)
+
+syntax "we " "need " "to " "prove " term (matitaEquivalent)? : tactic
+
+macro_rules
+ | `(tactic | we need to prove $term) =>
+  `(tactic | guard_target =ₛ $term)
+ | `(tactic | we need to prove $exp that is equivalent to $inf) =>
+  `(tactic | we need to prove $exp <;> change $inf)
+
+macro "we " "split " "the " "proof " : tactic => `(tactic| first | apply And.intro | apply Iff.intro)
+
+macro "we " "claim " stmt:term "as " name:ident "by" colGt prf:tacticSeq : tactic => `(tactic|have $name : $stmt := by $prf)
+macro "we " "claim " stmt:term                  "by" colGt prf:tacticSeq : tactic => `(tactic|have _ : $stmt := by $prf)
+
+syntax "by " term "it " "suffices " "to " "prove " term : tactic -- "it suffices to prove " is a keyword in Verbose
+
+macro_rules
+ | `(tactic| by $term:term it suffices to prove $arg) => `(tactic| apply $term:term <;> we need to prove $arg:term)
+
+syntax "we " "choose " term "and " "prove " term (matitaEquivalent)? : tactic
+
+macro_rules
+ | `(tactic| we choose $term₁ and prove $term₂) => `(tactic| exists $term₁ <;> we need to prove $term₂)
+ | `(tactic| we choose $term₁ and prove $term₂ that is equivalent to $term₃) =>
+   `(tactic| we choose $term₁ and prove $term₂ <;> change $term₃)
+
+macro "we " "proceed " "by " "cases " "on " name:ident "to " "prove " stmt:term : tactic => `(tactic|guard_target =ₛ $stmt <;> cases $name:term)
+
+macro "we " "proceed " "by " "cases " "on " "the " "guard " t:term : tactic => `(tactic|cases $t:term)
+
+macro "we " "proceed " "by " "induction " "on " name:ident ": " type:term "to " "prove " stmt:term : tactic => `(tactic|guard_target =ₛ ∀$name : $type, $stmt <;> intro $name:ident <;> induction $name:term)
+
+syntax "guard_hyps" "[" ("( " ident ": " term ") ")* "]" : tactic
+
+macro_rules
+ | `(tactic| guard_hyps []) => `(tactic| skip)
+ | `(tactic| guard_hyps [($id : $term) $[($ids : $terms)]*]) => `(tactic| guard_hyp $id :ₛ $term <;> guard_hyps [$[($ids : $terms)]*])
+
+syntax "case " ident
+       ("( " ident ": " term ") ")*
+       ("by " "induction " "hypothesis " "we " "know " term "as " ident)* : tactic
+
+macro_rules
+ | `(tactic| case $name:ident $[( $arg:ident : $type:term )]*
+      $[by induction hypothesis we know $iitype:term as $ii:ident]*) =>
+   `(tactic| case' $name:ident $[$arg:ident]* $[$ii:ident]* => guard_hyps [$[($arg : $type)]* $[($ii : $iitype)]*])
+
+end matita
+
+section lab_recursion_induction_2024_12_18
+
+-- Esercizio 1: scrivere la funzione append che concatena le due liste date in input
+def append: List α -> List α -> List α
+| [],l₂ => l₂
+| x::l₁,l₂ => x::append l₁ l₂
+
+theorem test_append: append [1,2,3] [4,5] = [1,2,3,4,5] := by simp!
+#check test_append
+
+-- Esercizio 2: scrivere la funzione sum che data una lista di naturali ne calcola la somma
+def sum: List Nat → Nat
+| [] => 0
+| x::l => x + sum l
+
+theorem test_sum: sum [1,2,3] = 6 := by simp!
+#check test_sum
+
+-- Esercizio 3: dimostrare per induzione strutturale il seguente teorema
+-- Suggerimenti: usare i seguente due lemmi
+--   Nat.zero_add
+--   Nat.add_assoc
+-- (il comando #check vi può aiutare a sapere il loro enunciato/tipo)
+theorem sum_append: ∀l₁ l₂, sum (append l₁ l₂) = sum l₁ + sum l₂ := by
+ we proceed by induction on l₁ : List Nat to prove ∀l₂, sum (append l₁ l₂) = sum l₁ + sum l₂
+ . case nil
+   we need to prove ∀l₂, sum (append [] l₂) = sum [] + sum l₂
+   that is equivalent to ∀l₂, sum l₂ = 0 + sum l₂
+   assume l₂ : List Nat
+   calc
+        sum l₂
+    _ = 0 + sum l₂ := by rw [Nat.zero_add]
+ . case cons (x: Nat) (l: List Nat)
+   by induction hypothesis we know ∀l₂, sum (append l l₂) = sum l + sum l₂ as IH
+   we need to prove ∀l₂, sum (append (x::l) l₂) = sum (x::l) + sum l₂
+   that is equivalent to ∀l₂, x + sum (append l l₂) = (x + sum l) + sum l₂
+   assume l₂ : List Nat
+   calc
+        x + sum (append l l₂)
+    _ = x + (sum l + sum l₂) := by rw [IH]
+    _ = (x + sum l) + sum l₂ := by rw [Nat.add_assoc]
+
+-- Esercizio 4:
+theorem append_nil: ∀l: List α, append l [] = l := by
+ we proceed by induction on l: List α to prove append l [] = l
+ . case nil
+   we need to prove append ([]: List α) [] = []
+   that is equivalent to [] = []
+   done
+ . case cons (x: α) (l: List α)
+   by induction hypothesis we know append l [] = l as IH
+   we need to prove append (x::l) [] = x::l
+   that is equivalent to x::append l [] = x::l
+   calc
+        x::append l []
+    _ = x::l := by rw [IH]
+
+-- Esercizio 5: il reverse di una lista l è la lista ottenuta da l leggendo gli elementi
+-- dall'ultimo di l al primo di l
+-- Definire la funzione rev, che implementa il reverse, per ricorsione strutturale senza usare un
+-- accumulatore. Vi servirà una funzione ausiliaria che chiamerete to_end. Per capire
+-- la sua specifica, partire a implementare rev
+def to_end: List α -> α -> List α
+| [],x => [x]
+| y::l,x => y::(to_end l x)
+
+def rev: List α -> List α
+| [] => []
+| x::l => to_end (rev l) x
+
+theorem test_rev: rev [1,2,3] = [3,2,1] := by simp!
+#check test_rev
+
+-- Esercizio 6: implementare nuovamente la reverse usando la tecnica dell'accumulatore
+-- L'accumulatore è il secondo argomento
+-- DOMANDA: qual'è la specifica della funzione rev'?
+-- RISPOSTA: rev' l acc = append (rev l) acc
+def rev' : List α -> List α -> List α
+| [],acc => acc
+| x::l,acc => rev' l (x::acc)
+
+theorem test_rev': rev' [1,2,3] [] = [3,2,1] := by simp!
+#check test_rev'
+
+-- Esercizio 7: dimostrare per induzine strutturale che rev' soddisfa la sua specifica (eccola!)
+-- SUGGERIMENTO: avrete bisogno di dimostrare un lemma che mette in relazione le funzioni
+-- append e to_end. Quando, durante la prova di rev'_ok, capite quale lemma vi serve,
+-- enunciatelo e dimostratelo
+theorem append_to_end: ∀l₁ l₂, ∀x: α, append (to_end l₁ x) l₂ = append l₁ (x::l₂) := by
+ we proceed by induction on l₁ : List α to prove
+  ∀l₂, ∀x: α, append (to_end l₁ x) l₂ = append l₁ (x::l₂)
+ . case nil
+   we need to prove ∀l₂, ∀x: α, append (to_end [] x) l₂ = append [] (x::l₂)
+   that is equivalent to ∀l₂, ∀x: α, x::l₂ = x::l₂
+   done
+ . case cons (y: α) (l: List α)
+   by induction hypothesis we know ∀l₂, ∀x: α, append (to_end l x) l₂ = append l (x::l₂) as IH
+   we need to prove ∀l₂, ∀x: α, append (to_end (y::l) x) l₂ = append (y::l) (x::l₂)
+   that is equivalent to ∀l₂, ∀x: α, y::append (to_end l x) l₂ = y::append l (x::l₂)
+   assume l₂ : List α
+   assume x: α
+   calc
+       y::append (to_end l x) l₂
+   _ = y::append l (x::l₂) := by rw [IH]
+
+theorem rev'_ok: ∀l acc : List α, rev' l acc = append (rev l) acc := by
+ we proceed by induction on l: List α to prove ∀acc, rev' l acc = append (rev l) acc
+ . case nil
+   we need to prove ∀acc: List α, rev' [] acc = append (rev []) acc
+   that is equivalent to ∀acc: List α, acc = acc
+   done
+ . case cons (x: α) (l: List α)
+   by induction hypothesis we know ∀acc, rev' l acc = append (rev l) acc as IH
+   we need to prove ∀acc, rev' (x::l) acc = append (rev (x::l)) acc
+   that is equivalent to ∀acc, rev' l (x::acc) = append (to_end (rev l) x) acc
+   assume acc: List α
+   calc
+        rev' l (x::acc)
+    _ = append (rev l) (x::acc) := by rw [IH]
+    _ = append (to_end (rev l) x) acc := by rw [append_to_end]
+
+-- Esercizio 8: quesgto è un corollario dell'esercizio 7 che prende in considerazione
+-- il caso dell'accumulatore con il valore iniziale []
+theorem rev'_to_rev: ∀l: List α, rev' l [] = rev l := by
+ assume l: List α
+ calc
+      rev' l []
+  _ = append (rev l) [] := by rw [rev'_ok]
+  _ = rev l := by rw [append_nil]
+
+-- Esercizio 9:
+theorem rev_to_end: ∀l (x:α), rev (to_end l x) = x::rev l := by
+ we proceed by induction on l : List α to prove ∀x: α, rev (to_end l x) = x::rev l
+ . case nil
+   we need to prove ∀x: α, rev (to_end [] x) = x::rev []
+   that is equivalent to ∀x, [x] = [x]
+   done
+ . case cons (y: α) (l: List α)
+   by induction hypothesis we know ∀x: α, rev (to_end l x) = x::rev l as IH
+   we need to prove ∀x: α, rev (to_end (y::l) x) = x::rev (y::l)
+   that is equivalent to ∀x: α, to_end (rev (to_end l x)) y = x::to_end (rev l) y
+   assume x: α
+   calc
+        to_end (rev (to_end l x)) y
+    _ = to_end (x::rev l) y := by rw [IH]
+    _ = x::to_end (rev l) y := by rw [to_end]
+
+theorem rev_rev: ∀l: List α, rev (rev l) = l := by
+ we proceed by induction on l : List α to prove rev (rev l) = l
+ . case nil
+   we need to prove rev (rev ([]: List α)) = []
+   that is equivalent to [] = []
+   done
+ . case cons (x: α) (l: List α)
+   by induction hypothesis we know rev (rev l) = l as IH
+   we need to prove rev (rev (x::l)) = x::l
+   that is equivalent to rev (to_end (rev l) x) = x::l
+   calc
+       rev (to_end (rev l) x)
+    _ = x::rev (rev l) := by rw [rev_to_end]
+    _ = x::l := by rw [IH]
+
+end lab_recursion_induction_2024_12_18

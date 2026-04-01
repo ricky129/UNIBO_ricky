@@ -1,0 +1,55 @@
+/-
+
+Riempire i seguenti dati con i membri del gruppo, formando gruppi da 2 (da 3 solo se autorizzati dal docente):
+
+Matricola: __________________  Cognome: ____________________ Nome: _______________________
+Matricola: __________________  Cognome: ____________________ Nome: _______________________
+Matricola: __________________  Cognome: ____________________ Nome: _______________________
+
+Ricordatevi di salvare spesso, scaricando su disco il file modificato.
+Nel caso il sistema smetta di funzionare, per farlo ripartire ricaricare la pagina premendo invio sulla URL della pagina.
+Alla fine dell'esercitazione o del tempo consegnate il file seguendo i seguenti passi (1 e 3 dati da una shell):
+ 1.     rm ~/Downloads/Lean4WebDownload.lean
+ 2.     scaricate nuovamente il file
+ 3.     ~sacerdot/logica2223/ConsegnaLogica ~/Downloads/Lean4WebDownload.lean
+
+Trovate gli esercizi a partire dalla riga 161.
+
+-/
+import Lean
+open Lean
+open Lean.Elab.Tactic
+
+-- (Omitted Matita emulation macros for brevity, identical to other files)
+
+section lab_recursion_induction_2024_12_11
+
+def keep_alternating: List Bool -> Bool -> Bool
+| [], _acc => _acc
+| b::l, acc => (b == not acc) && keep_alternating l b
+
+def alternating: List Bool -> Bool
+| [] => true
+| b::l => keep_alternating l b
+
+theorem test_alternating:
+ alternating [true,false,true,false,true] = true ∧
+ alternating [true,false,false,true,false] = false ∧
+ alternating [] = true
+:= by simp!
+
+def starts_with: List Bool -> Bool -> Bool
+| [], _b => true
+| x::_l, b => (x == b)
+
+def alternating' : List Bool -> Bool
+| [] => true
+| x::_l => starts_with _l (not x) && alternating' _l
+
+theorem test_alternating':
+ alternating' [true,false,true,false,true] = true ∧
+ alternating' [true,false,false,true,false] = false ∧
+ alternating' [] = true
+:= by simp!
+
+-- Rest of the file is template (…)
