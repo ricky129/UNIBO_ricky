@@ -1,0 +1,10 @@
+
+![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQHPbbFEYnqHl1iwBRcbwPBHHDYHwH_Z53VqQeGEObXf-x4Jq6oFV6X-xaRmgKa1nuONRhJTscrk16PEr-uVLnxn-FvXlXzGqG0eIPbK3qzaXHZRs0jIK8bRLut_ZAW0M5Ef7OtNLQ=w862-h1116-v0?authuser=0)
+
+![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQEodzOaiiECZYlmBJl1XojzPGSnpmakB66SmDR9-1SFrc3z1KxWLWUHE3mqoRDnF1MlJO4Bd7Ap7_3YQtjD_axIPi5UKDv0XCguefmT9Ic0usg9mgcKL515lG57S2wykBvUuXv4=w862-h1116-v0?authuser=0)
+
+![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQHenke0l7SngsRjLfyUWBZfJXblizFBa25qEo3xFp7AwDFfyBbtFDoHip85sIGG40pH6SbfTnSvQFTT21-RzU5_viDKhvPSieBjE5J9AaV0DsZYb668uXKKt-5XNQSPSOKBDYBc=w862-h1116-v0?authuser=0)
+
+![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQFEmk5SJwFl6Gzk10Pvzp5zSPZVP2VsWJeJgdbcghcihnAPUwDUaFWvVyLW1wes6CAYSwJw34BoB54SFlspqQKA1Ke9nPQaPSjC1g6Xe4j8HF1rRwt4tyjJMIW1Aqu6uKF5z96uEw=w862-h1116-v0?authuser=0)
+
+![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQE5lfF8z3Vh0FFtDXC2z4iL07YHnz7ePsfz5LG8vQlR84JHtiG2U2VJQ_ksNKeX9nh_Q2wNlR6Yijjh6IE7BnuUT0L_rtfKW4k--pjUsJcVcezmr1HjJW-r8smb7e98yXb5Apwh=w862-h1116-v0?authuser=0)

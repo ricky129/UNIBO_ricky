@@ -1,0 +1,2 @@
+
+![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQEf5XiYVbokW1vUPH7mSUYSv2laJLdzePc_Yr5vIMErWKyqhsPkqVOKITFzvUaLe6EDiJm5aq-uBkTthwJ7Ho2c7tz-gUTvBz56TGZKuVtSxJQUWi4QMjez1xT2K38r1qpfr-Zhow=w838-h1187-v0?authuser=0)

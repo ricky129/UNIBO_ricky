@@ -61,8 +61,8 @@ theorem test_and:
 -- L'or di due booleani per ricorsione (senza chiamate
 -- ricorsive) sul primo booleano
 def or : boolean -> boolean -> boolean
-| tt, b => tt
-| ff, b => b
+| tt, b => …
+| ff, b => …
 
 -- non cancellate le righe seguenti che testano la definizione
 theorem test_or:
@@ -75,9 +75,9 @@ theorem test_or:
 -- esercizio 2
 -- Il not di due booleani per ricorsione (senza chiamate
 -- ricorsive) sull'argomento
-def not : boolean -> boolean
-| tt => ff
-| ff => tt
+def not : …
+| tt => …
+| ff => …
 
 theorem test_not: not tt = ff ∧ not ff = tt
 := by simp!
@@ -87,10 +87,7 @@ theorem test_not: not tt = ff ∧ not ff = tt
 -- L'implies di due booleani per ricorsione (senza chiamate
 -- ricorsive) sul primo booleano
 def implies : boolean -> boolean -> boolean
-| tt, tt => tt
-| ff, ff => tt
-| ff, tt => tt
-| tt, ff => ff
+…
 
 -- non cancellate le righe seguenti che testano la definizione
 theorem test_implies:
@@ -103,11 +100,8 @@ theorem test_implies:
 -- Il coimplies di due booleani per ricorsione (senza chiamate
 -- ricorsive) sul primo booleano
 -- SUGGERIMENTO: per definire uno dei casi potete riusare il not!
-def coimplies : boolean -> boolean -> boolean
-| tt, tt => tt
-| tt, ff => ff
-| ff, ff => tt
-| ff, tt => ff
+def coimplies : …
+…
 
 -- non cancellate le righe seguenti che testano la definizione
 theorem test_coimplies:
@@ -162,8 +156,8 @@ theorem test_sum:
 -- La chiamata ricorsiva (prod m n) risolve interamente il problema
 -- di moltiplicare m per n
 def prod: nat -> nat -> nat
-| O, n => O
-| S m, n => sum n (prod m n)
+| O, n => …
+| S m, n => …
 termination_by structural x => x
 
 -- Questo è solo un test, non garantisce la correttezza del codice
@@ -183,9 +177,9 @@ theorem test_prod:
 -- Per il caso ricorsivo chiedetevi quanto deve fare
 --   n^(m+1)
 -- e riusate funzioni implementate in precedenza
-def pow: nat -> nat -> nat
-| O, n => S O
-| S m, n => prod n (pow m n)
+def pow: …
+| O, n => …
+| S m, n => …
 termination_by structural x => x
 
 -- Questo è solo un test, non garantisce la correttezza del codice
@@ -201,9 +195,9 @@ theorem test_pow:
 -- Predecessore di un numero naturale
 --   pred n
 -- calcola il predecessore di n dove scegliamo pred O = O
-def pred: nat -> nat
-| O => O
-| S n => n
+def pred: …
+| O => …
+| S n => …
 
 theorem test_pred:
  pred O = O ∧ pred (S O) = O ∧ pred (S (S (S O))) = (S (S O))
@@ -215,8 +209,7 @@ theorem test_pred:
 --   is_not_zero n
 -- restituisce il booleano tt sse n non è O
 def is_not_zero: nat -> boolean
-| O => ff
-| S n => tt
+…
 
 theorem test_is_not_zero:
  is_not_zero O = ff ∧ is_not_zero (S (S O)) = tt
@@ -232,11 +225,7 @@ theorem test_is_not_zero:
 -- potete fare la chiamata ricorsiva (leq m (pred n))
 -- combinandola (come?) con la chiamata (is_not_zero n)
 def leq: nat -> nat -> boolean
-| O, n => tt
-| m, O => ff
--- Se definisci la funzione su un generico m, non hai modo di "ridurre" il problema. Usando S m, stai dicendo a Lean: "Supponiamo che il primo numero sia il successore di qualcosa (chiamiamolo m)". Nella chiamata ricorsiva, userai solo m; Poiché m è più piccolo di S m, il calcolo è destinato a finire quando si raggiunge il caso base O. Se usassi m in input e chiamassi leq m (pred n), Lean non potrebbe sapere se m sta diventando più piccolo. In effetti, m rimarrebbe identico a se stesso in ogni chiamata, portando a una ricorsione infinita.
-| S m, n => and (is_not_zero n) (leq m n)
-
+…
 termination_by structural x => x
 
 theorem test_leq:
@@ -277,13 +266,12 @@ theorem test_all_tt:
 
 -- esercizio 10
 -- Data una lista di booleani, restituire tt sse
--- la lista contiene almeno un elemento uguale a tt
+-- la lista contiene almeno un elmento uguale a tt
 -- NOTA: la lista vuota contiene l'insieme vuoto di
 -- elementi e pertanto NON contiene almeno un tt
-def any_tt: list boolean -> boolean
-| nil => ff
--- Il risultato è vero se l'elemento corrente x è tt oppure se c'è un tt da qualche parte nel resto della lista l.
-| cons x l => or x (any_tt l)
+def any_tt: …
+| nil => …
+| cons x l => …
 termination_by structural x => x
 
 theorem test_any_tt:
@@ -299,9 +287,7 @@ theorem test_any_tt:
 -- tt sse tutti i naturali nella lista sono minori o uguali
 -- di b
 def all_leq: list nat -> nat -> boolean
-| nil, O => tt
-| nil, S b => tt
-| cons x l, b => and (leq x b) (all_leq l b)
+…
 termination_by structural x => x
 
 theorem test_all_leq:
@@ -318,10 +304,9 @@ theorem test_all_leq:
 -- NOTA: quando si itera un'operazione su tutti gli elementi
 -- di un insieme/lista, nel caso insieme/lista vuota si restituisce
 -- sempre l'elemento neutro dell'operazione, che nel caso del prodotto
--- è 1 poiché per ogni n si ha 1*n=n
-def prodL: list nat -> nat
-| nil => S O
-| cons x l => prod x (prodL l)
+-- è 1 poichè per ogni n si ha 1*n=n
+def prodL: …
+…
 termination_by structural x => x
 
 theorem test_prodL:
@@ -336,9 +321,8 @@ theorem test_prodL:
 -- lista che ha prima tutti gli elementi di l₁ seguiti da tutti quelli
 -- di l₂
 def concat : list X -> list X -> list X
-| nil, l₂ => l₂
--- Prendi la testa x della prima lista e mettila davanti al risultato della concatenazione tra il resto della prima lista l e la seconda lista l₂
-| cons x l, l₂ => cons x (concat l l₂)
+| nil, l₂ => …
+| cons x l, l₂ => …
 termination_by structural x => x
 
 theorem test_concat:
@@ -362,8 +346,7 @@ open T
 -- Sommare tutti i numeri contenuti in un albero binario di naturali
 -- E' possibile fare chiamate ricorsive su entrambi i sottoalberi di un nodo
 def sumT: T -> nat
-| empty => O
-| node l n r => sum n (sum (sumT l) (sumT r))
+…
 termination_by structural x => x
 
 theorem test_sumT:
@@ -391,4 +374,3 @@ theorem test_list_of_T:
    cons (S O) (cons (S (S O)) (cons (S O) nil))
 := by simp!
 #check test_list_of_T
-

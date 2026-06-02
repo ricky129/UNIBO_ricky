@@ -17,20 +17,30 @@ le condizioni necessarie deve attendere se un processo che
 ha chiamato statuswait prima è in attesa). Lo stato
 iniziale è zero (nessuna risorsa disponibile)*/
 
-Queue q;
-int stato = 0;
+monitor bitcond {
+    int stato = 0;
+    condition q; // Coda condition per la gestione FIFO
 
-void set(int bit2set) {
-    stato |= bit2set;
+    void set(int bit2set) {
+        stato |= bit2set;
+        // Notifica a cascata per rispettare l'ordine FIFO
+        q.signal();
+    }
 
-    while ((q[0] & stato) == q[0])
-        q[0].signal();
-}
+    void unset(int bit2unset) {
+        stato &= ~bit2unset; // Spegnimento bit
+    }
 
-void unset(int bit2unset) {
-    stato => bit2unset;
-}
-
-void statuswait(int bit2wait) {
-    q(bit2wait).wait();
+    void statuswait(int bit2wait) {
+        // Se la coda non è vuota o le condizioni non sono soddisfatte, attende
+        if (!q.empty() || (stato & bit2wait) != bit2wait) {
+            q.wait();
+            // Una volta svegliato, controlla se può procedere
+            while ((stato & bit2wait) != bit2wait) {
+                q.wait();
+            }
+        }
+        // Risveglia il prossimo in coda (Cascading Signals)
+        q.signal();
+    }
 }
