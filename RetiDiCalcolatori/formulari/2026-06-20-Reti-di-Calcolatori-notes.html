@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>2026-06-20-Reti-di-Calcolatori-notes</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="print-style.css" />
+  <script src="tex-mml-chtml.js" type="text/javascript"></script>
+</head>
+<body>
+<h1 id="notes-reti-di-calcolatori---formulari-desame">Notes: 🌐 Reti di
+Calcolatori - Formulari d’Esame</h1>
+<hr />
+<h2 id="indice-dei-formulari">Indice dei Formulari</h2>
+<h3 id="capitolo-1-routing-spanning-tree-algoritmi-di-rete">Capitolo 1:
+Routing &amp; Spanning Tree (Algoritmi di Rete)</h3>
+<ul>
+<li><a
+href="#-formulario-1-algoritmo-spanning-tree-taglio-dei-rami">FORMULARIO
+1: Algoritmo Spanning Tree (Taglio dei rami)</a></li>
+<li><a
+href="#-formulario-2-algoritmo-distance-vector-tabelle-di-routing">FORMULARIO
+2: Algoritmo Distance Vector (Tabelle di Routing)</a></li>
+</ul>
+<h3 id="capitolo-2-addressing-subnetting-nat-indirizzamento-ip">Capitolo
+2: Addressing, Subnetting &amp; NAT (Indirizzamento IP)</h3>
+<ul>
+<li><a
+href="#-formulario-3-progettazione-reti-locali-e-subnetting-ad-albero">FORMULARIO
+3: Progettazione Reti Locali e Subnetting ad Albero</a></li>
+<li><a
+href="#-formulario-4-supernetting-aggregazione-di-rotte">FORMULARIO 4:
+Supernetting (Aggregazione di Rotte)</a></li>
+<li><a
+href="#-formulario-5-tabelle-nat-e-tracciamento-pacchetti">FORMULARIO 5:
+Tabelle NAT e Tracciamento Pacchetti</a></li>
+</ul>
+<h3
+id="capitolo-3-transmission-latenz-performance-prestazioni-del-canale">Capitolo
+3: Transmission, Latenz &amp; Performance (Prestazioni del Canale)</h3>
+<ul>
+<li><a
+href="#-formulario-6-prestazioni-del-tubo-tcpip-capacit%C3%A0-in-volo">FORMULARIO
+6: Prestazioni del “Tubo” TCP/IP (Capacità in Volo)</a></li>
+<li><a
+href="#-formulario-7-ritardi-su-nodi-multipli-store--forward-vs-cut-through">FORMULARIO
+7: Ritardi su Nodi Multipli (Store &amp; Forward vs
+Cut-Through)</a></li>
+<li><a
+href="#-formulario-8-frammentazione-mac-e-ritardo-di-trasmissione-puro-ieee-8023">FORMULARIO
+8: Frammentazione MAC e Ritardo di Trasmissione Puro (IEEE
+802.3)</a></li>
+<li><a
+href="#-formulario-9-topologie-di-rete-e-ritardi-con-o-senza-ack">FORMULARIO
+9: Topologie di Rete e Ritardi (Con o senza ACK)</a></li>
+<li><a
+href="#-formulario-10-modulazioni-ofdm-e-calcolo-del-bitrate">FORMULARIO
+10: Modulazioni OFDM e Calcolo del Bitrate</a></li>
+</ul>
+<h3 id="capitolo-4-wireless-networks-reti-wireless">Capitolo 4: Wireless
+Networks (Reti Wireless)</h3>
+<ul>
+<li><a
+href="#-formulario-11-link-budget-wireless-fresnel-e-interferenze">FORMULARIO
+11: Link Budget Wireless, Fresnel e Interferenze</a></li>
+</ul>
+<h3
+id="capitolo-5-data-link-error-control-controllo-degli-errori">Capitolo
+5: Data Link &amp; Error Control (Controllo degli Errori)</h3>
+<ul>
+<li><a
+href="#-formulario-12-frammentazione-ipv4-fragmentation--reassembly">FORMULARIO
+12: Frammentazione IPv4 (Fragmentation &amp; Reassembly)</a></li>
+<li><a href="#-formulario-13-bit-stuffing-protocollo-hdlc">FORMULARIO
+13: Bit Stuffing (Protocollo HDLC)</a></li>
+<li><a
+href="#-formulario-14-calcolo-del-crc-8-cyclic-redundancy-check">FORMULARIO
+14: Calcolo del CRC-8 (Cyclic Redundancy Check)</a></li>
+<li><a
+href="#-formulario-15-matrice-di-parit%C3%A0-e-correzione-errori">FORMULARIO
+15: Matrice di Parità e Correzione Errori</a></li>
+</ul>
+<h3 id="capitolo-6-software-defined-networking-sdn-security">Capitolo 6:
+Software Defined Networking (SDN) &amp; Security</h3>
+<ul>
+<li><a href="#-formulario-16-tabelle-openflow-sdn">FORMULARIO 16:
+Tabelle OpenFlow (SDN)</a></li>
+<li><a href="#-formulario-17-combinazioni-di-crittografia">FORMULARIO
+17: Combinazioni di Crittografia</a></li>
+</ul>
+<hr />
+<h2 id="capitolo-1-routing-spanning-tree-algoritmi-di-rete-1">Capitolo
+1: Routing &amp; Spanning Tree (Algoritmi di Rete)</h2>
+<h3 id="formulario-1-algoritmo-spanning-tree-taglio-dei-rami">🌳
+FORMULARIO 1: Algoritmo Spanning Tree (Taglio dei rami)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Ti viene data una mappa con
+delle linee spesse (le reti LAN) collegate da dei cerchi (i Bridge, es.
+B1, B2). Ti viene chiesto di <em>“marcare con una X i rami che vengono
+disabilitati e giustificare la risposta”</em>.</p>
+<p>Questo esercizio si risolve visivamente in 3 passi esatti, applicando
+due semplici regole gerarchiche.</p>
+<ul>
+<li><strong>PASSO 1: L’Elezione della Radice (Root Bridge)</strong>
+Guarda tutti i Bridge nel disegno. Quello con l’identificativo numerico
+più basso (es. <strong>B1</strong> vince sempre su B2, B3, ecc.) viene
+eletto “Radice”. Cerchialo. La Radice non disabiliterà mai nessuna delle
+sue porte.</li>
+<li><strong>PASSO 2: Trovare il Bridge Designato per ogni singola
+LAN</strong> Prendi in esame una linea LAN alla volta (es. LAN A, LAN
+B…). Per ogni LAN chiediti: <em>“Tra tutti i bridge attaccati a questa
+linea, chi è il più vicino alla Radice (facendo meno salti)?”</em>.
+Questo bridge diventa il <strong>Bridge Designato</strong> per quella
+LAN e manterrà il collegamento attivo.
+<ul>
+<li><strong>La regola dello spareggio (FONDAMENTALE):</strong> Se due
+bridge collegati alla stessa LAN si trovano all’esatta identica distanza
+dalla Radice, vince quello con l’<strong>ID più basso</strong>.
+(Esempio: se B2 e B4 distano entrambi 1 salto dalla radice B1, sulla LAN
+condivisa vince B2).</li>
+</ul></li>
+<li><strong>PASSO 3: Metti le “X” (Disabilitazione)</strong> Ora taglia
+tutto il resto. Qualsiasi bridge che <strong>NON</strong> ha vinto
+l’elezione come “Designato” su una specifica LAN, e che
+<strong>NON</strong> sta usando quella porta come sua via personale e
+diretta per andare verso la radice (Root Port), viene disabilitato.
+Metti una <strong>X</strong> su quel collegamento.</li>
+</ul>
+<p><strong>Come scrivere la giustificazione (esempio tipo da
+esame):</strong> &gt; <em>“Il link viene disabilitato perché B4 su LAN A
+è più distante dalla radice (B1) rispetto a B2. Sulla LAN D, B5 e B3
+hanno la stessa distanza dalla radice, ma B5 viene disabilitato perché
+ha un indice maggiore di B3.”</em></p>
+<p><em>(Variante rara: se il testo dice “B1 subisce un crash”,
+semplicemente eleggi come nuova radice il B2 e riapplica i tre passi da
+capo!)</em></p>
+<hr />
+<h3 id="formulario-2-algoritmo-distance-vector-tabelle-di-routing">🗺️
+FORMULARIO 2: Algoritmo Distance Vector (Tabelle di Routing)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Ti viene dato un grafo con dei
+nodi (A, B, C…) collegati da linee su cui ci sono dei numeri (i “pesi” o
+costi dei link). Ti si chiede di compilare la Tabella Iniziale e la
+Tabella Finale per uno specifico nodo.</p>
+<p>Il procedimento è puramente visivo e meccanico, ma nasconde una
+trappola nella colonna “Next Hop” (o “Successivo”).</p>
+<h4 id="passo-1-la-tabella-iniziale-allaccensione-del-nodo">PASSO 1: La
+Tabella Iniziale (All’accensione del nodo)</h4>
+<p>Quando un router si accende, vede solo i nodi a cui è collegato
+direttamente tramite un cavo fisico. Di tutto il resto della rete non sa
+nulla. Se l’esercizio ti chiede la tabella del <strong>Nodo A</strong>,
+guarda solo le linee che partono da A: 1. <strong>Destinazione:</strong>
+Elenca tutti i nodi della rete (B, C, D, E, F, G). 2.
+<strong>Costo:</strong> Se c’è un cavo diretto tra A e la destinazione,
+scrivi il numerino scritto sul cavo. Se NON c’è un cavo diretto, scrivi
+il simbolo dell’infinito (<span class="math inline">\(\infty\)</span>).
+3. <strong>Successivo (Next Hop):</strong> Per i nodi collegati
+direttamente, il Next Hop è <strong>il nodo stesso</strong> (es. per
+andare a B, vado verso B). Per i nodi a costo <span
+class="math inline">\(\infty\)</span>, metti un trattino “-”.</p>
+<h4 id="passo-2-la-tabella-finale-a-convergenza-raggiunta">PASSO 2: La
+Tabella Finale (A convergenza raggiunta)</h4>
+<p>Dopo che i router si sono scambiati le informazioni (l’algoritmo ha
+raggiunto la convergenza), ogni nodo conosce la mappa completa della
+rete. Per ogni destinazione della tabella, cerca visivamente sul disegno
+il percorso totale che fa la <strong>somma matematica dei costi più
+bassa possibile</strong>.</p>
+<h4 id="passo-3-la-trappola-del-next-hop-successivo">PASSO 3: La
+Trappola del “Next Hop” (Successivo)</h4>
+<p>Quando trovi il percorso più breve per una destinazione lontana (es.
+per andare da A verso G), la colonna “Costo” sarà la somma totale di
+tutti i passetti (es. <span class="math inline">\(1+1+1 = 3\)</span>).
+Ma nella colonna “Successivo” <strong>NON devi scrivere la destinazione
+finale</strong>, e <strong>NON devi scrivere tutto il percorso</strong>!
+Devi scrivere <strong>SOLO il primissimo nodo</strong> a cui A deve
+passare il pacchetto per iniziare quel percorso vincente.</p>
+<h4 id="esempio-pratico-dallesame-del-28-maggio-2014">🛠 Esempio Pratico
+(Dall’esame del 28 Maggio 2014)</h4>
+<p>Il <strong>Nodo A</strong> ha collegamenti diretti verso D (costo 1),
+E (costo 1), B (costo 4) e C (costo 8). Dobbiamo fare le tabelle per il
+<strong>Nodo A</strong>.</p>
+<p><strong>TABELLA INIZIALE di A:</strong> * <strong>Verso B:</strong>
+Costo <strong>4</strong>, Successivo <strong>B</strong> (vicino diretto)
+* <strong>Verso C:</strong> Costo <strong>8</strong>, Successivo
+<strong>C</strong> (vicino diretto) * <strong>Verso D:</strong> Costo
+<strong>1</strong>, Successivo <strong>D</strong> (vicino diretto) *
+<strong>Verso E:</strong> Costo <strong>1</strong>, Successivo
+<strong>E</strong> (vicino diretto) * <strong>Verso F:</strong> Costo
+<span class="math inline">\(\infty\)</span>, Successivo
+<strong>-</strong> * <strong>Verso G:</strong> Costo <span
+class="math inline">\(\infty\)</span>, Successivo <strong>-</strong></p>
+<p><strong>TABELLA FINALE di A:</strong> * <strong>Verso B:</strong> Il
+cavo diretto costava 4. Ma se faccio A <span
+class="math inline">\(\rightarrow\)</span> E <span
+class="math inline">\(\rightarrow\)</span> B, il costo è <span
+class="math inline">\(1+1=2\)</span>. Il costo è <strong>2</strong>. Il
+primo passo partendo da A è verso E. Quindi Successivo =
+<strong>E</strong>. * <strong>Verso C:</strong> Il cavo diretto costava
+8. Ma se faccio A <span class="math inline">\(\rightarrow\)</span> E
+<span class="math inline">\(\rightarrow\)</span> C, il costo è <span
+class="math inline">\(1+3=4\)</span>. Costo = <strong>4</strong>,
+Successivo = <strong>E</strong>. * <strong>Verso D:</strong> Il cavo
+diretto costa 1. Non ci sono scorciatoie. Costo = <strong>1</strong>,
+Successivo = <strong>D</strong>. * <strong>Verso E:</strong> Costo =
+<strong>1</strong>, Successivo = <strong>E</strong>. * <strong>Verso
+F:</strong> Il percorso più breve è A <span
+class="math inline">\(\rightarrow\)</span> E <span
+class="math inline">\(\rightarrow\)</span> F (<span
+class="math inline">\(1+1=2\)</span>). Costo = <strong>2</strong>,
+Successivo = <strong>E</strong>. * <strong>Verso G:</strong> Il percorso
+più breve è A <span class="math inline">\(\rightarrow\)</span> E <span
+class="math inline">\(\rightarrow\)</span> F <span
+class="math inline">\(\rightarrow\)</span> G (<span
+class="math inline">\(1+1+1=3\)</span>). Costo = <strong>3</strong>,
+Successivo = <strong>E</strong>. (Anche se G è lontanissimo, per
+iniziare il cammino A deve buttare il pacchetto verso E).</p>
+<hr />
+<h2
+id="capitolo-2-addressing-subnetting-nat-indirizzamento-ip-1">Capitolo
+2: Addressing, Subnetting &amp; NAT (Indirizzamento IP)</h2>
+<h3
+id="formulario-3-progettazione-reti-locali-e-subnetting-ad-albero">📝
+FORMULARIO 3: Progettazione Reti Locali e Subnetting ad Albero</h3>
+<h4 id="le-3-regole-doro-preliminari">🥇 LE 3 REGOLE D’ORO
+PRELIMINARI</h4>
+<ol type="1">
+<li><strong>La regola delle potenze del 2:</strong> Per sapere quanto
+deve essere “larga” una sottorete, prendi il numero di host richiesto
+dal testo e trova la <strong>potenza del 2 immediatamente
+superiore</strong>.
+<ul>
+<li><em>Esempio:</em> Se servono 44 host, la potenza superiore è <span
+class="math inline">\(2^6 = 64\)</span>. Significa che ti servono
+<strong>6 bit per gli host</strong>.</li>
+<li><em>Attenzione:</em> Ricorda sempre che in ogni blocco <strong>si
+perdono 2 indirizzi</strong> (il primo è l’Indirizzo di Rete, l’ultimo è
+il Broadcast). Se ti chiedono 63 host, <span
+class="math inline">\(2^6=64\)</span> non basta (64-2=62 utili), devi
+saltare a <span class="math inline">\(2^7=128\)</span>.</li>
+</ul></li>
+<li><strong>Il calcolo della Netmask:</strong> Se hai trovato che ti
+servono <span class="math inline">\(h\)</span> bit per gli host, la
+maschera di rete (in notazione CIDR) sarà sempre <strong>/ (32 -
+h)</strong>.
+<ul>
+<li><em>Esempio:</em> Con 6 bit per gli host, la maschera è <span
+class="math inline">\(/26\)</span> (cioè <span class="math inline">\(32
+- 6\)</span>). In decimale sarà <code>255.255.255.192</code> (perché
+l’ultimo byte ha i primi due bit a 1: <code>11000000</code>).</li>
+</ul></li>
+<li><strong>La regola del Router e del Gateway:</strong> Nelle soluzioni
+del professore, l’indirizzo IP assegnato al Router di una sottorete è
+(salvo diverse indicazioni) <strong>sempre l’ultimo indirizzo utile
+prima del Broadcast</strong> (Broadcast - 1). Il “Default Gateway” di
+una sottorete, invece, è sempre l’indirizzo IP del router “Padre” che
+sta sopra di lei nell’albero.</li>
+</ol>
+<h4 id="il-procedimento-passo-passo">📝 IL PROCEDIMENTO PASSO-PASSO</h4>
+<p>L’esercizio ti presenta un albero gerarchico: c’è Internet in cima,
+poi la Rete N (la radice), che si divide nei rami A e B, che a loro
+volta si dividono in A1, A2, ecc.</p>
+<ol type="1">
+<li><strong>Analizza la Rete Principale (N):</strong> Il testo fornisce
+sempre l’IP e il CIDR di partenza (es.
+<code>Network N = 155.136.248.0 / 21</code>).
+<ul>
+<li><em>Netmask:</em> converti il <code>/21</code> in decimale
+(<code>255.255.248.0</code>).</li>
+<li><em>Spazio totale:</em> <span class="math inline">\(32 - 21 =
+11\)</span> bit per gli host <span
+class="math inline">\(\rightarrow\)</span> <span
+class="math inline">\(2^{11} = 2048\)</span> indirizzi totali.</li>
+<li><em>Broadcast:</em> Metti a <code>1</code> tutti gli 11 bit di host
+dell’indirizzo base <span class="math inline">\(\rightarrow\)</span>
+<code>155.136.255.255</code>.</li>
+<li><em>Router IP:</em> È l’indirizzo prima del broadcast <span
+class="math inline">\(\rightarrow\)</span>
+<code>155.136.255.254</code>.</li>
+</ul></li>
+<li><strong>Ordina i rami per grandezza (FONDAMENTALE):</strong> Non
+devi assegnare gli indirizzi in ordine alfabetico, ma <strong>partendo
+sempre dalla sottorete che richiede più host!</strong> Se sullo stesso
+livello gerarchico la Subnet B richiede 520 host e la Subnet A ne
+richiede 220, <strong>devi calcolare prima la B e poi la A</strong> per
+non frammentare lo spazio.</li>
+<li><strong>Il metodo a Matrioska (Assegnazione a cascata):</strong>
+<ul>
+<li><em>I figli iniziano dove inizia il padre:</em> Il primissimo
+indirizzo della prima sottorete figlia (es. A1) <strong>coincide
+esattamente</strong> con il primo indirizzo della rete padre (A).</li>
+<li><em>I fratelli si accodano:</em> La seconda sottorete figlia (es.
+A2) inizierà <strong>esattamente all’indirizzo successivo</strong> al
+broadcast di A1.</li>
+<li><em>Il salto al ramo successivo:</em> Quando hai finito di calcolare
+tutto ciò che sta dentro il macro-blocco A, il ramo parallelo (es. B)
+inizierà all’indirizzo successivo all’ultimissimo indirizzo (broadcast)
+dell’intero macro-blocco A.</li>
+</ul></li>
+</ol>
+<h4 id="la-regola-del-salto-subnet-con-più-di-256-host">🚰 La Regola del
+“Salto” (Subnet con più di 256 Host)</h4>
+<p>Quando devi gestire più di 256 host, la dimensione del tuo blocco
+supera la capacità di un singolo byte. Questo significa che
+l’indirizzamento <strong>“trabocca” (fa riporto) dal 4° byte al 3°
+byte</strong> dell’indirizzo IP. In questi casi, la scorciatoia mentale
+è <strong>calcolare l’indirizzo di Broadcast lavorando sul 3° byte e poi
+“tornare indietro” per ricavare Router e Ultimo Host</strong>:</p>
+<ol type="1">
+<li><strong>Trova la potenza del due necessaria</strong> (es. per 900
+host serve un blocco da 1024).</li>
+<li><strong>Calcola il salto sul 3° byte:</strong> Dividi la potenza di
+due per 256.
+<ul>
+<li>Blocco da 512 <span class="math inline">\(\rightarrow\)</span> <span
+class="math inline">\(512 / 256 =\)</span> <strong>2</strong></li>
+<li>Blocco da 1024 <span class="math inline">\(\rightarrow\)</span>
+<span class="math inline">\(1024 / 256 =\)</span>
+<strong>4</strong></li>
+<li>Blocco da 2048 <span class="math inline">\(\rightarrow\)</span>
+<span class="math inline">\(2048 / 256 =\)</span>
+<strong>8</strong></li>
+</ul></li>
+<li><strong>Calcola il Broadcast:</strong> Prendi il 3° byte
+dell’Indirizzo di Rete, aggiungi il <strong>(Salto - 1)</strong>, e
+metti <strong>.255</strong> nel 4° byte.</li>
+<li><strong>Torna indietro:</strong> Togli 1 per il Router (Broadcast -
+1), togli un altro 1 per l’Ultimo Host (Router - 1).</li>
+</ol>
+<h5 id="esempio-1-blocco-da-1024-host-subnet-a-del-compito">Esempio 1:
+Blocco da 1024 host (Subnet A del compito)</h5>
+<ul>
+<li>Requisito: 999 host. Potenza del due superiore:
+<strong>1024</strong>.</li>
+<li>Indirizzo di rete di partenza assegnato:
+<code>155.155.248.0 /22</code>.</li>
+<li><em>Calcolo del salto:</em> <span class="math inline">\(1024 / 256
+=\)</span> <strong>4</strong></li>
+<li><em>Rete:</em> <code>155.155.248.0</code></li>
+<li><em>Primo Host:</em> (Rete + 1) <span
+class="math inline">\(\rightarrow\)</span>
+<code>155.155.248.1</code></li>
+<li><em>Calcolo Broadcast:</em> Prendo il 3° byte (<code>248</code>),
+sommo il Salto meno uno (<code>4 - 1 = 3</code>). Diventa
+<code>251</code>. Metto <code>.255</code> in fondo <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>155.155.251.255</code></strong></li>
+<li><em>Router:</em> (Broadcast - 1) <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>155.155.251.254</code></strong></li>
+<li><em>Ultimo Host:</em> (Router - 1) <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>155.155.251.253</code></strong></li>
+</ul>
+<h5 id="esempio-2-blocco-da-512-host-subnet-a2-del-compito">Esempio 2:
+Blocco da 512 host (Subnet A2 del compito)</h5>
+<ul>
+<li>Requisito: 331 host. Potenza del due superiore:
+<strong>512</strong>.</li>
+<li>Indirizzo di rete di partenza assegnato:
+<code>122.100.180.0 /23</code>.</li>
+<li><em>Calcolo del salto:</em> <span class="math inline">\(512 / 256
+=\)</span> <strong>2</strong></li>
+<li><em>Rete:</em> <code>122.100.180.0</code></li>
+<li><em>Primo Host:</em> (Rete + 1) <span
+class="math inline">\(\rightarrow\)</span>
+<code>122.100.180.1</code></li>
+<li><em>Calcolo Broadcast:</em> Prendo il 3° byte (<code>180</code>),
+sommo il Salto meno uno (<code>2 - 1 = 1</code>). Diventa
+<code>181</code>. Metto <code>.255</code> in fondo <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>122.100.181.255</code></strong></li>
+<li><em>Router:</em> (Broadcast - 1) <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>122.100.181.254</code></strong></li>
+<li><em>Ultimo Host:</em> (Router - 1) <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>122.100.181.253</code></strong></li>
+</ul>
+<h4
+id="la-regola-veloce-del-potenza-di-due---4-subnet-con-meno-di-256-host">⚡
+La Regola Veloce del “(Potenza di due) - 4” (Subnet con meno di 256
+Host)</h4>
+<p>Se la rete richiede meno di 256 host (ovvero finché il blocco è più
+piccolo di 256 indirizzi, come 8, 16, 32, 64, 128, e le operazioni
+avvengono tutte all’interno del 4° byte), puoi calcolare l’Ultimo Host
+direttamente sommando <code>(Dimensione del blocco) - 4</code> al Primo
+Host. 1. Trovi la potenza del due necessaria (es. 64). 2.
+<strong>Rete:</strong> Base (es. .0). 3. <strong>Primo host:</strong>
+Base + 1 (es. .1). 4. <strong>Ultimo host:</strong> Primo host + (64 -
+4) = Primo host + 60 (es. .61). 5. <strong>Router:</strong> Ultimo host
++ 1 (es. .62). 6. <strong>Broadcast:</strong> Router + 1 (es. .63).</p>
+<hr />
+<h3 id="formulario-4-supernetting-aggregazione-di-rotte">✂️ FORMULARIO
+4: Supernetting (Aggregazione di Rotte)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Il testo ti fornisce due o più
+reti (o indirizzi IP) e ti chiede se è possibile fare “super-netting”
+per accorparle in un’unica super-rete, indicando il nuovo indirizzo IP e
+la nuova netmask. L’obiettivo è trovare la “radice comune” binaria più
+lunga tra gli indirizzi.</p>
+<ul>
+<li><strong>PASSO 1: Converti in binario il byte critico</strong> Guarda
+gli indirizzi IP forniti e individua in quale “blocco” (byte) i numeri
+iniziano a differire. Converti solo quel byte in binario.
+<em>Esempio:</em> Dati <code>55.111.11.32</code> e
+<code>55.112.24.97</code>. Il byte critico è il secondo (111 vs 112).
+<ul>
+<li>111 = <code>01101111</code></li>
+<li>112 = <code>01110000</code></li>
+</ul></li>
+<li><strong>PASSO 2: Trova il “Match” (i bit identici)</strong> Metti in
+colonna i due byte binari e, partendo da sinistra, conta quanti bit sono
+esattamente uguali prima di trovare una differenza.
+<ul>
+<li>55 . <strong>011</strong>01111</li>
+<li>55 . <strong>011</strong>10000 I primi 3 bit del secondo byte
+(<code>011</code>) sono identici.</li>
+</ul></li>
+<li><strong>PASSO 3: Calcola la nuova Netmask (/N)</strong> Somma tutti
+i bit uguali partendo dal primo byte. Quella è la tua nuova maschera
+CIDR. <em>Esempio:</em> Il primo byte (<code>55</code>) ha 8 bit
+identici. Il secondo byte ha 3 bit identici. Nuovo CIDR: <span
+class="math inline">\(8 + 3 = \mathbf{/11}\)</span>. In decimale,
+<code>/11</code> significa <code>255.224.0.0</code> (il secondo byte ha
+i primi 3 bit a 1, ovvero <code>11100000</code>).</li>
+<li><strong>PASSO 4: Trova l’Indirizzo della Super-rete</strong> Prendi
+i bit identici trovati e metti a zero tutti gli altri bit a destra.
+<ul>
+<li>Byte 1: <code>55</code></li>
+<li>Byte 2: <code>011</code> seguito da cinque zeri <span
+class="math inline">\(\rightarrow\)</span> <code>01100000</code> (che in
+decimale fa <strong>96</strong>).</li>
+<li>Byte 3 e 4: tutti zeri <span
+class="math inline">\(\rightarrow\)</span> <code>.0.0</code> L’indirizzo
+della Super-rete è <strong><code>55.96.0.0 / 11</code></strong>.</li>
+</ul></li>
+</ul>
+<hr />
+<h3 id="formulario-5-tabelle-nat-e-tracciamento-pacchetti">🎛 FORMULARIO
+5: Tabelle NAT e Tracciamento Pacchetti</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Ti presenta uno schema visivo
+con un Host in una rete privata (LAN), un Router NAT in mezzo, e un
+Server su Internet (WAN). Il tuo scopo è compilare la tabella interna
+del NAT e gli Header (Sorgente e Destinazione) dei 4 pacchetti in
+volo.</p>
+<p><strong>La Regola d’Oro:</strong> Il NAT modifica solo l’indirizzo e
+la porta del mittente in uscita verso Internet, e solo l’indirizzo e la
+porta del destinatario in ingresso verso la rete locale. L’indirizzo e
+la porta del Server Esterno <strong>non cambiano MAI</strong> in nessun
+pacchetto.</p>
+<h4 id="i-3-attori-in-gioco">🧱 I 3 ATTORI IN GIOCO</h4>
+<p>Prima di scrivere, estrai dal disegno dell’esercizio questi 3 dati:
+1. <strong>L’Host Privato (Host A):</strong> Trova il suo IP privato
+(es. <code>10.0.0.2</code>) e la sua porta generata casualmente (es.
+<code>15667</code>). 2. <strong>Il Server Esterno (Server S):</strong>
+Trova il suo IP pubblico (es. <code>78.12.45.17</code>) e la sua porta
+di ascolto (es. <code>2247</code>). 3. <strong>Il Router NAT (Lato
+Internet):</strong> Trova il suo IP pubblico che affaccia su Internet
+(es. <code>138.76.29.7</code>).</p>
+<h4 id="il-procedimento-passo-passo-1">📝 IL PROCEDIMENTO
+PASSO-PASSO</h4>
+<ul>
+<li><strong>PASSO 1: Il Pacchetto in Uscita sulla Rete Privata (Host
+<span class="math inline">\(\rightarrow\)</span> Router NAT)</strong>
+L’host A crea il pacchetto originale.
+<ul>
+<li><strong>S (Source):</strong> IP e Porta dell’Host A.</li>
+<li><strong>D (Destination):</strong> IP e Porta del Server S.</li>
+</ul></li>
+<li><strong>PASSO 2: Compila la Tabella NAT (Translation Table)</strong>
+Il Router riceve il pacchetto e maschera l’Host A con il proprio IP
+pubblico, inventandosi una nuova porta per riconoscere la conversazione.
+<em>(Se il testo non fornisce questa porta, inventane una alta, es.
+<code>5001</code>).</em>
+<ul>
+<li><strong>LAN SIDE (Lato Privato):</strong> L’IP e la Porta originali
+dell’Host A.</li>
+<li><strong>WAN SIDE (Lato Pubblico):</strong> L’IP pubblico del Router
+NAT e la nuova porta inventata.</li>
+</ul></li>
+<li><strong>PASSO 3: Il Pacchetto in Uscita su Internet (Router NAT
+<span class="math inline">\(\rightarrow\)</span> Server S)</strong> Il
+router riscrive il mittente del pacchetto guardando la riga “WAN SIDE”
+che hai appena creato nella tabella.
+<ul>
+<li><strong>S (Source):</strong> IP pubblico del Router NAT e Nuova
+Porta inventata.</li>
+<li><strong>D (Destination):</strong> IP e Porta del Server S (Rimangono
+invariati!).</li>
+</ul></li>
+<li><strong>PASSO 4: Il Pacchetto di Risposta su Internet (Server S
+<span class="math inline">\(\rightarrow\)</span> Router NAT)</strong> Il
+server S risponde invertendo Sorgente e Destinazione del pacchetto che
+ha appena ricevuto.
+<ul>
+<li><strong>S (Source):</strong> IP e Porta del Server S.</li>
+<li><strong>D (Destination):</strong> IP pubblico del Router NAT e Nuova
+Porta inventata.</li>
+</ul></li>
+<li><strong>PASSO 5: Il Pacchetto di Risposta sulla Rete Privata (Router
+NAT <span class="math inline">\(\rightarrow\)</span> Host A)</strong> Il
+router riceve la risposta, guarda la Tabella NAT, riconosce la porta ed
+effettua il forwarding.
+<ul>
+<li><strong>S (Source):</strong> IP e Porta del Server S (Rimangono
+invariati!).</li>
+<li><strong>D (Destination):</strong> IP e Porta dell’Host A.</li>
+</ul></li>
+</ul>
+<h5 id="esempio-pratico-basato-sullesame-di-gennaio-2021">🛠 Esempio
+Pratico (Basato sull’esame di Gennaio 2021)</h5>
+<p>Host A (<code>10.0.0.2</code>, porta <code>15667</code>), Server S
+(<code>78.12.45.17</code>, porta <code>2247</code>), Router NAT
+(<code>138.76.29.7</code>). Ci inventiamo la porta NAT
+<code>5001</code>.</p>
+<ol type="1">
+<li><strong>Tabella NAT:</strong>
+<ul>
+<li><strong>WAN SIDE:</strong> <code>138.76.29.7, 5001</code></li>
+<li><strong>LAN SIDE:</strong> <code>10.0.0.2, 15667</code></li>
+</ul></li>
+<li><strong>Private Network packet header (Invio <span
+class="math inline">\(\rightarrow\)</span>):</strong>
+<ul>
+<li><strong>S:</strong> <code>10.0.0.2, 15667</code> |
+<strong>D:</strong> <code>78.12.45.17, 2247</code></li>
+</ul></li>
+<li><strong>Internet packet header (Invio <span
+class="math inline">\(\rightarrow\)</span>):</strong>
+<ul>
+<li><strong>S:</strong> <code>138.76.29.7, 5001</code> |
+<strong>D:</strong> <code>78.12.45.17, 2247</code></li>
+</ul></li>
+<li><strong>Internet packet header (Risposta <span
+class="math inline">\(\leftarrow\)</span>):</strong>
+<ul>
+<li><strong>S:</strong> <code>78.12.45.17, 2247</code> |
+<strong>D:</strong> <code>138.76.29.7, 5001</code></li>
+</ul></li>
+<li><strong>Private Network packet header (Risposta <span
+class="math inline">\(\leftarrow\)</span>):</strong>
+<ul>
+<li><strong>S:</strong> <code>78.12.45.17, 2247</code> |
+<strong>D:</strong> <code>10.0.0.2, 15667</code></li>
+</ul></li>
+</ol>
+<hr />
+<h2
+id="capitolo-3-transmission-latenz-performance-prestazioni-del-canale-1">Capitolo
+3: Transmission, Latenz &amp; Performance (Prestazioni del Canale)</h2>
+<h3 id="formulario-6-prestazioni-del-tubo-tcpip-capacità-in-volo">🚰
+FORMULARIO 6: Prestazioni del “Tubo” TCP/IP (Capacità in Volo)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Il testo recita <em>“Gli
+elaboratori A e B sono collegati da una rete con ampiezza di banda BW e
+RTT… Si calcoli il numero massimo <span
+class="math inline">\(N_{IP}\)</span> di pacchetti IP della dimensione
+massima che A può inviare prima di ricevere un bit di
+acknowledgement”</em>.</p>
+<p>Questo è un esercizio matematico di calcolo della “Capacità in volo”
+del canale. A deve riempire il tubo di pacchetti mentre aspetta che la
+conferma di B (l’ACK) faccia il viaggio di ritorno.</p>
+<ul>
+<li><p><strong>PASSO 1: Fissa la dimensione del Pacchetto Massimo (<span
+class="math inline">\(MAX\_IP\)</span>)</strong> Il protocollo IPv4 ha
+un limite rigido. Un datagramma completo non può superare i <span
+class="math inline">\(65535 \text{ Byte}\)</span> (pari a <span
+class="math inline">\(2^{16} - 1\)</span>). Poiché la banda viene data
+in bit al secondo, <strong>converti subito i Byte in bit</strong>:
+<strong><span class="math inline">\(MAX\_IP = 65535 \times 8 =
+\mathbf{524.280 \text{ bit}}\)</span></strong> Questo è il tuo
+“mattoncino” fisso.</p></li>
+<li><p><strong>PASSO 2: Calcola la Capacità in Volo (<span
+class="math inline">\(2C\)</span>)</strong> Il testo fornisce il
+<em>Round Trip Time</em> (RTT), che è il tempo di andata e ritorno
+(<span class="math inline">\(RTT = 2 \times \text{Ritardo } D\)</span>).
+Poiché l’ACK impiega un tempo <span class="math inline">\(RTT\)</span>
+totale dal momento in cui il primo bit parte, il mittente può
+trasmettere ininterrottamente per tutto l’intero <span
+class="math inline">\(RTT\)</span> prima di essere interrotto. Quindi,
+la quantità di bit totali che entrano nel tubo è: <strong><span
+class="math inline">\(Bit\_Totali = \text{RTT (in secondi)} \times
+\text{Banda (in bps)}\)</span></strong> <em>(Esempio: se <span
+class="math inline">\(RTT = 200 \text{ ms}\)</span> e Banda = <span
+class="math inline">\(1 \text{ Gbps}\)</span> <span
+class="math inline">\(\rightarrow\)</span> <span
+class="math inline">\(0,2 \text{ s} \times 10^9 \text{ bps} = 2 \times
+10^8 \text{ bit}\)</span>).</em></p></li>
+<li><p><strong>PASSO 3: La Divisione (Troncata)</strong> Dividi la
+capacità del tubo per la dimensione del mattoncino calcolato al Passo 1
+per ottenere il numero di pacchetti (<span
+class="math inline">\(N_{IP}\)</span>): <strong><span
+class="math inline">\(N_{IP} = \lfloor
+\frac{\text{Bit\_Totali}}{524.280} \rfloor\)</span></strong></p>
+<p>⚠️ <strong>Attenzione:</strong> Le parentesi <span
+class="math inline">\(\lfloor \dots \rfloor\)</span> indicano che devi
+<strong>sempre approssimare per difetto</strong> (troncare i decimali).
+Se ottieni <span class="math inline">\(19,07\)</span>, la risposta è
+<strong>19 pacchetti</strong>, perché il testo chiede quanti pacchetti
+<em>completi</em> possono essere spediti.</p></li>
+</ul>
+<hr />
+<h3
+id="formulario-7-ritardi-su-nodi-multipli-store-forward-vs-cut-through">⚡
+FORMULARIO 7: Ritardi su Nodi Multipli (Store &amp; Forward vs
+Cut-Through)</h3>
+<p><strong>🔍 Il concetto:</strong> Questo esercizio calcola le latenze
+di rete in scenari con più nodi intermedi. La chiave è distinguere se il
+nodo aspetta di avere in mano tutto il pacchetto prima di passarlo
+(Store &amp; Forward), o se lo lancia via appena legge l’header
+(Cut-Through).</p>
+<h4 id="i-dati-preliminari-la-tua-cassetta-degli-attrezzi">🧱 I DATI
+PRELIMINARI (La tua cassetta degli attrezzi)</h4>
+<p>Indipendentemente dalla modalità, calcola questi due mattoncini base
+per un singolo link: 1. <strong>Ritardo di Trasmissione di 1 intero
+pacchetto (<span class="math inline">\(T\)</span>):</strong> <span
+class="math inline">\(T = \frac{\text{Dimensione dell&#39;intero
+pacchetto (bit)}}{\text{Banda (BW in bps)}}\)</span> 2. <strong>Ritardo
+di Propagazione (<span class="math inline">\(P\)</span>):</strong> Se
+non ti viene dato già in microsecondi (<span class="math inline">\(\mu
+s\)</span>), lo calcoli come <span class="math inline">\(P =
+\frac{\text{Distanza}}{\text{Velocità del segnale}}\)</span>. 3.
+<strong>Conta i Link (<span class="math inline">\(N\)</span>):</strong>
+Il numero di “salti” (link fisici) è sempre uguale al <strong>numero di
+switch/router + 1</strong>. <em>(Esempio: se c’è 1 switch in mezzo, i
+link sono 2. Se ci sono 3 switch, i link sono 4).</em></p>
+<h4 id="modalità-a-store-forward-memorizza-e-inoltra">🐌 MODALITÀ A:
+“STORE &amp; FORWARD” (Memorizza e Inoltra)</h4>
+<p>In questa modalità, lo switch riceve l’intero pacchetto bit per bit,
+lo salva in memoria, e solo alla fine inizia a ritrasmetterlo sul cavo
+successivo. Poiché il pacchetto deve subire l’intero tempo di
+trasmissione su ogni singolo cavo, la latenza totale (<span
+class="math inline">\(L\)</span>) è la somma dei ritardi di trasmissione
+e propagazione moltiplicata per il numero di link (<span
+class="math inline">\(N\)</span>). <strong><span
+class="math inline">\(L_{Totale} = (N \times T) + (N \times
+P)\)</span></strong></p>
+<h5 id="esempio-pratico-dallesame-del-5-giugno-2012">🛠 Esempio Pratico
+(Dall’esame del 5 Giugno 2012):</h5>
+<ul>
+<li><em>Dati:</em> 3 Switch (quindi <strong>4 Link</strong>), Banda = 1
+Gbps, Pacchetto = 5000 bit, Propagazione <span
+class="math inline">\(P\)</span> = 10 <span class="math inline">\(\mu
+s\)</span> per link.</li>
+<li><em>Calcolo mattoncini:</em> <span class="math inline">\(T =
+\frac{5000 \text{ bit}}{10^9 \text{ bps}} = 5 \times 10^{-6} \text{ s} =
+\mathbf{5 \ \mu s}\)</span>. <span class="math inline">\(P = \mathbf{10
+\ \mu s}\)</span>.</li>
+<li><em>Calcolo Store &amp; Forward:</em> <span class="math inline">\(L
+= (4 \times 5 \ \mu s) + (4 \times 10 \ \mu s) = 20 + 40 = \mathbf{60 \
+\mu s}\)</span>.</li>
+</ul>
+<h4 id="modalità-b-cut-through-inoltro-rapido">⚡ MODALITÀ B:
+“CUT-THROUGH” (Inoltro Rapido)</h4>
+<p>In questa modalità, lo switch non aspetta tutto il pacchetto: legge
+solo i primissimi bit dell’intestazione (header) e inizia a trasmettere
+il pacchetto sul cavo successivo mentre la coda sta ancora entrando.</p>
+<ol type="1">
+<li><strong>Il Nuovo Mattoncino (Cut-Through Delay - <span
+class="math inline">\(CTD\)</span>):</strong> Devi calcolare quanto
+tempo impiega lo switch a leggere quei bit iniziali dell’header.
+<strong><span class="math inline">\(CTD = \frac{\text{Numero di bit
+letti}}{\text{Banda (BW in bps)}}\)</span></strong></li>
+<li><strong>La Formula Infallibile:</strong> L’intero pacchetto subisce
+il ritardo di trasmissione (<span class="math inline">\(T\)</span>)
+<strong>una sola volta</strong> (quella necessaria al mittente originale
+per metterlo sul primo cavo). Tutti i nodi successivi aggiungono solo il
+piccolissimo ritardo di <span class="math inline">\(CTD\)</span>. La
+propagazione, invece, si paga su tutti i cavi. <strong><span
+class="math inline">\(L_{Totale} = T + (N \times P) + (\text{Numero
+Switch} \times CTD)\)</span></strong></li>
+</ol>
+<h5 id="esempio-pratico-variante-cut-through-2012">🛠 Esempio Pratico
+(Variante Cut-Through, 2012):</h5>
+<ul>
+<li><em>Dati:</em> Stessa rete di prima (3 Switch, <strong>4
+Link</strong>, <span class="math inline">\(T = 5 \ \mu s\)</span>, <span
+class="math inline">\(P = 10 \ \mu s\)</span>). Lo switch inoltra dopo
+aver letto <strong>128 bit</strong>.</li>
+<li><em>Calcolo CTD:</em> <span class="math inline">\(CTD = \frac{128
+\text{ bit}}{10^9 \text{ bps}} = 128 \text{ ns} = \mathbf{0,128 \ \mu
+s}\)</span>.</li>
+<li><em>Calcolo Cut-Through:</em>
+<ul>
+<li><span class="math inline">\(T\)</span> (pagato 1 volta) = <span
+class="math inline">\(5 \ \mu s\)</span>.</li>
+<li>Propagazione totale (4 link) = <span class="math inline">\(4 \times
+10 \ \mu s = 40 \ \mu s\)</span>.</li>
+<li>Ritardo dei 3 switch = <span class="math inline">\(3 \times 0,128 \
+\mu s = 0,384 \ \mu s\)</span>.</li>
+<li><strong><span class="math inline">\(L = 5 + 40 + 0,384 =
+\mathbf{45,384 \ \mu s}\)</span></strong>.</li>
+</ul></li>
+</ul>
+<hr />
+<h3
+id="formulario-8-frammentazione-mac-e-ritardo-di-trasmissione-puro-ieee-802.3">📦
+FORMULARIO 8: Frammentazione MAC e Ritardo di Trasmissione Puro (IEEE
+802.3)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Il testo ti chiede di
+calcolare il Ritardo di Trasmissione (<span
+class="math inline">\(RdT\)</span>) di un file abbastanza grande (es. 1
+MB, 64 KB) su una rete Ethernet (IEEE 802.3) con una certa banda,
+nominandoti esplicitamente “indirizzi MAC di 6 B”.</p>
+<p><strong>LA REGOLA D’ORO (L’Header Ethernet):</strong> Quando un file
+viene messo sul cavo, viene spezzettato in frammenti (Payload) che
+possono contenere <strong>al massimo 1500 Byte</strong>. A ciascun
+frammento il protocollo IEEE 802.3 deve per forza “appiccicare”
+un’intestazione e una coda (Header + Trailer) che pesano
+<strong>esattamente 26 Byte</strong>. Devi sapere a memoria da cosa sono
+composti questi 26 Byte: * <strong>7 B</strong> di Preamble (Preambolo
+per sincronizzare il clock) * <strong>1 B</strong> di Start-of-frame
+(Delimitatore di inizio) * <strong>6 B</strong> di MAC Destinazione *
+<strong>6 B</strong> di MAC Sorgente * <strong>2 B</strong> di Lunghezza
+* <strong>4 B</strong> di Checksum (Controllo errori in coda)
+<em>(Totale = 26 Byte fissi per ogni pacchetto!)</em></p>
+<hr />
+<h4 id="il-procedimento-passo-passo-applicato-al-9-sett.-2015">📝 IL
+PROCEDIMENTO PASSO-PASSO (Applicato al 9 Sett. 2015)</h4>
+<p><em>Dati dell’esercizio: Oggetto <span class="math inline">\(O = 1
+\text{ MB}\)</span>, Banda = <span class="math inline">\(10 \text{
+Gbps}\)</span> (<span class="math inline">\(10^{10} \text{
+bps}\)</span>).</em></p>
+<p><strong>PASSO 1: Converti l’oggetto in Byte esatti</strong> Non usare
+<span class="math inline">\(1.000.000\)</span>. Nel mondo informatico, 1
+MegaByte è una potenza del due! <span class="math inline">\(1 \text{ MB}
+= 2^{20} \text{ B} = \mathbf{1.048.576 \text{ B}}\)</span>.</p>
+<p><strong>PASSO 2: Trova quanti “vagoni” pieni e il resto</strong>
+Dividi la dimensione totale per il payload massimo di 1500 B. <span
+class="math inline">\(1.048.576 / 1500 = \mathbf{699}\)</span> pacchetti
+pieni, con un avanzo decimale. * Dati nei pacchetti pieni: <span
+class="math inline">\(699 \times 1500 = 1.048.500 \text{ B}\)</span>. *
+Dati “avanzati” per l’ultimissimo pacchetto: <span
+class="math inline">\(1.048.576 - 1.048.500 = \mathbf{76 \text{
+B}}\)</span>. <em>(Hai quindi 699 frame piene + 1 frame semi-vuota, per
+un totale di 700 frames)</em>.</p>
+<p><strong>PASSO 3: Calcola la dimensione fisica totale dei
+pacchetti</strong> Ora aggiungi i <strong>26 B</strong> di overhead
+Ethernet a ciascuna tipologia di pacchetto. * <strong>Dimensione Frame
+Piena:</strong> <span class="math inline">\(1500 \text{ B} + 26 \text{
+B} = \mathbf{1526 \text{ B}}\)</span>. * <strong>Dimensione Ultima
+Frame:</strong> <span class="math inline">\(76 \text{ B} + 26 \text{ B}
+= \mathbf{112 \text{ B}}\)</span>. <em>(Nota: il campo “padding” si usa
+solo se il frame è minuscolo e non raggiunge i 64 B totali per la
+rilevazione delle collisioni, ma qui l’ultimo frame è 112 B, quindi il
+padding è zero)</em>.</p>
+<p><strong>PASSO 4: Calcola i Ritardi di Trasmissione (<span
+class="math inline">\(RdT\)</span>) in microsecondi</strong> Applica la
+formula classica <span class="math inline">\(RdT =
+\frac{\text{Dimensione in bit}}{\text{Banda in bps}}\)</span>. Ricorda
+sempre di <strong>moltiplicare per 8</strong> per passare da Byte a bit!
+* <strong>RdT Frame Piena:</strong> <span
+class="math inline">\(\frac{1526 \times 8}{10^{10}} =
+\frac{12208}{10^{10}} \text{ s} = 1,2208 \times 10^{-6} \text{ s} =
+\mathbf{1,2208 \ \mu s}\)</span>. * <strong>RdT Ultima Frame:</strong>
+<span class="math inline">\(\frac{112 \times 8}{10^{10}} =
+\frac{896}{10^{10}} \text{ s} = 0,0896 \times 10^{-6} \text{ s} =
+\mathbf{0,0896 \ \mu s}\)</span>.</p>
+<p><strong>PASSO 5: Somma Tutto</strong> Moltiplica il RdT della frame
+piena per il numero di frame piene (699) e somma l’ultimo pezzettino.
+<span class="math inline">\(\text{RdT Totale} = (699 \times 1,2208 \ \mu
+s) + 0,0896 \ \mu s = 853,3392 + 0,0896 = \mathbf{854,2352 \ \mu
+s}\)</span>.</p>
+<hr />
+<h3 id="formulario-9-topologie-di-rete-e-ritardi-con-o-senza-ack">⏱️
+FORMULARIO 9: Topologie di Rete e Ritardi (Con o senza ACK)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> L’esercizio si divide in due
+macrocasi a seconda che il testo chieda o meno di considerare i messaggi
+di conferma (ACK).</p>
+<p>Prima di applicare le formule, scrivi sempre sul foglio le <strong>3
+conversioni obbligatorie</strong>: 1. <strong>I Dati (File e
+Frame):</strong> Vanno sempre in <strong>bit</strong> (moltiplica i Byte
+per 8). Fai attenzione ai prefissi: <span class="math inline">\(1 \text{
+KB} = 1024 \text{ Byte}\)</span>, <span class="math inline">\(1 \text{
+MB} = 1024 \text{ KB}\)</span>. 2. <strong>La Banda (Capacità):</strong>
+Va sempre in <strong>bps</strong> (potenze del dieci). <span
+class="math inline">\(100 \text{ Mbps} = 100 \times 10^6 \text{
+bps}\)</span>. 3. <strong>Il Ritardo di Trasmissione (<span
+class="math inline">\(T\)</span>):</strong> Si calcola come <span
+class="math inline">\(T = \frac{\text{bit da trasmettere}}{\text{bps
+della banda}}\)</span>.</p>
+<h4 id="i-parametri-base-da-calcolare-sempre-allinizio">I Parametri Base
+da calcolare sempre all’inizio</h4>
+<ul>
+<li><strong><span class="math inline">\(T_{tot}\)</span>:</strong> Il
+tempo per trasmettere l’intero volume di dati (es. se sono 2 file da
+100MB, calcola <span class="math inline">\(T\)</span> su 200MB
+totali).</li>
+<li><strong><span class="math inline">\(P\)</span>:</strong> Il tempo di
+propagazione sul singolo segmento (fornito dal testo, es. <span
+class="math inline">\(1 \mu s\)</span>).</li>
+<li><strong><span class="math inline">\(T_{frame}\)</span>:</strong> Il
+tempo di trasmissione di un singolo frame MAC (dimensione in bit di 1
+singolo frame diviso la Banda).</li>
+<li><strong><span class="math inline">\(N_{frame}\)</span>:</strong> Il
+numero totale di frame (dimensione totale diviso dimensione del singolo
+frame).</li>
+</ul>
+<hr />
+<h4
+id="casistica-1-trasmissione-continua-tempo-minimo-senza-ack">CASISTICA
+1: Trasmissione CONTINUA (“Tempo minimo” / Senza ACK)</h4>
+<p><strong>🔍 Come riconoscerla:</strong> Il testo chiede semplicemente
+il “tempo totale minimo” e <strong>NON</strong> fa alcuna menzione agli
+Acknowledgement (ACK). Si assume che l’host trasmetta tutto a
+raffica.</p>
+<ul>
+<li><strong>A) Topologia a BUS Condiviso (o HUB unico)</strong> C’è un
+solo canale fisico (l’Hub è un ripetitore di livello 1 e non memorizza).
+L’host trasmette tutti i dati, e si attende che l’ultimo bit arrivi in
+fondo al cavo. <strong><span class="math inline">\(L = T_{tot} +
+P\)</span></strong></li>
+<li><strong>B) Topologia a STELLA con SWITCH CENTRALE</strong> Lo Switch
+usa lo <em>Store and Forward</em> (Livello 2 MAC). Quando riceve
+l’ultimo frame del file, deve prima memorizzarlo tutto (ritardo pari a
+<span class="math inline">\(T_{frame}\)</span>) prima di rimetterlo sul
+cavo uscente verso la destinazione. <strong><span
+class="math inline">\(L = T_{tot} + P_{host \rightarrow switch} +
+T_{frame} + P_{switch \rightarrow dest}\)</span></strong></li>
+</ul>
+<hr />
+<h4
+id="casistica-2-trasmissione-con-ritardo-indotto-dagli-ack">CASISTICA 2:
+Trasmissione con “Ritardo indotto dagli ACK”</h4>
+<p><strong>🔍 Come riconoscerla:</strong> Il testo contiene la frase:
+<em>“Trascurare la dimensione degli Ack, ma non il loro ritardo
+indotto”</em>. Questo significa che per <strong>ogni singolo
+frame</strong>, il mittente deve aspettare che il segnale arrivi a
+destinazione e che l’ACK torni fisicamente indietro prima di inviare il
+frame successivo.</p>
+<ul>
+<li><strong>A) Topologia con HUB CENTRALE (Ritardo con ACK)</strong>
+L’Hub non trattiene i frame. Ma il segnale deve attraversare 2 segmenti
+per andare dal Mittente alla Destinazione (Host -&gt; Hub -&gt; Dest) e
+altri 2 segmenti per il ritorno dell’ACK. Totale: <strong>4
+viaggi</strong> per ogni frame. <strong><span class="math inline">\(L =
+T_{tot} + (N_{frame} \times 4P)\)</span></strong> <em>(Esempio: <span
+class="math inline">\(16 \text{ s di trasmissione} + (2.000.000 \text{
+frame} \times 4 \mu s) = 16 + 8 = 24 \text{
+secondi}\)</span>).</em></li>
+<li><strong>B) Topologia a STELLA con SWITCH CENTRALE (Ritardo con
+ACK)</strong> In aggiunta ai 4 viaggi fisici (<span
+class="math inline">\(4P\)</span>), lo switch impone il suo ritardo
+<em>Store and Forward</em> (<span
+class="math inline">\(T_{frame}\)</span>) per ogni frame che attraversa
+il centro. Poiché si trascura la dimensione degli ACK, lo switch
+ritarderà solo i frame dati di andata. <strong><span
+class="math inline">\(L = T_{tot} + (N_{frame} \times 4P) + (N_{frame}
+\times T_{frame\_switch})\)</span></strong></li>
+</ul>
+<hr />
+<h3 id="formulario-10-modulazioni-ofdm-e-calcolo-del-bitrate">📊
+FORMULARIO 10: Modulazioni OFDM e Calcolo del Bitrate</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Esercizi sulle Modulazioni
+(OFDM, QPSK, QAM) e il calcolo del Bitrate. L’obiettivo è capire quanta
+informazione passa nel canale in base a quanto sono complessi i simboli
+che viaggiano nelle sub-carrier.</p>
+<h4 id="passo-0-il-dizionario-delle-modulazioni-da-sapere-a-memoria">📚
+PASSO 0: Il Dizionario delle Modulazioni (Da sapere a memoria!)</h4>
+<p>Ogni codifica utilizza un certo numero di <em>simboli</em> diversi
+sul diagramma di fase/ampiezza. A noi interessa sapere quanti bit
+trasporta un singolo simbolo (calcolato come <span
+class="math inline">\(\log_2(\text{numero di simboli})\)</span>): *
+<strong>BPSK</strong> (Binary PSK): 2 simboli <span
+class="math inline">\(\rightarrow\)</span> <strong>1
+bit/simbolo</strong> * <strong>QPSK</strong> (Quadrature PSK): 4 simboli
+<span class="math inline">\(\rightarrow\)</span> <strong>2
+bit/simbolo</strong> * <strong>8-QAM</strong>: 8 simboli <span
+class="math inline">\(\rightarrow\)</span> <strong>3
+bit/simbolo</strong> * <strong>16-QAM</strong>: 16 simboli <span
+class="math inline">\(\rightarrow\)</span> <strong>4
+bit/simbolo</strong> * <strong>64-QAM</strong>: 64 simboli <span
+class="math inline">\(\rightarrow\)</span> <strong>6
+bit/simbolo</strong></p>
+<h4 id="le-2-formule-fondamentali">🧮 LE 2 FORMULE FONDAMENTALI</h4>
+<h5 id="formula-1-calcolo-del-bitrate-nominale-del-canale">FORMULA 1:
+Calcolo del Bitrate Nominale del canale</h5>
+<p><strong><span class="math inline">\(\text{Bitrate Nominale (bps)} =
+\text{Sub-carrier} \times \text{Symbol Rate} \times
+\text{Bit/Simbolo}\)</span></strong> * <strong>Sub-carrier:</strong> I
+canali paralleli. Se il testo dice <em>OFDM a 40 sub-carrier</em>, usa
+40. Se dice <em>canale narrowband (singola frequenza)</em>, usa 1. *
+<strong>Symbol Rate:</strong> I simboli al secondo generati dal sistema
+(es. 500.000 Sym/sec). * <strong>Bit/Simbolo:</strong> Il valore della
+tabellina al Passo 0 (es. QPSK = 2).</p>
+<h5 id="formula-2-calcolo-del-tempo-di-trasmissione">FORMULA 2: Calcolo
+del Tempo di Trasmissione</h5>
+<p><strong><span class="math inline">\(T_{trasmissione} =
+\frac{\text{Dimensione del File (in bit!)}}{\text{Bitrate Nominale (in
+bps)}}\)</span></strong> * <em>Attenzione all’unità di misura:</em> Se
+il file è espresso in <em>Mbit</em> (Megabit, es. 16 Mbit <span
+class="math inline">\(\rightarrow\)</span> <span
+class="math inline">\(16.000.000 \text{ bit}\)</span>). Se espresso in
+<em>Byte</em> (MB o KB), moltiplica sempre per 8 prima di dividere!</p>
+<h4 id="le-2-varianti-dellesercizio">🧩 LE 2 VARIANTI
+DELL’ESERCIZIO</h4>
+<h5 id="variante-a-calcolo-diretto">VARIANTE A: Calcolo Diretto</h5>
+<p><em>Esempio 1: Se uso una OFDM da 40 subcarrier con QPSK con 1000
+simboli al secondo, a quanto ammonta il bitrate nominale?</em> 1. Dati:
+40 subcarrier, 1000 Sym/s. QPSK = 2 bit/simbolo. 2. Moltiplico: <span
+class="math inline">\(40 \times 1000 \times 2 = \mathbf{80.000 \text{
+bps}}\)</span> (<span class="math inline">\(80 \text{
+Kbps}\)</span>).</p>
+<p><em>Esempio 2: Trasmettere un file da 16 Mbit su canale narrowband
+con QPSK e Symbol Rate di 500.000 Sym/s. Quanto tempo impiega?</em> 1.
+Narrowband = 1 subcarrier. 2. QPSK = 2 bit/sym. 3. Bitrate: <span
+class="math inline">\(1 \times 500.000 \times 2 = 1.000.000 \text{
+bps}\)</span> (<span class="math inline">\(1 \text{ Mbps}\)</span>). 4.
+Tempo: <span class="math inline">\(\frac{16.000.000 \text{
+bit}}{1.000.000 \text{ bps}} = \mathbf{16 \text{ secondi}}\)</span>.</p>
+<h5 id="variante-b-progetto-inverso-quale-codifica-scegliere">VARIANTE
+B: Progetto Inverso (Quale codifica scegliere?)</h5>
+<p><em>Esempio: OFDM a 18 sub-carrier, 500.000 simboli/sec. Quale
+codifica usare per trasferire un file da 54 Mbit in non più di 4
+secondi, massimizzando la resistenza all’errore? Quanto tempo impiegherà
+esattamente?</em> 1. <strong>Trova il Bitrate minimo richiesto:</strong>
+<span class="math inline">\(\frac{54.000.000 \text{ bit}}{4 \text{
+secondi}} = 13.500.000 \text{ bps}\)</span>. 2. <strong>Calcola i
+simboli totali al secondo della rete:</strong> <span
+class="math inline">\(18 \text{ subcarrier} \times 500.000 \text{ Sym/s}
+= 9.000.000 \text{ Simboli/s}\)</span>. 3. <strong>Scopri quanti bit
+deve trasportare un simbolo:</strong> Dividi il Bitrate minimo per i
+simboli totali: <span class="math inline">\(\frac{13.500.000}{9.000.000}
+= 1,5 \text{ bit/simbolo}\)</span>. 4. <strong>Scegli la
+codifica:</strong> Servono almeno 1,5 bit per simbolo. BPSK (1 bit) non
+basta. QPSK (2 bit) basta. Scegliamo <strong>QPSK</strong> (la più bassa
+possibile che soddisfi il requisito per “massimizzare la resistenza agli
+errori”). 5. <strong>Ricalcola il tempo effettivo:</strong> Con QPSK il
+bitrate reale è <span class="math inline">\(9.000.000 \times 2 =
+18.000.000 \text{ bps}\)</span>. Il tempo esatto sarà <span
+class="math inline">\(\frac{54.000.000}{18.000.000} = \mathbf{3 \text{
+secondi}}\)</span>.</p>
+<hr />
+<h2 id="capitolo-4-wireless-networks-reti-wireless-1">Capitolo 4:
+Wireless Networks (Reti Wireless)</h2>
+<h3 id="formulario-11-link-budget-wireless-fresnel-e-interferenze">📶
+FORMULARIO 11: Link Budget Wireless, Fresnel e Interferenze</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Esercizi sulle Trasmissioni
+Wireless (Link Budget e Antenne). Per risolverlo si applica il bilancio
+matematico tra potenze, attenuazione e guadagni.</p>
+<h4 id="le-conversioni-dbm-mw">🧱 1. LE CONVERSIONI dBm / mW</h4>
+<p>Nelle formule del wireless, <strong>non puoi mai sommare o sottrarre
+i milliwatt (mW) con i decibel (dB o dBm)</strong>. Devi sempre
+convertire la potenza iniziale da <code>mW</code> a <code>dBm</code> con
+queste regole a mente: * <strong>Punto di partenza:</strong> <span
+class="math inline">\(1 \text{ mW} = \mathbf{0 \text{ dBm}}\)</span> *
+<strong>Moltiplica per 10 i mW</strong> <span
+class="math inline">\(\rightarrow\)</span> Aggiungi <strong>+10
+dBm</strong> * <strong>Dividi per 10 i mW</strong> <span
+class="math inline">\(\rightarrow\)</span> Sottrai <strong>-10
+dBm</strong> * <strong>Moltiplica per 2 i mW</strong> <span
+class="math inline">\(\rightarrow\)</span> Aggiungi <strong>+3
+dBm</strong> * <strong>Dividi per 2 i mW</strong> <span
+class="math inline">\(\rightarrow\)</span> Sottrai <strong>-3
+dBm</strong></p>
+<p><strong>Esempi pratici:</strong> * <em>20 mW:</em> <span
+class="math inline">\(20 \text{ mW} = 1 \text{ mW} \times 10 \times 2
+\rightarrow 0 \text{ dBm} + 10 + 3 = \mathbf{13 \text{ dBm}}\)</span> *
+<em>40 mW:</em> <span class="math inline">\(40 \text{ mW} = 1 \text{ mW}
+\times 10 \times 2 \times 2 \rightarrow 0 \text{ dBm} + 10 + 3 + 3 =
+\mathbf{16 \text{ dBm}}\)</span> * <em>25 mW:</em> <span
+class="math inline">\(25 \text{ mW} = (1 \text{ mW} \times 100) / 4
+\rightarrow 0 \text{ dBm} + 20 - 3 - 3 = \mathbf{14 \text{
+dBm}}\)</span></p>
+<hr />
+<h4 id="lequazione-fondamentale-il-link-budget">🧮 2. L’EQUAZIONE
+FONDAMENTALE (Il Link Budget)</h4>
+<p><strong><span class="math inline">\(P_{rx} = P_{tx} + G_{tx} + G_{rx}
+- \text{Loss}\)</span></strong> * <strong><span
+class="math inline">\(P_{rx}\)</span>:</strong> Potenza Ricevuta (quella
+che arriva a destinazione, in <code>dBm</code>). * <strong><span
+class="math inline">\(P_{tx}\)</span>:</strong> Potenza Trasmessa,
+<strong>in <code>dBm</code></strong>. * <strong><span
+class="math inline">\(G_{tx}\)</span> e <span
+class="math inline">\(G_{rx}\)</span>:</strong> Guadagno delle antenne
+trasmittente e ricevente (in <code>dBi</code>). Se l’antenna è
+isotropica, il guadagno è <span class="math inline">\(0\)</span>. *
+<strong>Loss (Decadimento):</strong> L’attenuazione del segnale data dal
+testo (va sempre <em>sottratta</em>).</p>
+<p><strong>La Condizione di Ricezione (Fade Margin):</strong> Affinché
+la comunicazione avvenga, la potenza ricevuta (<span
+class="math inline">\(P_{rx}\)</span>) deve essere maggiore o uguale
+alla sensibilità del ricevitore (Receiver Sensitivity, <span
+class="math inline">\(RS\)</span>) sommata al margine di sicurezza:
+<strong><span class="math inline">\(P_{rx} \ge RS + \text{Fade
+Margin}\)</span></strong> <em>(Se il testo dice “Considerare Fade
+Operating Margin pari a zero”, basta che <span
+class="math inline">\(P_{rx} \ge RS\)</span>).</em></p>
+<hr />
+<h4 id="le-varianti-dellesercizio">🧩 3. LE VARIANTI DELL’ESERCIZIO</h4>
+<h5 id="variante-a-quale-bitrate-si-riesce-a-sostenere">VARIANTE A:
+“Quale bitrate si riesce a sostenere?”</h5>
+<ol type="1">
+<li>Converti <span class="math inline">\(P_{tx}\)</span> in dBm.</li>
+<li>Calcola <span class="math inline">\(P_{rx} = P_{tx} + G_{tx} +
+G_{rx} - Loss\)</span>.</li>
+<li>Guarda la tabella: trova il valore di <span
+class="math inline">\(RS\)</span> più basso (es. -87) che sia ancora
+<em>minore o uguale</em> al tuo <span
+class="math inline">\(P_{rx}\)</span>.</li>
+<li>Leggi il bitrate associato.</li>
+</ol>
+<h5 id="variante-b-quale-guadagno-devono-avere-le-antenne">VARIANTE B:
+“Quale guadagno devono avere le antenne?”</h5>
+<ol type="1">
+<li>Converti <span class="math inline">\(P_{tx}\)</span> in dBm.</li>
+<li>Dalla tabella, estrai la <span class="math inline">\(RS\)</span>
+necessaria per il bitrate richiesto (es. per 40 Mbps serve <span
+class="math inline">\(RS = -86 \text{ dBm}\)</span>).</li>
+<li>Imposta l’equazione: <span class="math inline">\(P_{tx} + G_{totale}
+- Loss \ge RS\)</span>.</li>
+<li>Risolvi per trovare <span
+class="math inline">\(G_{totale}\)</span>.</li>
+<li>⚠️ <strong>TRABOCCHETTO:</strong> Se il testo dice “se si usano due
+antenne <strong>identiche</strong>”, dividi per 2: il guadagno della
+singola antenna sarà <strong><span class="math inline">\(G_{totale} /
+2\)</span></strong>.</li>
+</ol>
+<h5 id="variante-c-e-se-la-distanza-cambia-la-regola-dei-6-db">VARIANTE
+C: “E se la distanza cambia?” (La Regola dei 6 dB)</h5>
+<p>La propagazione nello spazio libero segue la <em>Regola dei 6
+dB</em>: * Se la distanza <strong>raddoppia</strong> (<span
+class="math inline">\(\times 2\)</span>) <span
+class="math inline">\(\rightarrow\)</span> Il segnale perde
+<strong><span class="math inline">\(-6 \text{ dB}\)</span></strong>. *
+Se la distanza <strong>quadruplica</strong> (<span
+class="math inline">\(\times 4\)</span>) <span
+class="math inline">\(\rightarrow\)</span> Il segnale perde
+<strong><span class="math inline">\(-12 \text{ dB}\)</span></strong>
+(due raddoppi). * Se la distanza <strong>si dimezza</strong> (<span
+class="math inline">\(\div 2\)</span>) <span
+class="math inline">\(\rightarrow\)</span> Il segnale guadagna
+<strong><span class="math inline">\(+6 \text{ dB}\)</span></strong>. *
+<em>Come rispondere:</em> Applica il malus/bonus al tuo <span
+class="math inline">\(P_{rx}\)</span> precedente e verifica in tabella
+se il nuovo valore supporta ancora il bitrate.</p>
+<hr />
+<h4 id="i-casi-rari-fresnel-e-rimbalzi">👽 4. I Casi Rari (Fresnel e
+Rimbalzi)</h4>
+<p><strong>A) Il calcolo della Zona di Fresnel:</strong> <em>Domanda: A
+quanto ammonta il 100% del raggio della zona di Fresnel in metri?</em> *
+<strong>Formula:</strong> <span class="math inline">\(R_{100\%} = 72.2
+\times \sqrt{\frac{D}{4 \times F}}\)</span> * <span
+class="math inline">\(D\)</span> è la distanza obbligatoriamente in
+<strong>Miglia</strong> (se data in Km, dividi per 1.609). * <span
+class="math inline">\(F\)</span> è la frequenza obbligatoriamente in
+<strong>GHz</strong>. * Il risultato è in <strong>Feet (Piedi)</strong>.
+Moltiplicalo per <code>0.305</code> per ottenere la risposta in
+<strong>Metri</strong>.</p>
+<p><strong>B) Interferenza e Rimbalzo (Anticipo o Ritardo di
+fase):</strong> <em>Domanda: Un segnale fa un percorso dritto di <span
+class="math inline">\(X\)</span> metri. Una copia del segnale fa un
+percorso a rimbalzo per un totale di <span
+class="math inline">\(Y\)</span> metri. Arriva in anticipo o in ritardo?
+Si annullano?</em> 1. <strong>Risposta 1 fissa:</strong> Arriva in
+<strong>ritardo di fase</strong>, perché il percorso a rimbalzo è
+fisicamente più lungo della traiettoria diretta. 2. <strong>Calcolo
+Annullamento:</strong> * Calcola la differenza in metri tra i due
+percorsi (<span class="math inline">\(\Delta d = Y - X\)</span>). *
+Calcola la lunghezza d’onda (<span
+class="math inline">\(\lambda\)</span>): <strong><span
+class="math inline">\(\lambda = \frac{300.000.000 \text{
+m/s}}{\text{Frequenza in Hz}}\)</span></strong>. * Dividi la differenza
+in metri per <span class="math inline">\(\lambda\)</span>: <span
+class="math inline">\(\frac{\Delta d}{\lambda}\)</span>. *
+<em>Risultato:</em> Se ottieni un numero intero (es. 1.0, 2.0), i
+segnali arrivano in fase (si sommano). Se ottieni un numero che termina
+con “.5” (es. 1.5, 2.5), <strong>i segnali arrivano in perfetta
+opposizione di fase e si annullano</strong>. In questo caso, aumentare
+la potenza non serve a nulla.</p>
+<hr />
+<h2
+id="capitolo-5-data-link-error-control-controllo-degli-errori-1">Capitolo
+5: Data Link &amp; Error Control (Controllo degli Errori)</h2>
+<h3 id="formulario-12-frammentazione-ipv4-fragmentation-reassembly">🪓
+FORMULARIO 12: Frammentazione IPv4 (Fragmentation &amp; Reassembly)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Ti viene dato un blocco di
+dati e la dimensione dell’header IP o TCP da trasmettere su una rete con
+una “Maximum Transfer Unit” (MTU) limitata. Ti viene chiesto di
+calcolare numero di frammenti, dimensione, FLAG e OFFSET.</p>
+<h4 id="perché-loffset-si-divide-per-8-la-teoria">1. Perché l’Offset si
+divide per 8? (La Teoria)</h4>
+<p>Quando un router deve tagliare un pacchetto grande, crea frammenti
+che sono pacchetti IP indipendenti (quindi ognuno deve avere la sua
+copia dell’Header IP di 20 Byte). Lo spazio per il payload è
+<code>MTU - 20 Byte</code>. Il campo <strong>Fragment Offset</strong>
+nell’header IP serve ad indicare la posizione in cui riattaccare quel
+frammento. Poiché il campo Offset nell’header è grande solo 13 bit (max
+valore 8191) mentre un pacchetto IP può essere lungo <span
+class="math inline">\(65535 \text{ Byte}\)</span>, il protocollo
+definisce che l’Offset non indichi i singoli Byte, ma <strong>blocchi da
+8 Byte</strong>. Di conseguenza, <strong>la quantità di dati inserita in
+ogni frammento (eccetto l’ultimo) DEVE essere un multiplo di
+8</strong>.</p>
+<h4 id="convenzione-dellesame-semplificazione-di-bononi">2. Convenzione
+dell’Esame (Semplificazione di Bononi)</h4>
+<p>Nelle correzioni d’esame, per non complicare i conti scritti con i
+multipli di 8, il Prof. Bononi adotta spesso una <strong>convenzione
+semplificata</strong> dove non effettua l’arrotondamento forzato ai
+multipli di 8 nei calcoli intermedi, ma lavora direttamente in Byte.</p>
+<h5 id="esempio-ufficiale-esame-5-giugno-2012">Esempio Ufficiale (Esame
+5 Giugno 2012):</h5>
+<p>2048 Byte di dati TCP (+ 20 Byte Header TCP = 2068 Byte totali da
+frammentare), MTU di 512 Byte, Header IP 20 Byte. 1. <strong>Payload
+utile per frammento:</strong> <span class="math inline">\(512 - 20 = 492
+\text{ Byte}\)</span>. (Nota: 492 / 8 = 61.5, non è intero, ma seguiamo
+la convenzione dell’esame). 2. <strong>Numero di frammenti:</strong>
+<span class="math inline">\(\lceil 2068 / 492 \rceil = 5\)</span>
+frammenti. I primi 4 trasportano 492 Byte di payload, l’ultimo trasporta
+il resto (<span class="math inline">\(2068 - 4 \times 492 = 100 \text{
+Byte}\)</span>). 3. <strong>Offset e FLAG:</strong> * <strong>Frammento
+1:</strong> Dim = <span class="math inline">\(512 \text{ B}\)</span>
+(492 Dati + 20 IP) | <strong>FLAG (MF) = 1</strong> | <strong>OFFSET =
+0</strong> * <strong>Frammento 2:</strong> Dim = <span
+class="math inline">\(512 \text{ B}\)</span> (492 Dati + 20 IP) |
+<strong>FLAG (MF) = 1</strong> | <strong>OFFSET = 492</strong> *
+<strong>Frammento 3:</strong> Dim = <span class="math inline">\(512
+\text{ B}\)</span> (492 Dati + 20 IP) | <strong>FLAG (MF) = 1</strong> |
+<strong>OFFSET = 984</strong> (<span class="math inline">\(492 \times
+2\)</span>) * <strong>Frammento 4:</strong> Dim = <span
+class="math inline">\(512 \text{ B}\)</span> (492 Dati + 20 IP) |
+<strong>FLAG (MF) = 1</strong> | <strong>OFFSET = 1476</strong> (<span
+class="math inline">\(492 \times 3\)</span>) * <strong>Frammento
+5:</strong> Dim = <span class="math inline">\(120 \text{ B}\)</span>
+(100 Dati + 20 IP) | <strong>FLAG (MF) = 0</strong> | <strong>OFFSET =
+1968</strong> (<span class="math inline">\(492 \times 4\)</span>)</p>
+<p><em>Consiglio d’esame:</em> Se usi questo metodo, scrivi una nota a
+margine per far vedere che conosci la teoria: <em>“Indico l’Offset
+logico in Byte come da convenzione degli esercizi d’esame, consapevole
+che nell’header IP reale l’offset viene diviso per 8 (richiedendo che i
+payload intermedi siano arrotondati a multipli di 8, es. 488 Byte
+anziché 492)”</em>.</p>
+<h4
+id="procedimento-generale-senza-semplificazioni-es.-blocco-6144-b-e-mtu-1500">3.
+Procedimento Generale (Senza Semplificazioni, es. Blocco 6144 B e MTU
+1500)</h4>
+<ol type="1">
+<li><strong>Payload Utile:</strong> <span class="math inline">\(1500 -
+20 = 1480 \text{ Byte}\)</span>. (Verifica divisibilità: <span
+class="math inline">\(1480 / 8 = 185\)</span>, intero, quindi è
+utilizzabile direttamente!).</li>
+<li><strong>Numero di frammenti:</strong> <span
+class="math inline">\(\lceil 6144 / 1480 \rceil = 5\)</span>
+frammenti.</li>
+<li><strong>Compilazione Campi:</strong>
+<ul>
+<li><strong>Frammento 1:</strong> <span class="math inline">\(1480
+\text{ B}\)</span> payload + <span class="math inline">\(20 \text{
+B}\)</span> IP | <strong>FLAG = 1</strong> | <strong>OFFSET =
+0</strong></li>
+<li><strong>Frammento 2:</strong> <span class="math inline">\(1480
+\text{ B}\)</span> payload + <span class="math inline">\(20 \text{
+B}\)</span> IP | <strong>FLAG = 1</strong> | <strong>OFFSET =
+1480</strong></li>
+<li><strong>Frammento 3:</strong> <span class="math inline">\(1480
+\text{ B}\)</span> payload + <span class="math inline">\(20 \text{
+B}\)</span> IP | <strong>FLAG = 1</strong> | <strong>OFFSET =
+2960</strong> (<span class="math inline">\(1480 \times 2\)</span>)</li>
+<li><strong>Frammento 4:</strong> <span class="math inline">\(1480
+\text{ B}\)</span> payload + <span class="math inline">\(20 \text{
+B}\)</span> IP | <strong>FLAG = 1</strong> | <strong>OFFSET =
+4440</strong> (<span class="math inline">\(1480 \times 3\)</span>)</li>
+<li><strong>Frammento 5:</strong> <span class="math inline">\(224 \text{
+B}\)</span> payload (resto: <span class="math inline">\(6144 -
+5920\)</span>) + <span class="math inline">\(20 \text{ B}\)</span> IP |
+<strong>FLAG = 0</strong> | <strong>OFFSET = 5920</strong> (<span
+class="math inline">\(1480 \times 4\)</span>)</li>
+</ul></li>
+</ol>
+<hr />
+<h4
+id="tabella-comparativa-delle-funzionalità-di-rete-802.3-802.5-ip-udp-tcp">📊
+Tabella Comparativa delle Funzionalità di Rete (802.3, 802.5, IP, UDP,
+TCP)</h4>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Funzionalità</th>
+<th style="text-align: left;">802.3 (Ethernet)</th>
+<th style="text-align: left;">802.5 (Token Ring)</th>
+<th style="text-align: left;">IP</th>
+<th style="text-align: left;">UDP</th>
+<th style="text-align: left;">TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Ordinamento dei pacchetti/frames
+consegnati</strong></td>
+<td style="text-align: left;">Sì (frame consecutive da stessa src a
+stessa dst consegnate in ordine di trasmissione)</td>
+<td style="text-align: left;">Sì (pacchetti sull’anello consegnati in
+ordine di trasmissione)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Frammentazione</strong></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">Sì (stesso di IP)</td>
+<td style="text-align: left;">Sì</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Riassemblaggio</strong></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">Sì</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Acknowledgment alla
+consegna</strong></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Controllo di errore di
+trasmissione</strong></td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">Sì</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Controllo di flusso</strong></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Controllo di
+congestione</strong></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sì</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="formulario-13-bit-stuffing-protocollo-hdlc">🌭 FORMULARIO 13:
+Bit Stuffing (Protocollo HDLC)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Ti viene data una stringa
+binaria ricevuta da una macchina protocollo HDLC. Ti si chiede di
+scovare i bit di stuffing (da rimuovere) ed eventuali errori o fini del
+frame.</p>
+<h4 id="la-teoria">LA TEORIA</h4>
+<p>Nel protocollo HDLC, i pacchetti sono delimitati da una bandierina
+speciale: <strong><code>01111110</code></strong> (sei bit ‘1’
+consecutivi racchiusi tra due zeri). Per evitare che i dati dell’utente
+contengano questa sequenza, il mittente applica il <strong>Bit
+Stuffing</strong>: ogni volta che ci sono 5 bit <code>1</code>
+consecutivi, il mittente inserisce uno <code>0</code> aggiuntivo.</p>
+<h4 id="il-procedimento-la-regola-del-5">IL PROCEDIMENTO (La Regola del
+5)</h4>
+<p>Scorri la stringa da sinistra a destra e conta i bit <code>1</code>
+consecutivi. Appena arrivi a contarne <strong>cinque di fila</strong>,
+fermati e guarda immediatamente il <strong>6° bit</strong>:</p>
+<ol type="1">
+<li><strong>Se il 6° bit è uno <code>0</code>:</strong> Quello è il
+<strong>Bit di Stuffing!</strong> Cancellalo (è stato aggiunto
+artificialmente) e ricomincia a contare gli ‘1’ da zero.</li>
+<li><strong>Se il 6° bit è un <code>1</code>:</strong> Si tratta di una
+sequenza di controllo. Guarda il <strong>7° bit</strong>:
+<ul>
+<li>Se il 7° bit è uno <strong><code>0</code></strong> (sequenza
+<code>01111110</code>): Questa è la bandierina di <strong>End of
+Frame</strong> (Fine del frame).</li>
+<li>Se il 7° bit è un <strong><code>1</code></strong> (sequenza con 7 o
+più ‘1’ di fila): Questo è un segnale di <strong>Errore / Abort</strong>
+(trasmissione fallata).</li>
+</ul></li>
+</ol>
+<h5 id="esempio-pratico">🛠 Esempio Pratico</h5>
+<p><em>Traccia in ingresso:</em>
+<code>0 1 1 0 1 0 1 1 1 1 1 0 1 0 1 0 0 1 1 1 1 1 1 1 0 1 1 0 0 1 1 1 1 1 1 0</code></p>
+<ul>
+<li><code>0 1 1 0 1 0</code> … (meno di cinque ‘1’, vado avanti)</li>
+<li><code>... 1 1 1 1 1 0 ...</code> <span
+class="math inline">\(\rightarrow\)</span> <strong>Trovati 5
+‘1’!</strong> Il sesto è <code>0</code>. È stuffing. Lo elimino.</li>
+<li><code>... 1 0 1 0 0</code> … (vado avanti)</li>
+<li><code>... 1 1 1 1 1 1 1 0 ...</code> <span
+class="math inline">\(\rightarrow\)</span> <strong>Trovati 5
+‘1’!</strong> Il sesto è <code>1</code>, il settimo è <code>1</code>.
+Segnale di <strong>Errore</strong>.</li>
+<li><code>... 1 1 0 0</code> … (vado avanti)</li>
+<li><code>... 1 1 1 1 1 1 0</code> <span
+class="math inline">\(\rightarrow\)</span> <strong>Trovati 5
+‘1’!</strong> Il sesto è <code>1</code>, il settimo è <code>0</code>. È
+la bandierina di <strong>End of frame</strong>.</li>
+</ul>
+<p><em>La risposta da scrivere sul foglio:</em> Riscrivi la stringa
+depurata, indicando sotto ad essa gli eventi identificati:
+<code>0 1 1 0 1 0 1 1 1 1 1 (stuffing rimosso) 1 0 1 0 0 1 1 1 1 1 1 1 (errore) 0 1 1 0 0 1 1 1 1 1 1 0 (end of frame)</code></p>
+<hr />
+<h3 id="formulario-14-calcolo-del-crc-8-cyclic-redundancy-check">🧮
+FORMULARIO 14: Calcolo del CRC-8 (Cyclic Redundancy Check)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Richiede di calcolare il
+messaggio da trasmettere sul cavo a partire da un messaggio sorgente e
+un polinomio generatore, usando l’aritmetica in modulo-2 (operatore XOR:
+bit uguali danno <code>0</code>, bit diversi danno <code>1</code>).</p>
+<h4 id="il-procedimento-passo-passo-lato-mittente">📝 IL PROCEDIMENTO
+PASSO-PASSO (LATO MITTENTE)</h4>
+<ol type="1">
+<li><strong>Converti il Polinomio Generatore in binario (<span
+class="math inline">\(P\)</span>):</strong> Il testo fornisce un
+polinomio <span class="math inline">\(P\)</span> (es. <span
+class="math inline">\(x^8 + x^2 + x + 1\)</span>). Traduci in binario
+scrivendo <code>1</code> per le potenze presenti e <code>0</code> per
+quelle assenti.
+<ul>
+<li><span class="math inline">\(x^8 + x^2 + x^1 + x^0\)</span> (ricorda
+che <span class="math inline">\(1 = x^0\)</span>) <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>100000111</code></strong>.</li>
+<li>Il grado del polinomio (<span class="math inline">\(K\)</span>) è la
+potenza massima, in questo caso <strong><span class="math inline">\(K =
+8\)</span></strong>.</li>
+</ul></li>
+<li><strong>Aggiungi gli zeri al Messaggio Originale (<span
+class="math inline">\(T\)</span>):</strong> Prendi il messaggio <span
+class="math inline">\(M\)</span> (es. <code>1011001001001011</code>) e
+aggiungi in coda esattamente <span class="math inline">\(K\)</span>
+zeri. Questo blocco allungato è <span class="math inline">\(T\)</span>.
+<ul>
+<li><span class="math inline">\(T =\)</span>
+<code>1011001001001011</code> + <code>00000000</code> <span
+class="math inline">\(\rightarrow\)</span>
+<strong><code>101100100100101100000000</code></strong>.</li>
+</ul></li>
+<li><strong>La Divisione (XOR) per trovare il Resto (<span
+class="math inline">\(R\)</span>):</strong> Esegui la divisione in
+colonna tra <span class="math inline">\(T\)</span> e <span
+class="math inline">\(P\)</span>.
+<ul>
+<li>Allinea <span class="math inline">\(P\)</span> sotto i primi bit a
+sinistra di <span class="math inline">\(T\)</span> che iniziano per
+<code>1</code>.</li>
+<li>Esegui lo XOR verticalmente.</li>
+<li>Ignora gli zeri a sinistra, abbassa i bit successivi di <span
+class="math inline">\(T\)</span> finché la stringa provvisoria non è
+lunga quanto <span class="math inline">\(P\)</span> (9 bit), e ripeti lo
+XOR.</li>
+<li>Continua fino ad esaurire tutti i bit di <span
+class="math inline">\(T\)</span>.</li>
+<li>Il risultato dell’ultima operazione (di lunghezza pari a <span
+class="math inline">\(K\)</span> bit) è il Resto <span
+class="math inline">\(R\)</span> (nell’esempio:
+<strong><code>010010011</code></strong>).</li>
+</ul></li>
+<li><strong>Il Messaggio da Trasmettere (<span
+class="math inline">\(TM\)</span>):</strong> Si ottiene concatenando il
+messaggio originale <span class="math inline">\(M\)</span> con il resto
+<span class="math inline">\(R\)</span> trovato:
+<ul>
+<li><span class="math inline">\(TM =\)</span>
+<strong><code>1011001001001011010010011</code></strong>.</li>
+</ul></li>
+</ol>
+<h4 id="il-controllo-lato-ricevente">🕵️‍♂️ IL CONTROLLO (LATO
+RICEVENTE)</h4>
+<p>Se l’esercizio chiede di mostrare come il ricevente rileva un errore:
+1. Il ricevente prende il messaggio ricevuto (che conterrà un bit
+errato) e lo divide per il medesimo polinomio <span
+class="math inline">\(P\)</span> applicando lo XOR. 2. Se il resto
+finale è uguale a <code>0</code>, il messaggio è integro. 3. Se il resto
+finale è <span class="math inline">\(\neq 0\)</span>, il ricevente
+rileva matematicamente la presenza dell’errore.</p>
+<hr />
+<h3 id="formulario-15-matrice-di-parità-e-correzione-errori">🎯
+FORMULARIO 15: Matrice di Parità e Correzione Errori</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Il testo ti presenta una
+griglia di bit (0 e 1) o una sequenza binaria, indicando che è basata su
+una “matrice di parità pari”. Chiede di trovare l’errore e
+correggerlo.</p>
+<h4 id="la-regola-doro">🧱 LA REGOLA D’ORO</h4>
+<p>“Parità Pari” significa che il numero di bit <code>1</code> presenti
+in ogni singola riga e in ogni singola colonna (incluso il bit di parità
+in fondo) deve essere un <strong>numero pari</strong> (es. 0, 2, 4, 6…).
+Se una riga o colonna ha un numero dispari di <code>1</code>, contiene
+un errore.</p>
+<h4 id="il-procedimento-passo-passo-2">📝 IL PROCEDIMENTO
+PASSO-PASSO</h4>
+<ol type="1">
+<li><strong>Somma le Righe (Orizzontale):</strong> Conta quanti
+<code>1</code> ci sono in ogni riga. Segna la riga in cui la somma è
+dispari.</li>
+<li><strong>Somma le Colonne (Verticale):</strong> Conta quanti
+<code>1</code> ci sono in ogni colonna. Segna la colonna in cui la somma
+è dispari.</li>
+<li><strong>L’Incrocio (Battaglia Navale):</strong> Il bit all’incrocio
+tra la riga dispari e la colonna dispari è il <strong>bit
+errato</strong>.</li>
+<li><strong>La Correzione:</strong> Inverti il bit identificato (se era
+<code>0</code> diventa <code>1</code>, se era <code>1</code> diventa
+<code>0</code>).</li>
+</ol>
+<h5 id="esempio-pratico-1">🛠 Esempio Pratico</h5>
+<p>Data la matrice ricevuta:</p>
+<pre><code>1 0 0 1 0
+0 0 1 0 0
+0 0 0 1 1
+1 1 0 1 1
+0 0 1 1 0</code></pre>
+<ol type="1">
+<li><strong>Controllo Righe:</strong>
+<ul>
+<li>Riga 1: <code>1, 0, 0, 1, 0</code> <span
+class="math inline">\(\rightarrow\)</span> due ‘1’ (Pari - OK)</li>
+<li>Riga 2: <code>0, 0, 1, 0, 0</code> <span
+class="math inline">\(\rightarrow\)</span> un ‘1’ (Dispari -
+<strong>ERRORE RIGA 2</strong>)</li>
+<li>Riga 3: <code>0, 0, 0, 1, 1</code> <span
+class="math inline">\(\rightarrow\)</span> due ‘1’ (Pari - OK)</li>
+</ul></li>
+<li><strong>Controllo Colonne:</strong>
+<ul>
+<li>Colonna 1: <code>1, 0, 0, 1, 0</code> <span
+class="math inline">\(\rightarrow\)</span> due ‘1’ (Pari - OK)</li>
+<li>Colonna 2: <code>0, 0, 0, 1, 0</code> <span
+class="math inline">\(\rightarrow\)</span> un ‘1’ (Dispari -
+<strong>ERRORE COLONNA 2</strong>)</li>
+</ul></li>
+<li><strong>Incrocio e Correzione:</strong> L’errore è all’incrocio tra
+la <strong>Riga 2</strong> e la <strong>Colonna 2</strong>. Il valore è
+<code>0</code>.
+<ul>
+<li><em>Risposta:</em> Il bit errato si trova in riga 2, colonna 2.
+Avendo ricevuto uno 0, lo si corregge in 1.</li>
+</ul></li>
+</ol>
+<h5 id="la-domanda-di-teoria-trabocchetto">🚨 LA DOMANDA DI TEORIA
+TRABOCCHETTO</h5>
+<p><em>Domanda:</em> “Cosa succede se i bit errati durante la
+trasmissione sono due anziché uno?” <em>Risposta:</em> Se avvengono due
+errori sulla stessa riga (o colonna), la parità di quella riga/colonna
+risulterà comunque pari (poiché due inversioni si compensano). Il
+ricevitore si accorgerà della presenza di errori guardando le altre
+colonne sfasate, ma <strong>non sarà in grado di localizzare l’incrocio
+esatto</strong> e quindi non potrà correggere gli errori. La matrice di
+parità funge da <em>Error Correction</em> solo per errori singoli; per
+errori multipli si limita ad <em>Error Detection</em>.</p>
+<hr />
+<h2 id="capitolo-6-software-defined-networking-sdn-security-1">Capitolo
+6: Software Defined Networking (SDN) &amp; Security</h2>
+<h3 id="formulario-16-tabelle-openflow-sdn">🎛 FORMULARIO 16: Tabelle
+OpenFlow (SDN)</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Ti viene mostrata una tabella
+con colonne (<code>Switch Port</code>, <code>MAC src</code>,
+<code>IP Src</code>, <code>TCP dport</code>, ecc.) e una colonna finale
+<code>Action</code>. Ti si chiede di spiegare a parole che tipo di
+gestione di traffico implementano le regole.</p>
+<h4 id="le-regole-di-lettura">LE REGOLE DI LETTURA</h4>
+<ol type="1">
+<li><strong>L’Asterisco (<code>*</code>):</strong> È una Wildcard
+(Qualsiasi valore). Se un campo contiene <code>*</code>, non influisce
+sul match della regola.</li>
+<li><strong>I Livelli ISO/OSI:</strong>
+<ul>
+<li><em>Livello 2 (Link):</em> <code>MAC src/dst</code> (indirizzi
+fisici), <code>VLAN ID</code>.</li>
+<li><em>Livello 3 (Rete):</em> <code>IP Src/Dst</code> (indirizzi logici
+IP).</li>
+<li><em>Livello 4 (Trasporto):</em> <code>TCP sport</code> e
+<code>TCP dport</code> (porte sorgente/destinazione).</li>
+<li><em>Porte note:</em> <strong>80</strong> (HTTP / Web),
+<strong>25</strong> (SMTP / Mail), <strong>53</strong> (DNS).</li>
+</ul></li>
+<li><strong>Le Azioni (<code>Action</code>):</strong>
+<ul>
+<li><code>drop</code>: Il pacchetto viene scartato (Funzione
+Firewall).</li>
+<li><code>portX</code>: Il pacchetto viene inoltrato in uscita sulla
+porta fisica X (Funzione Switching/Routing).</li>
+<li><code>send to controller</code>: Il pacchetto viene inviato al
+controller centrale SDN.</li>
+</ul></li>
+</ol>
+<h5 id="esempio-pratico-2">🛠 Esempio Pratico</h5>
+<ul>
+<li><strong>Regola 1:</strong> <code>IP Src = 100.2.3.4</code>,
+<code>TCP dport = 80</code>, <code>Action = drop</code>.
+<ul>
+<li><em>Risposta:</em> “Blocca tutti i pacchetti provenienti dall’host
+IPv4 100.2.3.4 e indirizzati a un Web Server (porta 80).”</li>
+</ul></li>
+<li><strong>Regola 2:</strong> <code>VLAN ID = 12</code>,
+<code>IP Dst = 100.2.3.5</code>, <code>TCP dport = 25</code>,
+<code>Action = port3</code>.
+<ul>
+<li><em>Risposta:</em> “Inoltra sulla porta fisica 3 tutti i pacchetti
+appartenenti alla VLAN 12 destinati all’host IPv4 100.2.3.5 su porta
+SMTP (25).”</li>
+</ul></li>
+<li><strong>Regola 3:</strong> <code>MAC dst = FF:FF:FF:FF:FF:FF</code>,
+<code>Action = port5</code>.
+<ul>
+<li><em>Risposta:</em> “Inoltra sulla porta fisica 5 tutti i pacchetti
+di Broadcast di livello MAC sul segmento locale.”</li>
+</ul></li>
+</ul>
+<hr />
+<h3 id="formulario-17-combinazioni-di-crittografia">🔐 FORMULARIO 17:
+Combinazioni di Crittografia</h3>
+<p><strong>🔍 Come riconoscerlo:</strong> Domande in cui Alice deve
+inviare un messaggio a Bob e si chiede di scrivere la combinazione di
+formule crittografiche per garantire privacy, integrità, non ripudio o
+resistenza a replay attack.</p>
+<p><em>(Premessa da inserire sempre: “Si assume che le chiavi pubbliche
+siano preventivamente ottenute tramite una CA fidata per evitare
+attacchi Man-in-the-Middle”).</em></p>
+<h4 id="parte-1-le-4-casistiche-base-alice-invia-a-bob">PARTE 1: Le 4
+Casistiche Base (Alice invia a Bob)</h4>
+<p>Si assume che servano sempre <strong>Integrità</strong>,
+<strong>Garanzia del Mittente (Non ripudiabilità)</strong> e
+<strong>Non-Replay</strong>.</p>
+<ul>
+<li><strong>CASO 1: Messaggio PICCOLO, spedito IN CHIARO</strong> Nessun
+segreto, serve solo la firma e la prevenzione del replay. <strong><span
+class="math inline">\(m, R, K_A^-(H(m, R))\)</span></strong>
+<em>(Spiegazione: Il messaggio <span class="math inline">\(m\)</span> e
+il nonce <span class="math inline">\(R\)</span> viaggiano in chiaro. La
+firma di Alice <span class="math inline">\(K_A^-\)</span> protegge
+l’Hash per garantire il mittente e l’integrità. L’inserimento di <span
+class="math inline">\(R\)</span> nell’Hash previene il
+replay).</em></li>
+<li><strong>CASO 2: Messaggio GRANDE, spedito IN CHIARO</strong> Un file
+di grandi dimensioni pubblico, ma certificato. La soluzione è identica
+al Caso 1, in quanto l’Hash riduce il file a un’impronta di dimensione
+fissa. <strong><span class="math inline">\(M, R, K_A^-(H(M,
+R))\)</span></strong></li>
+<li><strong>CASO 3: Messaggio PICCOLO, CON PRIVACY</strong> Password o
+dati brevi segreti. Si usa la crittografia asimmetrica (RSA) con la
+chiave pubblica del destinatario (<span
+class="math inline">\(K_B^+\)</span>). <strong><span
+class="math inline">\(K_B^+( m, R, K_A^-(H(m, R)) )\)</span></strong>
+<em>(Spiegazione: Cifrando messaggio, nonce e firma con la chiave
+pubblica di Bob, solo lui potrà decifrare il pacchetto con la sua chiave
+privata).</em></li>
+<li><strong>CASO 4: Messaggio GRANDE, CON PRIVACY</strong> Trasferimento
+di grossi file segreti. Si usa la <strong>cifratura ibrida</strong>: si
+genera una chiave simmetrica <span class="math inline">\(K_S\)</span>
+(es. AES) per cifrare il file, e si cifra <span
+class="math inline">\(K_S\)</span> con la chiave pubblica di Bob.
+<strong><span class="math inline">\(K_B^+(K_S) \parallel K_S( M, R,
+K_A^-(H(M, R)) )\)</span></strong></li>
+</ul>
+<hr />
+<h4 id="parte-2-le-casistiche-avanzate">PARTE 2: Le Casistiche
+Avanzate</h4>
+<ul>
+<li><strong>CASO 5: Dati Altamente Prevedibili (Attacco Dizionario/Forza
+Bruta)</strong> Se il messaggio ha pochissime opzioni (es. “Sì/No”), un
+attaccante potrebbe cifrarle tutte con la chiave pubblica di Bob (nota a
+tutti) e confrontarle. Per sventare questo attacco, si inserisce un
+padding casuale all’interno del blocco cifrato: <strong><span
+class="math inline">\(K_B+( m, \text{padding\_casuale}, R, K_A^-(H(m,
+\text{padding}, R)) )\)</span></strong></li>
+<li><strong>CASO 6: Intermediario Cieco / Notaio (Claire)</strong> Alice
+manda un messaggio a Bob tramite Claire. Claire deve firmare per
+certificare il transito ma <strong>non deve poter leggere</strong> il
+contenuto.
+<ol type="1">
+<li>Alice prepara il pacchetto per Bob: <span class="math inline">\(P =
+[K_B^+(K_S), K_S(M, R_1, K_A^-(H(M, R_1)))]\)</span>.</li>
+<li>Alice lo invia a Claire. Claire non possiede la chiave privata di
+Bob (<span class="math inline">\(K_B^-\)</span>) e non può leggere
+nulla.</li>
+<li>Claire appone il suo nonce <span class="math inline">\(R_2\)</span>
+e la sua firma sull’intero blocco <span
+class="math inline">\(P\)</span>.</li>
+<li>Claire spedisce a Bob: <strong><span class="math inline">\(P, R_2,
+K_C^-(H(P, R_2))\)</span></strong>.</li>
+</ol></li>
+<li><strong>CASO 7: Ricevuta di Ritorno Non Ripudiabile (ACK
+firmato)</strong> Bob deve inviare una conferma ad Alice in modo che non
+possa negare di aver ricevuto esattamente quel file. Bob risponde
+includendo l’Hash del messaggio originale ricevuto e firmandolo:
+<strong>Da Bob ad Alice: <span class="math inline">\(K_A^+( ACK, H(M),
+R_{Bob}, K_B^-(H(ACK, H(M), R_{Bob})) )\)</span></strong></li>
+<li><strong>CASO 8: Scambio incrociato (Lo Swap)</strong> Alice invia
+<span class="math inline">\(m_1\)</span> a Bob e <span
+class="math inline">\(m_2\)</span> a Charlie. Successivamente Bob e
+Charlie si scambiano i messaggi mantenendo la firma originale di Alice.
+<ol type="1">
+<li>A invia a B: <span class="math inline">\(K_B^+( m_1, K_A^-(H(m_1))
+)\)</span></li>
+<li>A invia a C: <span class="math inline">\(K_C^+( m_2, K_A^-(H(m_2))
+)\)</span></li>
+<li>Swap da B a C: Bob decifra la busta, estrae il blocco interno <span
+class="math inline">\((m_1, K_A^-(H(m_1)))\)</span>, lo cifra per
+Charlie e glielo invia: <strong><span class="math inline">\(K_C^+( m_1,
+K_A^-(H(m_1)) )\)</span></strong>. Charlie troverà la firma intatta di
+Alice.</li>
+</ol></li>
+</ul>
+<h4 id="il-trucco-mentale-di-riepilogo">💡 IL TRUCCO MENTALE DI
+RIEPILOGO</h4>
+<ol type="1">
+<li><strong><span class="math inline">\(K^+\)</span> del
+destinatario:</strong> Busta esterna. Garantisce la <strong>Privacy /
+Confidenzialità</strong>.</li>
+<li><strong><span class="math inline">\(K^-\)</span> del
+mittente:</strong> Applicato all’Hash. Garantisce <strong>Autenticità,
+Integrità e Non Ripudiabilità</strong>.</li>
+<li><strong><span class="math inline">\(K_S\)</span>
+(Simmetrica):</strong> Usata per <strong>Dati grandi + Privacy</strong>
+(Cifratura Ibrida).</li>
+<li><strong>Nonce (<span class="math inline">\(R\)</span>):</strong>
+Inserito nell’Hash firmato per sventare il <strong>Replay
+Attack</strong>.</li>
+</ol>
+</body>
+</html>

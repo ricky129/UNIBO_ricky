@@ -1,0 +1,213 @@
+/* CSS Stylesheet for Print-Optimized Markdown Documents */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --primary-color: #1a365d;
+    --text-color: #1a202c;
+    --bg-color: #ffffff;
+    --border-color: #e2e8f0;
+    --code-bg: #f7fafc;
+    --accent-color: #2b6cb0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    font-size: 11pt;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Page constraints for printing */
+@page {
+    size: A4;
+    margin: 20mm 15mm 20mm 15mm;
+}
+
+@media print {
+    body {
+        padding: 0;
+        font-size: 7.2pt;
+        line-height: 1.25;
+    }
+    
+    h1 {
+        font-size: 12pt;
+        margin-bottom: 6px;
+    }
+    
+    h2 {
+        font-size: 9.5pt;
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+    
+    h3 {
+        font-size: 8.2pt;
+        margin-top: 6px;
+        margin-bottom: 3px;
+    }
+    
+    code {
+        font-size: 6.2pt;
+    }
+    
+    pre {
+        padding: 3px 6px;
+        margin: 4px 0;
+    }
+    
+    pre code {
+        font-size: 5.8pt;
+    }
+    
+    table {
+        font-size: 6.5pt;
+        margin: 4px 0;
+    }
+    
+    th, td {
+        padding: 2px 4px;
+    }
+    
+    blockquote {
+        margin: 4px 0;
+        padding: 3px 6px;
+    }
+    
+    /* Disable forced page breaks before chapters for a more compact print layout */
+    /*
+    h2 {
+        page-break-before: always;
+    }
+    */
+    
+    /* Avoid orphan headers */
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+    }
+    
+    /* Avoid breaking code blocks, lists and blockquotes in half */
+    pre, blockquote, ul, ol, table, .example-box {
+        page-break-inside: avoid;
+    }
+}
+
+h1 {
+    font-size: 22pt;
+    color: var(--primary-color);
+    text-align: center;
+    border-bottom: 3px double var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 16pt;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--primary-color);
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 12pt;
+    color: var(--accent-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+/* Lists formatting */
+ul, ol {
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* Blockquotes as warning/important boxes */
+blockquote {
+    margin: 15px 0;
+    padding: 10px 15px;
+    background-color: #f8fafc;
+    border-left: 4px solid var(--accent-color);
+    color: #334155;
+    font-style: italic;
+}
+
+blockquote p {
+    margin: 0;
+}
+
+/* Code and math block formatting */
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    background-color: var(--code-bg);
+    padding: 2px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+pre {
+    background-color: var(--code-bg);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+pre code {
+    background-color: transparent;
+    padding: 0;
+    border: none;
+    font-size: 8.5pt;
+}
+
+/* Table formatting */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 9.5pt;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #edf2f7;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+tr:nth-child(even) {
+    background-color: #f7fafc;
+}
+
+/* Emphasis classes */
+strong {
+    color: #1a202c;
+    font-weight: 600;
+}
+
+.emoji {
+    font-family: Apple Color Emoji, Segoe UI Emoji, Not Color Emoji, sans-serif;
+}
