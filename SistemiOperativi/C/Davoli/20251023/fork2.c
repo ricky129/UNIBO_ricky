@@ -13,7 +13,7 @@ int main() {
 		pid_t stchild;
 		printf("parent %d\n", getpid());
 		/*
-		 * La shell ha aspettato che finisse il processo figlio per continuare. la shell è tornata attivo ma il processo
+		 * La shell ha aspettato che finisse il processo figlio per continuare. la shell è tornata attiva ma il processo
 		 * figlio continua a runnare. se vogliamo che il padre aspetti il processo figlio dobbiamo usare un'altra systemcall
 		 * chiamata wait()
 		 */

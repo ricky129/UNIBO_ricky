@@ -8,7 +8,7 @@ int main() {
 	};
 	printf("pre %d\n", getpid());
 
-	// NULL come parametro vuol dire che non abbiamo nessun enviornment */
+	// NULL come parametro vuol dire che non abbiamo nessun environment */
 	execve("/usr/bin/ls", exec_argv, NULL);
 	 // Questo statement, se exec ha successo, non verrà mai eseguito. exec sostituisce il codice in esecuzione con il codice caricato.
 	printf("post %d\n", getpid());
