@@ -1,3 +1,0 @@
-# `mysl.c`
-
-*(File vuoto)*

@@ -1,0 +1,44 @@
+```c
+/*
+ * Questo programma è una versione semplificata e incorretta
+ * dell'algoritmo di Dekker. Non garantisce la mutua esclusione.
+ */
+#include <stdio.h>
+#include <pthread.h>
+
+#define MAX 100000
+
+volatile int buffer;
+
+volatile int p1_wants_to_enter;
+volatile int p2_wants_to_enter;
+
+void *p1(void *arg) {
+	for (int i = 0; i < MAX; i++) {
+		p1_wants_to_enter = 1;
+		while (p2_wants_to_enter);
+		buffer++;
+		p1_wants_to_enter = 0;
+	}
+}
+
+void *p2(void *arg) {
+	for (int i = 0; i < MAX; i++) {
+		p2_wants_to_enter = 1;
+		while (p1_wants_to_enter);
+		buffer++;
+		p2_wants_to_enter = 0;
+	}
+}
+
+int main() {
+	pthread_t pp1, pp2;
+	pthread_create(&pp1, NULL, p1, NULL);
+	pthread_create(&pp2, NULL, p2, NULL);
+	pthread_join(pp1, NULL);
+	pthread_join(pp2, NULL);
+	printf("SUM = %d\n", buffer);
+}
+
+
+```

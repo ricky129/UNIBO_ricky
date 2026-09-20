@@ -1,6 +1,0 @@
-
-![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQEPuAZ6S3oH9E9DI1vkUZbthHy5hnzWnxlz--yHqZyhlE4iQDNWykeGby2X00bgBfej2G1npN_GclvuycCXiFg_KjlnV9mBYGgxpBF9wG1c_V3_cjeHd2tSe9-JxusyqX-qrdWNZA=w862-h1116-v0?authuser=0)
-
-![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQEDgyAeOjj_pOqFL0-t3GVdnb9si-xdrwtOjwGSQbhG67ipjLosvT32vGtUZ4rwjBy5szQQeT50-w311uyt1qBAVzjI7CWtpINf6g0HI9_V5LdrWW7iYBWMw0UCFjjpGOO_0JL5=w862-h1116-v0?authuser=0)
-
-![image](https://lh3.googleusercontent.com/notebooklm/AKXwDQGVjNiy1kH_lKj7oGt18TJ4CmOtlCA3fLQajApdZjCoQxCsMiNdZXGBz3iRFa1d5AXnSh1ydtfY1DqI4Xqcr1QR7WQE9p-Zq-01yAzVTBf8li7tAR_NPbouOCZpWBN7tKXbVINIwA=w862-h1116-v0?authuser=0)
