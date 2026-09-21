@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 # Metadati e Semantic Web
 
 12/12/2025

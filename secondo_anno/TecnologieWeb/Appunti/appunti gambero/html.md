@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 # HTML
 
 HTML nel corso degli anni ha cambiato il suo utilizzo, dalla nascita in cui e’ stato adotta come **linguaggio di markup per documenti ipertestuali e multimediali**, attualmente e’ diventato un vero e proprio **linguaggio per applicazioni**. Il WWW sta spostando la sua attenzione su interattivita’, dinamicita’ e manipoliazione sofisticata client-side, aumentando la complessita’ delle applicazioni e rendendo i **browser** non solo degli strumenti di lettura di pagine web, ma veri e propri **launcher** di **applicazioni web-based**.

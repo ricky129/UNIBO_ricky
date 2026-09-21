@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 Date: November 13, 2025
 Created by: Riccardo Marchesini
 Last updated time: January 24, 2026 3:35 PM
@@ -57,3 +59,32 @@ aria-label="Close"></button>
 ```
 
 `my-modal` verrà sostituito in runtime con il template definito.
+
+## File di codice sorgente collegati
+
+> [!example] Percorso completo delle esercitazioni pratiche d'esame (0001244051)
+> ### Esercizi HTML (Sintassi, Tag e Semantica)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex1.html|ex1.html]] — Esercizio 1: Struttura base del documento HTML
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex2.html|ex2.html]] — Esercizio 2: Formattazione testo e titoli
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex3.html|ex3.html]] — Esercizio 3: Liste ordinate e non ordinate
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex4.html|ex4.html]] — Esercizio 4: Tabelle e strutturazione dati
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex5.html|ex5.html]] — Esercizio 5: Moduli e campi di input (Form)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/tema/html.html|tema/html.html]] — Pagina tematica su HTML e standard web
+> 
+> ### Esercizi CSS (Stile e Presentazione)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex6.html|ex6.html]] — Esercizio 6: Fogli di stile e selettori CSS
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex7.html|ex7.html]] — Esercizio 7: Box model, margini e padding
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex8.html|ex8.html]] — Esercizio 8: Layout, posizionamento e float
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex9.html|ex9.html]] — Esercizio 9: Responsive design e media queries
+> 
+> ### Esercizi JavaScript (Interattività e DOM)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex10.html|ex10.html]] — Esercizio 10: Introduzione alla logica JavaScript
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex11.html|ex11.html]] — Esercizio 11: Manipolazione del DOM
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex12.html|ex12.html]] — Esercizio 12: Gestione degli eventi utente
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex13.html|ex13.html]] — Esercizio 13: Validazione client-side dei form
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex14.html|ex14.html]] — Esercizio 14: Oggetti, funzioni e prototipi in JS
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex15.html|ex15.html]] — Esercizio 15: Chiamate AJAX asincrone e gestione JSON
+> 
+> ### Esercizi Node.js (Backend e Servizi)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex16.html|ex16.html]] — Esercizio 16: Introduzione all'ambiente runtime Node.js
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/ex17.html|ex17.html]] — Esercizio 17: Creazione di server e API REST con Express

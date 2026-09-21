@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 # API Web
 
 Un’API Web desscrive un’interfaccia HTTP che permette ad applicazioni remote di utilizzare i servizi di libreria dell’applicazione che le ha esposte.

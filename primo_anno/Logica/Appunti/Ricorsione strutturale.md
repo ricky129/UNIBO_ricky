@@ -37,3 +37,15 @@ add(c,d::L)= if c.2 == d.1 && !mem(<c.1,d.2>,add(c,L) && c.1==d.2 && !mem(<c.2,d
 ![image.png](Ricorsione%20strutturale/image%201.png)
 
 Devo dimostrare
+
+## Codice ed Esercizi Lean
+
+> [!example] File di codice collegati
+> - [[UNIBO_ricky/primo_anno/Logica/Lean/codiceCoen/permut.lean|permut.lean]] — Definizione ed esempi di permutazioni e inserimenti in Lean
+> - [[UNIBO_ricky/primo_anno/Logica/Lean/fatti/fatto1.lean|fatto1.lean]] — Dimostrazioni formali e fatti in Lean (Fatto 1)
+> - [[UNIBO_ricky/primo_anno/Logica/Lean/fatti/fatto2.lean|fatto2.lean]] — Dimostrazioni formali e fatti in Lean (Fatto 2)
+> - [[UNIBO_ricky/primo_anno/Logica/Lean/ricorsione/101225.lean|101225.lean]] — Esercizi di ricorsione strutturale del 10/12/25
+> - [[UNIBO_ricky/primo_anno/Logica/Lean/ricorsione/171225.lean|171225.lean]] — Esercizi di ricorsione strutturale del 17/12/25
+> - [[UNIBO_ricky/primo_anno/Logica/Lean/ricorsione/fatti/101225.lean|101225.lean]] — Dimostrazioni di ricorsione strutturale svolte
+> - [[UNIBO_ricky/primo_anno/Logica/Lean/ricorsione/fatti/171225.lean|171225.lean]] — Dimostrazioni di ricorsione strutturale svolte (17/12)
+

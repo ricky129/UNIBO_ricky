@@ -2,6 +2,8 @@ Date: November 13, 2025
 Created by: Riccardo Marchesini
 Last updated time: January 29, 2026 1:43 PM
 
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/uri|Appunti Gambero: URI]]
+
 # URI/URL
 
 ## Proprietà

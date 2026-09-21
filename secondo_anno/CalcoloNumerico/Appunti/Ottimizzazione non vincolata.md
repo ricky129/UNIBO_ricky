@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: December 8, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 6, 2026 10:13 AM
@@ -207,3 +209,12 @@ $$
 Il valore −32 è più negativo di −8, il che conferma che la direzione di massima discesa porta alla **diminuzione più rapida** del valore della funzione, come atteso.
 
 </aside>
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di codice
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/2/2.py|Homeworks/2/2.py]] — Script homework 2: ottimizzazione non vincolata e discesa del gradiente
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/2/Ottimizzazione.ipynb|Homeworks/2/Ottimizzazione.ipynb]] — Notebook Jupyter homework 2: studio e test di algoritmi di ottimizzazione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/Ottimizzazione/metodoGradiente.py|metodoGradiente.py]] — Discesa del gradiente con backtracking
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/Ottimizzazione/metodoGradiente2.py|metodoGradiente2.py]] — Variante discesa del gradiente con criteri di arresto
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/metodogradientesing.py|codiceProf/metodogradientesing.py]] — Codice docente: discesa del gradiente

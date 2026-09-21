@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Complessità e Potatura nel Divide-et-Impera $O(\log n)$
 
 Nell’analisi dei costi di un algoritmo divide-et-impera su array ordinati con casi base (pruning), si osserva quanto segue:

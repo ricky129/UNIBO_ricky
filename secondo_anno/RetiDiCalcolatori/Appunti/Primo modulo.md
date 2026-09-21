@@ -139,7 +139,7 @@ Questo codice, a differenza di UDP, salva le richieste che non riescono subito a
 Ogni client si connette al `welcomingSocket()` con `clientSocket.connect((serverName, serverPort))` e riceve un `clientSocket()` corrispondente sul server. Il parametro di `listen()` definisce quanti thread usare per i vari clients. Il TCPclient non può essere fatto partire senza che il TCPServer sia stato fatto partire, non è così per UDP. Se apro due clients sulla stessa macchina, avrà la precedenza quello che ha aperto la connnessione prima: anche se non sta inviando messaggi, bloccherà il secondo dal poter inviare il suo. 
 
 ### Client
-*(Script Python: [[secondo_anno/RetiDiCalcolatori/TCPsockets-ok/TCPclient1-ok.py|TCPclient1-ok.py]])*
+*(Script Python: [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/TCPsockets-ok/TCPclient1-ok.py|TCPclient1-ok.py]])*
 
 ```python
 from socket import *
@@ -171,7 +171,7 @@ clientSocket.close()
 ```
 
 ### Server
-*(Script Python: [[secondo_anno/RetiDiCalcolatori/TCPsockets-ok/TCPserver1-ok.py|TCPserver1-ok.py]])*
+*(Script Python: [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/TCPsockets-ok/TCPserver1-ok.py|TCPserver1-ok.py]])*
 
 ```python
 # Import socket module
@@ -222,7 +222,7 @@ while True:
 Quando il buffer è pieno i pacchetti vengono droppati → richieste perse.
 
 ### Client
-*(Script Python: [[secondo_anno/RetiDiCalcolatori/UDPsockets-ok/UDPclient1-ok.py|UDPclient1-ok.py]])*
+*(Script Python: [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/UDPsockets-ok/UDPclient1-ok.py|UDPclient1-ok.py]])*
 
 ```python
 from socket import *
@@ -256,7 +256,7 @@ finally:
 ```
 
 ### Server
-*(Script Python: [[secondo_anno/RetiDiCalcolatori/UDPsockets-ok/UDPserver1-ok.py|UDPserver1-ok.py]])*
+*(Script Python: [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/UDPsockets-ok/UDPserver1-ok.py|UDPserver1-ok.py]])*
 
 ```python
 from socket import *
@@ -359,3 +359,28 @@ values: color value (purple) and number of repeated values (N);
     - bring home: smaller number (10’s) of larger clusters in;
 - POPs near (but not within) access networks:
 - used by Limelight.
+
+## Slide e Lucidi ufficiali del corso (Prof. Bononi)
+
+> [!info] Materiale didattico in PDF (Presentazione originale e Stampa)
+> **Slide originali (a colori):**
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/LBononi_RdC_intro_reti2022Anew.pdf|LBononi_RdC_intro_reti2022Anew.pdf]] — Introduzione alle Reti (Parte A)
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/LBononi_RdC_intro_reti2022Bnew.pdf|LBononi_RdC_intro_reti2022Bnew.pdf]] — Introduzione alle Reti (Parte B)
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/LBononi_Slides3_2.pdf|LBononi_Slides3_2.pdf]] — Livello Applicazione e Trasporto
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/cap.3 - Sockets-concept.pdf|cap.3 - Sockets-concept.pdf]] — Programmazione Socket e architettura client/server
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/LBononi_Slides3_4.pdf|LBononi_Slides3_4.pdf]] — Controllo di flusso e congestione TCP
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/LBononi_Slides3_5.pdf|LBononi_Slides3_5.pdf]] — Livello di Rete, instradamento e IP
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/LBononi_Slides3_6.pdf|LBononi_Slides3_6.pdf]] — Livello Collegamento, framing e LAN
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/RDC-Wireless1.pdf|RDC-Wireless1.pdf]] — Reti Wireless e standard 802.11 (Parte 1)
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/originali/RDC-Wireless2.pdf|RDC-Wireless2.pdf]] — Reti Wireless e mobilità (Parte 2)
+> 
+> **Versioni per la stampa:**
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/LBononi_RdC_intro_reti2022Anew_print.pdf|LBononi_RdC_intro_reti2022Anew_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/LBononi_RdC_intro_reti2022Bnew_print.pdf|LBononi_RdC_intro_reti2022Bnew_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/LBononi_Slides3_2_print.pdf|LBononi_Slides3_2_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/cap.3 - Sockets-concept_print.pdf|cap.3 - Sockets-concept_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/LBononi_Slides3_4_print.pdf|LBononi_Slides3_4_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/LBononi_Slides3_5_print.pdf|LBononi_Slides3_5_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/LBononi_Slides3_6_print.pdf|LBononi_Slides3_6_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/RDC-Wireless1_print.pdf|RDC-Wireless1_print.pdf]]
+> - [[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/lucidi/RDC-Wireless2_print.pdf|RDC-Wireless2_print.pdf]]

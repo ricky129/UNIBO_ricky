@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Rilevamento di Cicli nei Grafi tramite DFS a Tre Colori
 
 Ecco un esempio in pseudocodice che implementa il metodo della marcatura a tre colori (Bianco, Grigio, Nero) per trovare un arco all’indietro e rilevare un ciclo in un grafo orientato.

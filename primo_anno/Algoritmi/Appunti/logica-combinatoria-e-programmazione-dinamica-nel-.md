@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Logica Combinatoria e Programmazione Dinamica nel Subset Sum
 
 Nell’algoritmo di programmazione dinamica per il problema del Subset Sum (o del Problema dello Zaino), l’analisi si basa sulla fattibilità combinatoria degli accoppiamenti piuttosto che sulla sola aritmetica.

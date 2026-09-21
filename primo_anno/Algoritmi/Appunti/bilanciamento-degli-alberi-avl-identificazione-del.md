@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Bilanciamento degli Alberi AVL: Identificazione del Nodo $v$
 
 Nel bilanciamento degli alberi AVL, dopo aver individuato il primo nodo sbilanciato $u$ (con fattore di bilanciamento $\beta(u) = \pm 2$ risalendo verso la radice), la scelta del nodo figlio $v$ è univoca e dipende dal sottoalbero che causa lo sbilanciamento.

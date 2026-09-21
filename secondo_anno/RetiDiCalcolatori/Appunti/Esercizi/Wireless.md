@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/Appunti/Reti di calcolatori|← Reti di Calcolatori]]
+
 Ecco il **formulario definitivo per l'esercizio sulle Trasmissioni Wireless (Link Budget e Antenne)**.
 
 Analizzando tutti i compiti (incluse le immagini WhatsApp e gli appelli più recenti), questo esercizio è un puro problema di bilancio matematico. Per superarlo devi padroneggiare le conversioni e applicare una singola formula base, ma devi stare molto attento ai "trabocchetti" sulle distanze e sulle antenne.

@@ -1,4 +1,6 @@
-**URI: Uniform Resource Identifier**
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/URI URL Route|Appunti Vitali: URI URL Route]]
+
+# **URI: Uniform Resource Identifier**
 
 Per l’interazione tra applicazioni web vengono utilizzati i protocollli HTTP e HTTPS.
 

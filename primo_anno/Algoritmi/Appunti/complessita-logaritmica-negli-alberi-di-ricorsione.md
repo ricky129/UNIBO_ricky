@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Complessità Logaritmica negli Alberi di Ricorsione
 
 Il costo totale di un albero di ricorsione si valuta sommando il costo di ciascun livello. Esso corrisponde al prodotto tra il numero di nodi attivi per livello (larghezza) e il numero totale di livelli (altezza) dell’albero.

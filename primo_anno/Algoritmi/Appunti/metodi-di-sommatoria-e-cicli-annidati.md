@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Metodi di Sommatoria e Cicli Annidati
 
 Per calcolare il costo totale dei cicli annidati è necessario impostare una sommatoria. La moltiplicazione diretta (es. $n \times n = n^2$) è una scorciatoia applicabile solo quando il ciclo interno esegue sempre lo stesso numero di iterazioni, indipendentemente dal ciclo esterno.

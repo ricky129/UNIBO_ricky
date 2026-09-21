@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 Date: December 3, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 5, 2026 3:14 PM
@@ -387,6 +389,13 @@ si scrivono classi ES6 che estendono `HTMLElement`,
     - eventuali librerie come Lit o Stencil che aggiungono sintassi di templating, tooling e comandi propri.
 - In tutti i casi, l’output finale è JavaScript standard, più HTML e CSS, da pubblicare su hosting statico o piattaforme cloud.
 
-# Concetti comuni
-
 Un **componente** è un frammetno di codice riutilizzabile, con markup, stile, logica (anche I/O) e comunica all’estenro con callbacks e eventi. I componenti sono **interpolati**, replicabile in maniera ricorsiva tramite gli **slots**: spazi che il componente genitore rende disponibile e di cui chiede l’aggiornamento. I **props** sono i dati che arrivano dall’esterno del componente (dal genitore o dalla pagina), sempre in sola lettura.
+
+## File di codice sorgente collegati
+
+> [!example] Esercizi e implementazioni pratiche di Frameworks
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/react.html|0001244051/react.html]] — Esercitazione pratica su componenti React e stato
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/angular.html|0001244051/angular.html]] — Esercitazione pratica su Angular (binding, direttive e controller)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/vue.html|0001244051/vue.html]] — Esercitazione pratica su Vue.js (reattività e template)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/typescript.html|0001244051/typescript.html]] — Esercitazione pratica su TypeScript e tipizzazione
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/tema/frameworks.html|0001244051/tema/frameworks.html]] — Pagina tematica di confronto tra framework frontend

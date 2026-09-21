@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: November 30, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 6, 2026 9:55 AM
@@ -56,7 +58,7 @@ $$
 x_{k+1} = g(x_k)
 $$
 
-il processo algebrico di iterazione per trovare una soluzione di un'equazione può essere visualizzato graficamente come una successione di segmenti che si alternano tra orizzontali e verticali, che convergono verso il punto soluzione (vedi implementazione e visualizzazione grafica in [[secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/fixed_point.py|fixed_point.py]] e [[secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/fixed_point2.py|fixed_point2.py]]).
+il processo algebrico di iterazione per trovare una soluzione di un'equazione può essere visualizzato graficamente come una successione di segmenti che si alternano tra orizzontali e verticali, che convergono verso il punto soluzione (vedi implementazione e visualizzazione grafica in [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/fixed_point.py|fixed_point.py]] e [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/fixed_point2.py|fixed_point2.py]]).
 
 ![image.png](Metodo%20del%20punto%20fisso/image%201.png)
 
@@ -328,3 +330,14 @@ ax2.set_yscale('log') # Use log scale for better visualization of convergence
 plt.tight_layout() # Adjust layout to prevent overlap
 plt.show()
 ```
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di codice
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/fixed_point.py|fixed_point.py]] — Implementazione base punto fisso con grafici
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/fixed_point2.py|fixed_point2.py]] — Variante punto fisso con visualizzazione delle iterazioni
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/zeri/fixed_point.py|codiceProf/zeri/fixed_point.py]] — Implementazione docente punto fisso 1
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/zeri/fixed_point2.py|codiceProf/zeri/fixed_point2.py]] — Implementazione docente punto fisso 2
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/altro/punto_fisso.py|altro/punto_fisso.py]] — Altra implementazione punto fisso
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/1/1.py|Homeworks/1/1.py]] — Script homework 1: zeri di funzione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/1/zeri.ipynb|Homeworks/1/zeri.ipynb]] — Notebook Jupyter homework 1: studio numerico e convergenza

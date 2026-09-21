@@ -1,6 +1,8 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 ### Selection Sort
 
-Se l'Insertion Sort richiama l'immagine di un mazzo di carte che viene ordinato una carta alla volta inserendola nel punto giusto (per un'implementazione ricorsiva in C su liste, vedi: [[primo_anno/Algoritmi/StruttureDatiElementari/es.c|es.c]]), il **Selection Sort** può essere visualizzato come l'ordinamento di una fila di persone per altezza attraverso una ricerca sistematica.
+Se l'Insertion Sort richiama l'immagine di un mazzo di carte che viene ordinato una carta alla volta inserendola nel punto giusto (per un'implementazione ricorsiva in C su liste, vedi: [[UNIBO_ricky/primo_anno/Algoritmi/StruttureDatiElementari/es.c|es.c]]), il **Selection Sort** può essere visualizzato come l'ordinamento di una fila di persone per altezza attraverso una ricerca sistematica.
 
 Immagina di avere una fila di 10 persone disordinate e di volerle ordinare dalla più bassa alla più alta:
 

@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 Date: December 10, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 3, 2026 2:26 PM
@@ -139,6 +141,14 @@ async function promote(req, res) {
 ```
 
 # Mongoose
-*(Esempio pratico di Schema Mongoose in JS: [[secondo_anno/TecnologieWeb/mongoose.js|mongoose.js]])*
+*(Esempio pratico di Schema Mongoose in JS: [[UNIBO_ricky/secondo_anno/TecnologieWeb/mongoose.js|mongoose.js]])*
 
 ![image.png](Mongo%20e%20Mongoose/image%202.png)
+
+## File di codice sorgente collegati
+
+> [!example] Script ed esempi pratici di MongoDB e Mongoose
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/mongoose.js|mongoose.js]] — Schema e modelli dati definiti con Mongoose
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/mongotest/server.js|mongotest/server.js]] — Server Express con integrazione e test MongoDB
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/esercizi/mongodb.html|0001244051/mongodb.html]] — Esercitazione pratica su MongoDB e operazioni CRUD
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/tema/node.html|0001244051/tema/node.html]] — Approfondimento architetturale su Node.js e backend

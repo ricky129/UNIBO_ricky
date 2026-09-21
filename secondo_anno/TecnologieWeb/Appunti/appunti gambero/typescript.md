@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 # Typechecking
 
 In javascript i valori sono tipati, ma le variabili, parametri e i valori di ritorno delle funzioni non lo hanno. Ed esiste il cosiddetto casing implicito.

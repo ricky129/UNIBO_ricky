@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # La Logica Temporale nella Visita DFS
 
 Nella visita in profondità (DFS) di un grafo, l’assegnazione dei tempi di scoperta ($dt$) e di fine visita ($ft$) di ciascun nodo avviene tramite un unico orologio globale che avanza ad ogni passo (scoperta o backtracking). I tempi non possono essere calcolati separando i rami dell’albero, bensì seguendo rigorosamente l’ordine cronologico delle visite.

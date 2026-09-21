@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: December 8, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 6, 2026 11:18 AM
@@ -143,7 +145,13 @@ Questa equazione implica che:
 $x_{k+1}$);
 - a livello pratico, la ricerca esatta massimizza la precisione del **singolo passo**, ma è computazionalmente costosa. Spesso si preferisce una **ricerca in linea inesatta** (che richiede solo una decrescita sufficiente e non il minimo esatto) poiché riduce il costo di calcolo per iterazione pur garantendo la convergenza globale dell'algoritmo.
 
-# Quaderno python
+## File di codice sorgente collegati
 
-- [GD_web.ipynb](Metodi%20di%20discesa/GD_web.ipynb)
-- Script Python con Backtracking: [[secondo_anno/CalcoloNumerico/python/Ottimizzazione/metodoGradiente.py|metodoGradiente.py]] e [[secondo_anno/CalcoloNumerico/python/Ottimizzazione/metodoGradiente2.py|metodoGradiente2.py]]
+> [!example] Implementazioni ed esercizi di codice
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/Ottimizzazione/metodoGradiente.py|metodoGradiente.py]] — Discesa del gradiente con backtracking
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/Ottimizzazione/metodoGradiente2.py|metodoGradiente2.py]] — Variante discesa del gradiente con test di arresto
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/metodogradientesing.py|codiceProf/metodogradientesing.py]] — Script docente: discesa del gradiente
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/ipynb/GD_web.ipynb|codiceProf/ipynb/GD_web.ipynb]] — Notebook docente sul gradiente di discesa
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Metodi di discesa/GD_web.ipynb|GD_web.ipynb]] — Quaderno Jupyter sul metodo del gradiente
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/2/2.py|Homeworks/2/2.py]] — Script homework 2: ottimizzazione non vincolata e discesa del gradiente
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/2/Ottimizzazione.ipynb|Homeworks/2/Ottimizzazione.ipynb]] — Notebook Jupyter homework 2: metodi di discesa e ottimizzazione

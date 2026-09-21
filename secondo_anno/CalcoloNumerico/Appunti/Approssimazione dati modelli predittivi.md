@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: December 12, 2025
 Created by: Riccardo Marchesini
 Last updated time: December 15, 2025 4:47 PM
@@ -165,3 +167,12 @@ La scelta del learning rate è essenziale per aumentare l’efficienza dell’ad
     In termini più semplici, gli iperparametri sono le "manopole di controllo" che definiscono l'architettura del modello e il modo in cui l'algoritmo apprenderà.
     
     </aside>
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di codice
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/3/3.py|Homeworks/3/3.py]] — Script homework 3: analisi dati, modelli predittivi e regressione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/3/analisidati.ipynb|Homeworks/3/analisidati.ipynb]] — Notebook Jupyter homework 3: fitting polinomiale e modelli di regressione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/ipynb/modelli_approssimazione.ipynb|codiceProf/ipynb/modelli_approssimazione.ipynb]] — Notebook docente: modelli di approssimazione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/ipynb/regressione_multipla_csv.ipynb|codiceProf/ipynb/regressione_multipla_csv.ipynb]] — Notebook docente: regressione lineare multipla da file CSV
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/ipynb/sistemi_lineari.ipynb|codiceProf/ipynb/sistemi_lineari.ipynb]] — Notebook docente: risoluzione di sistemi lineari e condizionamento

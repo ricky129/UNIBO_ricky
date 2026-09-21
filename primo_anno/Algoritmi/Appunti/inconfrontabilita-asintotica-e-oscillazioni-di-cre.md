@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Inconfrontabilità Asintotica e Oscillazioni di Crescita
 
 In ambito di complessità computazionale, due funzioni si dicono **asintoticamente non confrontabili** quando **nessuna delle due rappresenta un limite asintotico superiore o inferiore per l’altra**.

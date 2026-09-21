@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 Un albero è **ordinato** se i figli di ogni nodo sono ordinati. Un albero è **radicato** se uno dei suoi nodi è identificato come **radice**. Un albero binario è un **albero ordinato**. Per convenzione, un albero vuoto ha altezza -1. Il **grado** di un nodo è il numero dei suoi figli. Un albero binario è **completo** se ogni nodo intermedio ha due figli. Un albero binario è **perfetto** se è completo e se tutte le foglie sono alla stessa profondità. Ogni albero non-vuoto con n nodi ha esattamente n-1 archi. Possiamo usare tale proprietà per dimostrare che una struttura dati **non** è un albero, ma non che **è** un albero.
 
 # Algoritmi di visita $\Theta(n)$

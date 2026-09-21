@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Prova pratica|← Prova pratica (Sistemi Operativi)]]
+
 ```c
 /*
  * Definire una struct per rappresentare un punto in un piano

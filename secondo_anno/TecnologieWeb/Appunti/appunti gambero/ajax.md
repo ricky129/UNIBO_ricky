@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 **AJAX:** Asincrounous Javascript And XML.
 
 Permette l’aggiornamento asincrono di alcune porzioni selezionate di pagine HTML.

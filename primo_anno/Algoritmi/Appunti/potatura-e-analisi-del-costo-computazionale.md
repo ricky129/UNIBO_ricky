@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Potatura e Analisi del Costo Computazionale
 
 Tutti gli algoritmi ricorsivi (incluso il Merge Sort o il Quick Sort) hanno dei casi base che fermano la ricorsione (ad esempio, quando la dimensione del sotto-array arriva a 1 o 0, cioè $n \le 1$).

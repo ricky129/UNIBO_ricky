@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 Date: November 13, 2025
 Created by: Riccardo Marchesini
 Last updated time: January 29, 2026 3:02 PM
@@ -208,3 +210,21 @@ Posso assegnarli a una variabile.
 ### Falsy e truthy
 
 In JS controllo se i booleani hanno senso o non hanno senso, non se sono propriamente veri o falsi. Tutti i tipi possono essere valutati come booleani, senza casting. `Falsy` e `truthy` sono dei meta-tipi che definiscono se una variabile può essere considerata vera o falsa. `Falsy` sono `null` , `undefined` , `NaN` , … . `Truthy` sono tutti gli altri.
+
+## File di codice sorgente collegati
+
+> [!example] Script ed esercizi pratici in JavaScript
+> ### Serie di Fibonacci (javascript/fibonacci)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/fibonacci/fibonacci1.js|fibonacci1.js]] — Algoritmo iterativo di Fibonacci
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/fibonacci/fibonacci2.js|fibonacci2.js]] — Algoritmo ricorsivo di Fibonacci
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/fibonacci/fibonacci.html|fibonacci.html]] — Interfaccia web per l'esecuzione degli script di Fibonacci
+> 
+> ### Esercizi DOM e Giochi Interattivi (javascript/gspinaci)
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/gspinaci/script.js|gspinaci/script.js]] — Script di interazione con elementi DOM
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/gspinaci/Dicee Challenge - Completed/dicee.html|Dicee Challenge/dicee.html]] — Struttura HTML del gioco dei dadi
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/gspinaci/Dicee Challenge - Completed/index.js|Dicee Challenge/index.js]] — Logica JavaScript: generazione numeri casuali e aggiornamento immagini
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/gspinaci/Dicee Challenge - Completed/styles.css|Dicee Challenge/styles.css]] — Fogli di stile CSS per Dicee Challenge
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/gspinaci/giorno2/posizionaPezzi.js|giorno2/posizionaPezzi.js]] — Posizionamento e manipolazione pezzi sul DOM
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/gspinaci/giorno2/spostaPezzo.js|giorno2/spostaPezzo.js]] — Gestione eventi per lo spostamento dei pezzi
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/javascript/gspinaci/giorno2/nomiPezzi.js|giorno2/nomiPezzi.js]] — Dati e strutture per pezzi di gioco
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/tema/javascript.html|0001244051/tema/javascript.html]] — Pagina tematica su sintassi e costrutti JavaScript

@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Prova pratica|← Prova pratica (Sistemi Operativi)]]
+
 ```c
 /*
  * Questo programma dimostra una race condition tra processi che

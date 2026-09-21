@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: November 13, 2025
 Prof: Davoli
 Created by: Riccardo Marchesini
@@ -100,3 +102,8 @@ Se c'è già qualcuno in elaborazione **`processing > 0`** o se i processi in at
 Se invece **nessuno sta elaborando** e ci sono **almeno due processi in attesa**, il processo corrente è l'**attivatore** del gruppo da tre. Imposta `processing = 3`, risveglia i **due** processi che erano in attesa, e poi prosegue anch'esso all'elaborazione, formando così il gruppo.
 
 Quando un processo esce `exit()`, decrementa `processing`. Se il suo è l'ultimo processo a uscire `processing == 0` e ci sono **almeno tre** processi nel frattempo in attesa `q.len() >= 3`, allora **risveglia i tre processi** successivi, permettendo loro di iniziare il nuovo ciclo di elaborazione.
+
+## File di codice sorgente collegati
+
+> [!example] Codice sorgente collegato
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/Proc3.c|Davoli/Proc3.c]] — Sorgente C di sincronizzazione per il problema dei 3 processi

@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Il Master Theorem tra Foglie e Nodi
 
 Nell’applicazione del Master Theorem all’equazione di ricorrenza $T(n) = aT(n/b) + f(n)$, il termine fondamentale di paragone è $n^{\log_b a}$, che rappresenta il numero totale di foglie dell’albero di ricorsione (il costo per l’esecuzione dei casi base). La funzione $f(n)$ rappresenta invece il costo delle operazioni non ricorsive svolte in ciascun nodo interno (partizionamento e ricombinazione).

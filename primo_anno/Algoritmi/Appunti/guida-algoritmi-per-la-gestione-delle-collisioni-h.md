@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Guida Algoritmi per la Gestione delle Collisioni Hash
 
 La gestione delle collisioni nelle tabelle hash si suddivide principalmente in due approcci: l’indirizzamento aperto e il concatenamento.

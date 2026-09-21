@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: November 13, 2025
 Prof: Davoli
 Created by: Riccardo Marchesini
@@ -157,3 +159,17 @@ nel senso che anche se mutex è in P(), un processo può
 comunque svegliarsi ed eseguire del codice sse viene 
 svegliato tramite okTo.*/
 ```
+
+## File di codice sorgente collegati
+
+> [!example] Race condition, algoritmi di Dekker, Peterson e semafori
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251001/race.c|race.c]] — Esempio introduttivo di corsa critica (race condition) tra thread/processi
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/race.c|dekker_peterson_race/race.c]] — Race condition su variabile condivisa
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/racefork.c|dekker_peterson_race/racefork.c]] — Race condition con fork e memoria condivisa
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/dekker.c|dekker.c]] — Algoritmo di Dekker per la mutua esclusione
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/dekker1.c|dekker1.c]] — Algoritmo di Dekker - tentativo 1 (alternanza stretta)
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/dekker2.c|dekker2.c]] — Algoritmo di Dekker - tentativo 2
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/dekker3.c|dekker3.c]] — Algoritmo di Dekker - tentativo 3
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/dekker4.c|dekker4.c]] — Algoritmo di Dekker - tentativo 4
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/peterson.c|peterson.c]] — Algoritmo di Peterson a 2 processi
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251009/dekker_peterson_race/peterson_multi.c|peterson_multi.c]] — Algoritmo di Peterson esteso a $N$ processi

@@ -107,3 +107,9 @@ NUM=$(echo "$PROG" | grep "ca" | wc -l)
 `NUM=$(echo "$PROG" | grep "ca" | wc -l)` stampa il contenuto di $NUM, che conterrà il numero di programmi che iniziano con ca. La variabile $NUM rimane locale all’esecuzione dello script, non posso neanche usare export perché viene trasposta ai processi figli di quel nuovo terminale creato all’inizio dello script.
 
 `chmod +100` permesso di esecuzione a user e 0 agli altri.
+
+## Script Bash Collegati
+
+> [!example] File di codice collegati
+> - [[UNIBO_ricky/secondo_anno/LaboratoriFraPari/prove/script.sh|script.sh]] — Script di conteggio programmi eseguibili con prefisso
+

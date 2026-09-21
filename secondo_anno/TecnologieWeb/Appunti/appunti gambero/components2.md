@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 # Concetti comuni nei framework a componenti
 
 I framework a componenti sono nati per via della crescente complessità che le interfacce delle applicazioni web stanno avendo. 

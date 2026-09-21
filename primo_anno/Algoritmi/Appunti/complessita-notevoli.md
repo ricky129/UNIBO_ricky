@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # complessità notevoli
 
 Analizzando direttamente i testi d’esame e le relative soluzioni (dal 2023 al 2026), emerge chiaramente che non tutte le complessità teoriche vengono testate con la stessa frequenza. Le richieste d’esame si concentrano su **specifiche applicazioni e confronti pratici**.

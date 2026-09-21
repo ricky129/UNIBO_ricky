@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # L’Architettura Matematica degli Heap su Array
 
 La memorizzazione e la gestione delle relazioni di parentela in un d-heap (o in un binary heap) tramite un semplice array sono garantite dalle proprietà strutturali degli heap.

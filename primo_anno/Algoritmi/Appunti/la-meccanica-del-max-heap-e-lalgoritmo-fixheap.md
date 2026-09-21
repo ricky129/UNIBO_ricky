@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # La Meccanica del Max-Heap e l’Algoritmo fixHeap
 
 Nell’operazione di rimozione del massimo (`deleteMax`) in un max-heap, l’inserimento diretto del secondo valore più grande nella radice violerebbe i requisiti strutturali della rappresentazione ad array. La rimozione del valore massimo sposta l’ultimo elemento dell’array (una foglia dell’albero) nella posizione della radice, ristabilendo l’ordinamento tramite la procedura `fixHeap`.

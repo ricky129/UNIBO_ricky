@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: December 8, 2025
 Created by: Riccardo Marchesini
 Last updated time: December 15, 2025 4:39 PM

@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Limite Inferiore del Fattoriale Logaritmico
 
 Per dimostrare che $\log(n!) = \Omega(n \log n)$, si procede costruendo matematicamente un limite inferiore (lower bound) per il fattoriale $n!$.

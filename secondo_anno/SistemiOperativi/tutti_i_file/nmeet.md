@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Prova pratica|← Prova pratica (Sistemi Operativi)]]
+
 ```c
 /*
  * Scrivere il monitor nmeet che ha una funzione di interfaccia:

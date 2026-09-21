@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # I vari tipi di costi costanti
 
 La forma che assume la componente non ricorsiva dopo $i$ iterazioni nello sviluppo di un’equazione di ricorrenza $T(n) = aT(n/b) + f(n)$ dipende da due fattori:

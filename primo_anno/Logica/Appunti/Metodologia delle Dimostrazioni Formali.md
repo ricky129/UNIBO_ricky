@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Logica/Appunti/Esame Logica per l’Informatica|← Esame Logica per l’Informatica]]
+
 ### 1. Quando usare la doppia equivalenza? (Uguaglianza `=` vs Coimplicazione `↔`)
 
 **Non devi mai usare la doppia equivalenza per dimostrare un'uguaglianza (`=`), nemmeno se i valori restituiti fossero dei booleani.**

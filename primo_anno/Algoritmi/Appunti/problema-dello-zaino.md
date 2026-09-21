@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Problema dello Zaino
 
 Nell’algoritmo basato sulla programmazione dinamica per il problema dello zaino, le due matrici lavorano in modo complementare: la prima serve per calcolare progressivamente il valore ottimo, la seconda per tenere traccia delle singole scelte effettuate e poter ricostruire fisicamente la soluzione finale.

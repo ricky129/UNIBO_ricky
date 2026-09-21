@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Indici delle Sommatorie nel Metodo Iterativo e Ricorrenze
 
 Per stabilire se una sommatoria debba partire da $0$ o da $1$ nell’analisi delle equazioni di ricorrenza con il metodo iterativo, occorre verificare il primo termine della sequenza dei costi non ricorsivi accumulati.

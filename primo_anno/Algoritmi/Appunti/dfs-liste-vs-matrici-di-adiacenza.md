@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # DFS: Liste vs Matrici di adiacenza
 
 Il motivo di questa profonda differenza di costo risiede nel modo in cui le due strutture dati (liste e matrici) permettono all’algoritmo di rispondere alla domanda fondamentale della visita in profondità (DFS): ***“Quali sono i nodi adiacenti al nodo $u$ che sto esplorando in questo momento?”***

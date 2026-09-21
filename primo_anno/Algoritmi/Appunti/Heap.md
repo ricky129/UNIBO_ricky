@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 Gli heap sono **alberi binari quasi perfetti**, ovvero alberi perfetti fino al livello h-1, in cui tutti i nodi a livello $h$ sono “compattati” a sinistra. I nodi interni hanno grado 2, meno al più uno. Se l'albero binario avesse l'ultimo livello tutto pieno, sarebbe comunque quasi perfetto perché i nodi sono riempiti rigorosamente da sinistra verso destra senza lasciare buchi, e la lettura in ampiezza funziona ancora. Un d-heap con $n$ nodi ha altezza $O(log_d n).$
 
 Un albero binario quasi perfetto è un albero max-heap sse ad ogni nodo $i$ viene associato un valore $A[i]$ t.c. $A[Parent(i)] ≥ A[i]$.

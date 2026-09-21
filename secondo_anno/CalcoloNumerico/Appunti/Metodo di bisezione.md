@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: November 30, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 6, 2026 9:23 AM
@@ -23,7 +25,7 @@ Last updated time: February 6, 2026 9:23 AM
 
 ## 4. Applicazione del Metodo di Bisezione
 
-- Una volta definito l'intervallo `[a, b]` in cui `f(a) * f(b) < 0`, puoi avviare l'algoritmo di bisezione, che restringe iterativamente questo intervallo fino al raggiungimento di una tolleranza richiesta (codice Python completo: [[secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/bisezione.py|bisezione.py]]).
+- Una volta definito l'intervallo `[a, b]` in cui `f(a) * f(b) < 0`, puoi avviare l'algoritmo di bisezione, che restringe iterativamente questo intervallo fino al raggiungimento di una tolleranza richiesta (codice Python completo: [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/bisezione.py|bisezione.py]]).
 
 ## Se ho più radici?
 
@@ -35,3 +37,12 @@ L’utilizzo di un metodo iterativo di tipo "aperto" come il [[Metodo del punto 
 | **Velocità** | **Lenta**: convergenza lineare. | **Veloce**: convergenza superlineare o quadratica. |
 | **Requisiti** | Intervallo $[a, b]$ con **cambio di segno**. | Singolo punto iniziale $x_0$ vicino alla radice desiderata. |
 | **Radici Multiple** | Se l'intervallo contiene un numero dispari di radici, converge a una radice, **ma non si può scegliere quale**. | Converge alla radice **più vicina** a $x_0$, permettendoti di **mirare** alla radice specifica che vuoi trovare. |
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di codice
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/bisezione.py|bisezione.py]] — Implementazione standard del metodo di bisezione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/zeri/bisezione.py|codiceProf/zeri/bisezione.py]] — Codice docente per il metodo di bisezione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/altro/bisezione.py|altro/bisezione.py]] — Variante implementativa del metodo di bisezione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/1/1.py|Homeworks/1/1.py]] — Script homework 1: zeri di funzione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/1/zeri.ipynb|Homeworks/1/zeri.ipynb]] — Notebook Jupyter homework 1: studio numerico e convergenza

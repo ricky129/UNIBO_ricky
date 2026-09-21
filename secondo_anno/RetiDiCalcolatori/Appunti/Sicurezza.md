@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/RetiDiCalcolatori/Appunti/Reti di calcolatori|← Reti di Calcolatori]]
+
 Date: February 16, 2026
 Created by: Riccardo Marchesini
 Last updated time: March 2, 2026 10:22 AM

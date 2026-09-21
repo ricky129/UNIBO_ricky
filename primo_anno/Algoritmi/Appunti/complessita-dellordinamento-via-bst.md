@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 La determinazione della complessità per la costruzione di un Albero Binario di Ricerca (BST) si basa sul limite inferiore per l’ordinamento comparativo.
 
 ### 1. Ordinamento tramite BST (BST-Sort)

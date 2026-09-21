@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: February 19, 2026
 Prof: Davoli
 Created by: Riccardo Marchesini

@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: December 7, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 6, 2026 10:05 AM
@@ -45,7 +47,7 @@ $$
 ---
 
 # Codice
-*(Script Python eseguibile completo con tolleranze e test: [[secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/newton.py|newton.py]])*
+*(Script Python eseguibile completo con tolleranze e test: [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/newton.py|newton.py]])*
 
 ```python
 # Definisci la funzione e la sua derivata
@@ -79,3 +81,13 @@ x0=1.
 
 print("zero:",zero,"\nerror:",error,"\nfunctionvalue:",functionvalue,"\niterations:",iterations)
 ```
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di codice
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/newton.py|newton.py]] — Implementazione del metodo di Newton
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/python/ZeriDiFunzione/test1_fsolve.py|test1_fsolve.py]] — Risoluzione di equazioni non lineari con SciPy fsolve e confronto con Newton
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/zeri/newton.py|codiceProf/zeri/newton.py]] — Codice docente per il metodo di Newton
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/zeri/test1_fsolve.py|codiceProf/zeri/test1_fsolve.py]] — Codice docente fsolve
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/1/1.py|Homeworks/1/1.py]] — Script homework 1: zeri di funzione
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/1/zeri.ipynb|Homeworks/1/zeri.ipynb]] — Notebook Jupyter homework 1: studio numerico e convergenza

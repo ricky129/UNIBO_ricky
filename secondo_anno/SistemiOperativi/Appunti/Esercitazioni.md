@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: December 3, 2025
 Prof: Davoli
 Created by: Riccardo Marchesini
@@ -179,3 +181,14 @@ in questo caso, `get()` è bloccante perché:
 - **Necessità di Arrivo Esterno:** La funzione può terminare il ciclo `while` e ritornare solo quando un messaggio da parte del mittente specificato (`sender`) viene ricevuto tramite **`arecv(ANY)`** e successivamente memorizzato in `db` con `db.add(snd. msg)`, oppure se un messaggio dal mittente era già presente nel `db`. Fino a quel momento, il processo è **costretto ad attendere** l'arrivo di comunicazioni esterne, o la presenza di dati già memorizzati.
 
 `send()` e `receive()` sono due strutture dati separate e in due parti del codice, perché non c’è memoria condivisa.
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di concorrenza e message passing
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/Esercitazioni/nmeet.c|nmeet.c]] — Implementazione C del monitor nmeet con condition variables
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2025-01-15/c2_brdcst.c|c2_brdcst.c]] — Message passing a diffusione broadcast (absend/abrecv)
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2025-06-13/c2_nbl.c|c2_nbl.c]] — Message passing non bloccante (nbreceive)
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2023-02-15/c2_camess.c|c2_camess.c]] — Message passing completamente asincrono (casend)
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2022-06-21/c2_dispatcher.c|c2_dispatcher.c]] — Dispatcher di messaggi tra processi
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2020-02-20/c2_mulsend.c|c2_mulsend.c]] — Invio multiplo di messaggi
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2019-05-18/c2_SAU.c|c2_SAU.c]] — Sistema di sincronizzazione asincrona

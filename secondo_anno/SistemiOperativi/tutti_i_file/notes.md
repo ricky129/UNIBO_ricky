@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Prova pratica|← Prova pratica (Sistemi Operativi)]]
+
 # Note sulla programmazione in C: Gestione dei processi
 
 Questo documento spiega i concetti di gestione dei processi in C, basandosi sugli esempi di codice forniti.

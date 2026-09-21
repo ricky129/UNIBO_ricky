@@ -69,7 +69,7 @@ P_r^L indica un programma P_r scritto nel linguaggio L. A P_r^L è associata una
 
 M_L è realizzata scrivendo un **interprete** per L su Mo_Lo.
 
-![image.png](image.png)
+![image.png](UNIBO_ricky/secondo_anno/LinguaggiDiProgrammazione/Appunti/image.png)
 
 Buona flessibilità: facile generare strumenti di debug; più facile da realizzare (compilatore molto più complesso), occupa meno memoria perché non viene generato codice da memorizzare.
 

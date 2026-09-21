@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Guida e Programma per l’Esame di Algoritmi e Strutture Dati
 
 Di seguito viene riportata una guida strutturata dei principali argomenti del corso di Algoritmi e Strutture Dati.

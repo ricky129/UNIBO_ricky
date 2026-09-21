@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Prova pratica|← Prova pratica (Sistemi Operativi)]]
+
 ```c
 # include <stdio.h>   // Inclusione della libreria standard di input/output
 # include <fcntl.h>   // Inclusione della libreria per il controllo dei file (flag per open)

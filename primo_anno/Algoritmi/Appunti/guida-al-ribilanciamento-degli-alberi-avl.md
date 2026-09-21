@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Guida al Ribilanciamento degli Alberi AVL
 
 Il ribilanciamento di un albero AVL dopo operazioni di inserimento o rimozione si basa sull’analisi dei fattori di bilanciamento $\beta$ del nodo sbilanciato ($u$) e del suo figlio ($v$). Si distinguono quattro casi fondamentali, gestiti tramite rotazioni:
@@ -15,4 +17,4 @@ Il peso dell’albero cambia direzione:
 - **Caso Destra-Sinistra (DS)**: Il nodo $u$ ha $\beta(u) = -2$ e il suo figlio destro $v$ ha $\beta(v) = 1$. Si esegue prima una **rotazione a destra sul figlio** $v$ (riconducendosi a un caso DD) e poi una **rotazione a sinistra sul padre** $u$.
 
 > [!TIP]
-> Per visualizzare l'esecuzione passo-passo di queste rotazioni su Cytoscape, vedi lo script: [[avl.py]].
+> Per visualizzare l'esecuzione passo-passo di queste rotazioni su Cytoscape, vedi lo script: [[UNIBO_ricky/primo_anno/Algoritmi/avl.py|avl.py]].

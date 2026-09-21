@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: April 29, 2026
 Prof: Davoli
 Created by: Riccardo Marchesini
@@ -21,6 +23,6 @@ Abbiamo una situazione stabile, quello che può cambiare è il tempo di p3 che h
 
 2026-02-09
 
-1 (vedi soluzione in C: [[secondo_anno/SistemiOperativi/prove2/2026-02-09/1.c|1.c]])
+1 (vedi soluzione in C: [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2026-02-09/1.c|1.c]])
 
 guardare man sigque, che è una versione più elaborata del kill. manda a un processo un segnale con questa sigval, ovvero una union o un intero o un puntatore. per trasferire 8 caratteri in un campo del genere, in un sistema 64 bit, si ha un puntatore a 64 bit. in 64 bit ci sono 8 caratteri da 8 bit, fare un’altra union dove si mettono 8 caratteri e li si legge con un puntatore.

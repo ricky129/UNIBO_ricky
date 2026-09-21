@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 Date: November 26, 2025
 Prof: Vitali
 Created by: Riccardo Marchesini
@@ -54,3 +56,17 @@ const templateDir = global.rootDir + "/tpl/" ;
 exports.generate = async function(template, data) { var doc = await fs.readFile(templateDir + template, 'utf8') let ready = Handlebars.compile(doc) let d = ready(data); return d } , poi un file script index.js che associa il template al file index, cosi: app.get('/', async function (reg, res) { let sitename = req.hostname.split('.')[0] res.send(await template.generate('index.html', { host: req.hostname, site: sitename
 })); })
 . In questo modo posso interrogare il db sui diversi musei (anche se alla fine ne popolerd solo uno come da specifiche), e caricare i dati nei segnaposto di handlebars
+
+## File di codice sorgente collegati al progetto ArtAround
+
+> [!example] Implementazione frontend e stili di ArtAround (matricola 0001244051)
+> ### Pagine Web dell'Applicazione
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/index.html|0001244051/index.html]] — Homepage del portale museo ArtAround
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/chat.html|0001244051/chat.html]] — Interfaccia chat e guida interattiva per visitatori e studenti
+> 
+> ### Fogli di Stile CSS e Livelli di Esperienza
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/assets/css/base.css|assets/css/base.css]] — Foglio di stile principale e variabili globali
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/assets/css/chat.css|assets/css/chat.css]] — Stile dedicato al box di conversazione chat
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/assets/css/level1.css|assets/css/level1.css]] — Livello 1: layout semplificato per bambini/principianti
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/assets/css/level2.css|assets/css/level2.css]] — Livello 2: layout intermedio per visitatori generici
+> - [[UNIBO_ricky/secondo_anno/TecnologieWeb/htmlcss/0001244051/assets/css/level3.css|assets/css/level3.css]] — Livello 3: layout avanzato/esperto per studiosi e docenti

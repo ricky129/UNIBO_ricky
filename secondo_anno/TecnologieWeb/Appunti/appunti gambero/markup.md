@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|← Tecnologie Web]]
+
 # Rappresentazione dell’informazione
 
 I dati non hanno significato fino a che non li inserisco in una struttura di contesto che gli attribuisce significato, chiamata **struttura dati**. Le informazioni non esistono nativamente, ma esiste sempre un attore umano o automatico che seleziona i dati e li rende in forma quantificata per la gestione automatica. In questo modo i dati categorizzati che abbiamo servono per dare un’applicazione concreta al programma che li utilizza.

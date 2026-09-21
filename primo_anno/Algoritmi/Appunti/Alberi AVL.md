@@ -1,7 +1,9 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 **Obiettivo**: mantenere bilanciato un BST, anche a seguito di inserimenti e rimozioni di nodi in modo da avere **costo** $\textbf{O(log n)}$. Le operazioni sono **auto-bilancianti**.
 
 > [!TIP]
-> Per un'implementazione interattiva e visuale di albero AVL con rotazioni (in Python / Cytoscape), vedi il file di codice sorgente: [[avl.py]].
+> Per un'implementazione interattiva e visuale di albero AVL con rotazioni (in Python / Cytoscape), vedi il file di codice sorgente: [[UNIBO_ricky/primo_anno/Algoritmi/avl.py|avl.py]].
 
 <aside>
 💡

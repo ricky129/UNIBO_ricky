@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Logica/Appunti/Esame Logica per l’Informatica|← Esame Logica per l’Informatica]]
+
 La differenza fondamentale tra una prova intuizionista e una prova classica risiede nelle **regole logiche ammesse** e nella **natura costruttiva (e informativa) del risultato**.
 
 Ecco i punti chiave che le distinguono:
@@ -8,3 +10,9 @@ Ecco i punti chiave che le distinguono:
 - **Qualità della prova:** Il docente sottolinea a chiare lettere che **le dimostrazioni intuizioniste sono sempre considerate "migliori (più informative)" e "più semplici"** rispetto a quelle classiche.
 
 È proprio per via di questa maggiore ricchezza algoritmica ed eleganza che, come si nota nelle istruzioni degli esami, viene sempre richiesto di **"preferire sempre una prova intuizionista a una classica, se possibile"**.
+
+---
+### Lucidi e materiali correlati
+- [[UNIBO_ricky/primo_anno/Logica/lucidi/slides_semantica_intuizionista.pdf|slides_semantica_intuizionista.pdf]] — Semantica intuizionista
+- [[UNIBO_ricky/primo_anno/Logica/lucidi/slides_semantica_classica.pdf|slides_semantica_classica.pdf]] — Semantica classica
+- [[UNIBO_ricky/primo_anno/Logica/lucidi/slides_deduzione_naturale.pdf|slides_deduzione_naturale.pdf]] — Deduzione naturale per la logica proposizionale

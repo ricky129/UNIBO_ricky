@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: November 20, 2025
 Prof: Tutors
 Created by: Riccardo Marchesini

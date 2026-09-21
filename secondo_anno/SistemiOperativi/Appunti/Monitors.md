@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: November 13, 2025
 Prof: Davoli
 Created by: Riccardo Marchesini
@@ -602,3 +604,12 @@ In un sistema sincrono puro, non c'è un buffer interno permanente. I due puntat
 **Nota importante**: In questo codice specifico, l'uso di `if` invece di `while` suggerisce che il monitor utilizzi una semantica di segnalazione di tipo **Signal-and-Urgent** (o comunque una gestione dove il risveglio è garantito e immediato), altrimenti ricadresti nel problema dei risvegli spuri discusso precedentemente.
 
 Ti è chiaro il motivo per cui il mittente a volte scrive e a volte "aspetta di scrivere"?
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di Monitor e Sincronizzazione
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Davoli/20251023/dp.c|Davoli/dp.c]] — Risoluzione del problema dei filosofi a cena (Dining Philosophers) tramite monitor in C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2023-01-18/c1_synmsg.c|c1_synmsg.c]] — Esercizio d'esame: monitor synmsg per scambio sincrono di messaggi (rendez-vous)
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2019-02-14/c1_monobin.c|c1_monobin.c]] — Esercizio d'esame: semaforo binario implementato tramite monitor
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2022-09-06/c1_bitcond.c|c1_bitcond.c]] — Esercizio d'esame: monitor con coda di condition variables
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/prove2/2024-06-25/c1_choicesem.c|c1_choicesem.c]] — Monitor/semaforo per selezione di condizioni

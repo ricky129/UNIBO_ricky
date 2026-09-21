@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Logica/Appunti/Esame Logica per l’Informatica|← Esame Logica per l’Informatica]]
+
 **Assioma di estensionalità**
 Due insiemi sono uguali se e solo se hanno gli stessi elementi:
 
@@ -52,3 +54,8 @@ Esistono altri tre assiomi della teoria di Zermelo-Fraenkel citati a lezione, ch
 - **Assioma dell'infinito:** Esiste un insieme che contiene almeno tutti i numeri naturali.
 - **Assioma di regolarità (o di fondazione):** Ogni insieme non vuoto ha un elemento dal quale è disgiunto.
 - **Assioma di rimpiazzamento:** Intuitivamente, l'immagine di un insieme rispetto a una formula che descrive una funzione è a sua volta un insieme.
+
+---
+### Lucidi e materiali correlati
+- [[UNIBO_ricky/primo_anno/Logica/lucidi/slides_set_theory.pdf|slides_set_theory.pdf]] — Teoria assiomatica degli insiemi
+- [[UNIBO_ricky/primo_anno/Logica/lucidi/slides_relations_functions.pdf|slides_relations_functions.pdf]] — Relazioni e funzioni

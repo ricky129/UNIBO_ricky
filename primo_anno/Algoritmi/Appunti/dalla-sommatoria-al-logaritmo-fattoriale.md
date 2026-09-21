@@ -1,3 +1,5 @@
+[[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi e strutture dati|← Algoritmi e strutture dati]]
+
 # Dalla Sommatoria al Logaritmo Fattoriale
 
 La presenza della produttoria nell’analisi asintotica deriva dall’applicazione delle proprietà dei logaritmi alla sommatoria dei costi di un ciclo.

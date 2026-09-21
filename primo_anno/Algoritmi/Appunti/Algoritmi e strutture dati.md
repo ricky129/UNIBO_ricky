@@ -1,59 +1,66 @@
-[Limiti asintotici e Master Theorem](Limiti%20asintotici%20e%20Master%20Theorem.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Limiti asintotici e Master Theorem|Limiti asintotici e Master Theorem]]
 
-[Algoritmi di ordinamento](Algoritmi%20di%20ordinamento.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Algoritmi di ordinamento|Algoritmi di ordinamento]]
 
-[Alberi Binari](Alberi%20Binari.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Alberi Binari|Alberi Binari]]
 
-[Alberi AVL](Alberi%20AVL.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Alberi AVL|Alberi AVL]]
 
-[Tabella Hash](Tabella%20Hash.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Tabella Hash|Tabella Hash]]
 
-[Heap](Heap.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Heap|Heap]]
 
-[Grafi](Grafi.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/Grafi|Grafi]]
 
-[bilanciamento-degli-alberi-avl-identificazione-del-nodo-v](bilanciamento-degli-alberi-avl-identificazione-del.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/bilanciamento-degli-alberi-avl-identificazione-del|bilanciamento-degli-alberi-avl-identificazione-del-nodo-v]]
 
-[complessita-dellordinamento-via-bst](complessita-dellordinamento-via-bst.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/complessita-dellordinamento-via-bst|complessita-dellordinamento-via-bst]]
 
-[complessita-e-potatura-nel-divide-et-impera-o-log-n](complessita-e-potatura-nel-divide-et-impera-o-log-.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/complessita-e-potatura-nel-divide-et-impera-o-log-|complessita-e-potatura-nel-divide-et-impera-o-log-n]]
 
-[complessita-logaritmica-negli-alberi-di-ricorsione](complessita-logaritmica-negli-alberi-di-ricorsione.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/complessita-logaritmica-negli-alberi-di-ricorsione|complessita-logaritmica-negli-alberi-di-ricorsione]]
 
-[complessita-notevoli](complessita-notevoli.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/complessita-notevoli|complessita-notevoli]]
 
-[dalla-sommatoria-al-logaritmo-fattoriale](dalla-sommatoria-al-logaritmo-fattoriale.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/dalla-sommatoria-al-logaritmo-fattoriale|dalla-sommatoria-al-logaritmo-fattoriale]]
 
-[dfs-liste-vs-matrici-di-adiacenza](dfs-liste-vs-matrici-di-adiacenza.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/dfs-liste-vs-matrici-di-adiacenza|dfs-liste-vs-matrici-di-adiacenza]]
 
-[guida-algoritmi-per-la-gestione-delle-collisioni-hash](guida-algoritmi-per-la-gestione-delle-collisioni-h.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/guida-algoritmi-per-la-gestione-delle-collisioni-h|guida-algoritmi-per-la-gestione-delle-collisioni-hash]]
 
-[guida-al-ribilanciamento-degli-alberi-avl](guida-al-ribilanciamento-degli-alberi-avl.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/guida-al-ribilanciamento-degli-alberi-avl|guida-al-ribilanciamento-degli-alberi-avl]]
 
-[guida-e-programma-per-lesame-di-algoritmi-e-strutture-dati](guida-e-programma-per-lesame-di-algoritmi-e-strutt.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/guida-e-programma-per-lesame-di-algoritmi-e-strutt|guida-e-programma-per-lesame-di-algoritmi-e-strutture-dati]]
 
-[il-master-theorem-tra-foglie-e-nodi](il-master-theorem-tra-foglie-e-nodi.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/il-master-theorem-tra-foglie-e-nodi|il-master-theorem-tra-foglie-e-nodi]]
 
-[inconfrontabilita-asintotica-e-oscillazioni-di-crescita](inconfrontabilita-asintotica-e-oscillazioni-di-cre.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/inconfrontabilita-asintotica-e-oscillazioni-di-cre|inconfrontabilita-asintotica-e-oscillazioni-di-crescita]]
 
-[indici-delle-sommatorie-nel-metodo-iterativo-e-ricorrenze](indici-delle-sommatorie-nel-metodo-iterativo-e-ric.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/indici-delle-sommatorie-nel-metodo-iterativo-e-ric|indici-delle-sommatorie-nel-metodo-iterativo-e-ricorrenze]]
 
-[i-vari-tipi-di-costi-costanti](i-vari-tipi-di-costi-costanti.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/i-vari-tipi-di-costi-costanti|i-vari-tipi-di-costi-costanti]]
 
-[la-logica-temporale-nella-visita-dfs](la-logica-temporale-nella-visita-dfs.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/la-logica-temporale-nella-visita-dfs|la-logica-temporale-nella-visita-dfs]]
 
-[la-meccanica-del-max-heap-e-lalgoritmo-fixheap](la-meccanica-del-max-heap-e-lalgoritmo-fixheap.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/la-meccanica-del-max-heap-e-lalgoritmo-fixheap|la-meccanica-del-max-heap-e-lalgoritmo-fixheap]]
 
-[larchitettura-matematica-degli-heap-su-array](larchitettura-matematica-degli-heap-su-array.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/larchitettura-matematica-degli-heap-su-array|larchitettura-matematica-degli-heap-su-array]]
 
-[limite-inferiore-del-fattoriale-logaritmico](limite-inferiore-del-fattoriale-logaritmico.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/limite-inferiore-del-fattoriale-logaritmico|limite-inferiore-del-fattoriale-logaritmico]]
 
-[logica-combinatoria-e-programmazione-dinamica-nel-subset-sum](logica-combinatoria-e-programmazione-dinamica-nel-.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/logica-combinatoria-e-programmazione-dinamica-nel-|logica-combinatoria-e-programmazione-dinamica-nel-subset-sum]]
 
-[metodi-di-sommatoria-e-cicli-annidati](metodi-di-sommatoria-e-cicli-annidati.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/metodi-di-sommatoria-e-cicli-annidati|metodi-di-sommatoria-e-cicli-annidati]]
 
-[potatura-e-analisi-del-costo-computazionale](potatura-e-analisi-del-costo-computazionale.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/potatura-e-analisi-del-costo-computazionale|potatura-e-analisi-del-costo-computazionale]]
 
-[problema-dello-zaino](problema-dello-zaino.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/problema-dello-zaino|problema-dello-zaino]]
 
-[rilevamento-di-cicli-nei-grafi-tramite-dfs-a-tre-colori](rilevamento-di-cicli-nei-grafi-tramite-dfs-a-tre-c.md)
+- [[UNIBO_ricky/primo_anno/Algoritmi/Appunti/rilevamento-di-cicli-nei-grafi-tramite-dfs-a-tre-c|rilevamento-di-cicli-nei-grafi-tramite-dfs-a-tre-colori]]
+
+## Codice Sorgente ed Esercizi
+
+> [!example] File di codice collegati
+> - [[UNIBO_ricky/primo_anno/Algoritmi/StruttureDatiElementari/es.c|es.c]] — Operazioni su liste collegate, insertion sort ricorsivo, gestione stack con due pile
+> - [[UNIBO_ricky/primo_anno/Algoritmi/avl.py|avl.py]] — Implementazione interattiva e visualizzazione grafi di alberi AVL con rotazioni
+

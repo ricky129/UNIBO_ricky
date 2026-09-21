@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/CalcoloNumerico/Appunti/Calcolo numerico|← Calcolo Numerico]]
+
 Date: December 13, 2025
 Created by: Riccardo Marchesini
 Last updated time: February 8, 2026 2:29 PM
@@ -290,3 +292,16 @@ Sia $A$ una matrice $M \times N$. Definiamo la funzione $\mathcal{L}: \mathbb{R}
 Analogamente, è possibile definire una conversione lessicografica per colonne, ma il concetto chiave è la linearizzazione dello spazio bidimensionale in uno monodimensionale per permettere l'algebra lineare vettoriale.
 
 </aside>
+
+## File di codice sorgente collegati
+
+> [!example] Implementazioni ed esercizi di codice
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/4/4.py|Homeworks/4/4.py]] — Script homework 4: problemi inversi e deblurring/denoising di immagini
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/4/imaging.ipynb|Homeworks/4/imaging.ipynb]] — Notebook Jupyter homework 4: ricostruzione e filtri di immagini
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/4/ProblemiInversi/solvers.py|solvers.py]] — Algoritmi risolutori per problemi inversi di imaging
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/4/ProblemiInversi/operators.py|operators.py]] — Operatori lineari e matriciali di corruzione e blur
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/4/ProblemiInversi/utilities.py|utilities.py]] — Metriche di qualità (ER, PSNR, SSIM) e funzioni di utilità
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/Homeworks/4/ProblemiInversi/examples.py|examples.py]] — Esempi applicativi di ricostruzione immagini
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/ipynb/immagini.ipynb|codiceProf/ipynb/immagini.ipynb]] — Notebook docente parte 1: introduzione all'imaging e problemi inversi
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/ipynb/immagini2.ipynb|codiceProf/ipynb/immagini2.ipynb]] — Notebook docente parte 2: regolarizzazione e metodi iterativi
+> - [[UNIBO_ricky/secondo_anno/CalcoloNumerico/codiceProf/ipynb/CGLS.ipynb|codiceProf/ipynb/CGLS.ipynb]] — Notebook docente: metodo CGLS (Conjugate Gradient Least Squares)

@@ -1,3 +1,5 @@
+[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|← Sistemi Operativi]]
+
 Date: November 13, 2025
 Prof: Davoli
 Created by: Riccardo Marchesini
@@ -16,7 +18,7 @@ Strutture dati che cambiano dimensione, overflow inattesi, formati di stampa non
 
 ## Soluzione portabilità
 
-Usare <stdint.h>: tipi a larghezza fissa, per l’I/O <inttypes.h>, evitare assunzioni implicite su dimensioni dei tipi. Ricordare size_t per dimensioni/memoria, ptrdiff_t per differenze tra puntatori, off_t per offset su file. Per i floating point, considerare gli errori di approssimazione. Le variabili diventano tutte int una volta che sono tradotte in linguaggio macchina (vedi codice ed esercizi su tipi e struct/union: [[secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/tipi_dati/es1.c|es1.c]], [[secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/tipi_dati/es2.c|es2.c]] e [[secondo_anno/SistemiOperativi/C/structUnion.c|structUnion.c]]).
+Usare <stdint.h>: tipi a larghezza fissa, per l’I/O <inttypes.h>, evitare assunzioni implicite su dimensioni dei tipi. Ricordare size_t per dimensioni/memoria, ptrdiff_t per differenze tra puntatori, off_t per offset su file. Per i floating point, considerare gli errori di approssimazione. Le variabili diventano tutte int una volta che sono tradotte in linguaggio macchina (vedi codice ed esercizi su tipi e struct/union: [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/tipi_dati/es1.c|es1.c]], [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/tipi_dati/es2.c|es2.c]] e [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/structUnion.c|structUnion.c]]).
 
 # Risc e Cisc
 
@@ -48,3 +50,28 @@ Quando eseguo una fork vengono ereditati tutti i registri CPU tranne il valore d
 ![image.png](C%20per%20i%20SO/image.png)
 
 In UNIX un file deve avere un nome ma può averne più di uno attraverso gli hard links. Il file esiste fino a che ha almeno un nome.
+
+## File di codice sorgente collegati
+
+> [!example] Gestione della memoria, tipi di dato e puntatori in C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/dim_variables.c|dim_variables.c]] — Dimensione delle variabili e tipi primitivi in memoria
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/enum.c|enum.c]] — Enumerazioni in C e mappatura interi
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/big_int.c|big_int.c]] — Gestione di interi di grandi dimensioni e overflow
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Node.c|Node.c]] — Allocazione dinamica e liste concatenate di nodi
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/structUnion.c|structUnion.c]] — Strutture, unioni e allineamento di memoria
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/memoria/mem.c|mem.c]] — Allocazione dinamica della memoria con malloc e free
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/memoria/swap.c|swap.c]] — Scambio puntatori e passaggio per riferimento
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/memoria/genera_array.c|genera_array.c]] — Allocazione dinamica di array in memoria heap
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/tipi_dati/es1.c|Sciullo/tipi_dati/es1.c]] — Esercizio 1: tipi di dato e conversioni
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/tipi_dati/es2.c|Sciullo/tipi_dati/es2.c]] — Esercizio 2: overflow e casting
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/struct/es3.c|Sciullo/struct/es3.c]] — Esercizio 3: struct e padding
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/memoria/es4.c|Sciullo/memoria/es4.c]] — Esercizio 4: gestione puntatori e memoria dinamica
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_c_Sciullo/union/es5.c|Sciullo/union/es5.c]] — Esercizio 5: utilizzo pratico delle unioni
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_virtuale/1.c|esercizi_virtuale/1.c]] — Esercizio Virtuale 1 C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_virtuale/2.c|esercizi_virtuale/2.c]] — Esercizio Virtuale 2 C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_virtuale/3.c|esercizi_virtuale/3.c]] — Esercizio Virtuale 3 C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_virtuale/4.c|esercizi_virtuale/4.c]] — Esercizio Virtuale 4 C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/C/Sciullo/esercizi_virtuale/5.c|esercizi_virtuale/5.c]] — Esercizio Virtuale 5 C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/studio/set_env.c|set_env.c]] — Manipolazione variabili d'ambiente in C
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/studio/eccezioni.c|eccezioni.c]] — Gestione errori e condizioni anomale
+> - [[UNIBO_ricky/secondo_anno/SistemiOperativi/studio/sensore_difensivo.c|sensore_difensivo.c]] — Monitoraggio e controllo difensivo di risorse
