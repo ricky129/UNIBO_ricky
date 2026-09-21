@@ -104,7 +104,7 @@ Il progetto base, realizzabile praticamente anche solo seguendo le esercitazioni
 Il progetto con un modulo aggiuntivo si converte in un voto da 18 a 27 (da mediare con il voto dello scritto)
 Il progetto con i due moduli aggiuntivi genera un voto da 18 a 33 (da mediare con il voto dello scritto)
 
-![image.png](UNIBO_ricky/Personale/StudentPlanner/Courses/Tecnologie%20web/image.png)
+![image.png](UNIBO_ricky/StudentPlanner/Courses/Tecnologie%20web/image.png)
 
 ---
 
