@@ -8,7 +8,7 @@ durata: tutto l'anno
 stato: Finito
 ssd: INF/01
 virtuale: https://virtuale.unibo.it/course/view.php?id=57237
-appunti: "[[UNIBO_ricky/secondo_anno/LinguaggiDiProgrammazione/Appunti/Linguaggi di programmazione|Apri appunti]]"
+appunti: "[[UNIBO_ricky/secondo_anno/Linguaggi Di Programmazione/Appunti/Linguaggi di programmazione|Apri appunti]]"
 ---
 
 ## Modalità d’esame

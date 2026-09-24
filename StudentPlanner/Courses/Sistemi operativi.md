@@ -8,7 +8,7 @@ durata: tutto l'anno
 stato: Finito
 ssd: INF/01
 virtuale: https://virtuale.unibo.it/course/view.php?id=68541
-appunti: "[[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|Apri appunti]]"
+appunti: "[[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Sistemi operativi|Apri appunti]]"
 ---
 
 ## Modalità d’esame
@@ -17,7 +17,7 @@ L'esame di Sistemi Operativi è composto da un progetto, una prova pratica in la
 
 Sono previsti sei appelli (Maggio, Giugno, Luglio e Settembre 2025, Gennaio e Febbraio 2026) per la prova scritta e la prova pratica.
 
-Fase 1: 7 gennaio [PandOSsh](../../../secondo_anno/SistemiOperativi/Appunti/PandOSsh.md) 
+Fase 1: 7 gennaio [PandOSsh](PandOSsh.md) 
 
 ## Progetto
 
@@ -75,15 +75,15 @@ La prova orale è facoltativa. Per accedere all'orale, è necessario conseguire 
 
 ## Quick links
 
-- [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Sistemi operativi|Apri Indice Completo degli Appunti]]
-- [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Prova pratica|Guida Completa Prova Pratica e Codici C]]
-- [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/PandOSsh|Specifiche Progetto PandOSsh]]
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Sistemi operativi|Apri Indice Completo degli Appunti]]
+- [[Prova pratica|Guida Completa Prova Pratica e Codici C]]
+- [[PandOSsh|Specifiche Progetto PandOSsh]]
 
 ### Argomenti Principali
-- [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Architettura OS|Architettura OS]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Interrupt|Interrupt]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/File System|File System]]
-- [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Semafori|Semafori]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Monitors|Monitors]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Problema dei 3 processi|3 Processi]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Problema dei lettori scrittori|Lettori/Scrittori]]
-- [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/C per i SO|C per i SO]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Shell scripting|Shell Scripting]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Bash|Bash]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Python scripting|Python]]
-- [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Esercitazioni|Esercitazioni]] | [[UNIBO_ricky/secondo_anno/SistemiOperativi/Appunti/Esercizi|Esercizi Scritto]]
+- [[Architettura OS|Architettura OS]] | [[Interrupt|Interrupt]] | [[File System|File System]]
+- [[Semafori|Semafori]] | [[Monitors|Monitors]] | [[Problema dei 3 processi|3 Processi]] | [[Problema dei lettori scrittori|Lettori/Scrittori]]
+- [[C per i SO|C per i SO]] | [[Shell scripting|Shell Scripting]] | [[Bash|Bash]] | [[Python scripting|Python]]
+- [[Esercitazioni|Esercitazioni]] | [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Esercizi|Esercizi Scritto]]
 
 ### Risorse Esterne
 - [Corso di Sistemi Operativi (Sito Ufficiale Davoli)](https://www.cs.unibo.it/~renzo/so/)

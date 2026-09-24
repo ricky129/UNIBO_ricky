@@ -8,7 +8,7 @@ durata: 1o semestre
 stato: Finito
 ssd: INF/01
 virtuale: https://virtuale.unibo.it/course/view.php?id=69315
-appunti: "[[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|Apri appunti]]"
+appunti: "[[UNIBO_ricky/secondo_anno/Tecnologie Web/Appunti/Tecnologie Web|Apri appunti]]"
 ---
 
 ↑ The `Assignments` section above is where you can add assignments for this course.
@@ -110,29 +110,29 @@ Il progetto con i due moduli aggiuntivi genera un voto da 18 a 33 (da mediare co
 
 ## Quick links
 
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Tecnologie Web|Apri Indice Completo degli Appunti]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Domande aperte prep esame|Domande aperte preparazione esame]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Esame_Web-2.pdf|Esame_Web-2.pdf]] — Traccia e indicazioni d'esame
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/ArtAround|ArtAround]] — Specifiche progetto d'esame
+- [[UNIBO_ricky/secondo_anno/Tecnologie Web/Appunti/Tecnologie Web|Apri Indice Completo degli Appunti]]
+- [[Domande aperte prep esame|Domande aperte preparazione esame]]
+- [[Esame_Web-2.pdf|Esame_Web-2.pdf]] — Traccia e indicazioni d'esame
+- [[ArtAround|ArtAround]] — Specifiche progetto d'esame
 
 ### Appunti delle Lezioni (Prof. Vitali)
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Approfondimento sulla sintassi di HTML|HTML]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/CSS|CSS]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/URI URL Route|URI, URL e Route]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Client-Server|Client-Server]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/HTTP|HTTP]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Introduzione Javascript|Introduzione JS]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Javascript avanzato|JS Avanzato]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Javascript Temi trasversali|JS Temi Trasversali]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Node + Express|Node + Express]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Mongo e Mongoose|Mongo e Mongoose]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/React|React]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/Semantic Web|Semantic Web]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/RDF|RDF]] | [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/RDFS e OWL|RDFS e OWL]]
+- [[Approfondimento sulla sintassi di HTML|HTML]] | [[UNIBO_ricky/secondo_anno/Tecnologie Web/Appunti/CSS|CSS]] | [[URI URL Route|URI, URL e Route]]
+- [[Client-Server|Client-Server]] | [[UNIBO_ricky/secondo_anno/Tecnologie Web/Appunti/HTTP|HTTP]]
+- [[Introduzione Javascript|Introduzione JS]] | [[Javascript avanzato|JS Avanzato]] | [[Javascript Temi trasversali|JS Temi Trasversali]]
+- [[Node + Express|Node + Express]] | [[Mongo e Mongoose|Mongo e Mongoose]] | [[React|React]]
+- [[Semantic Web|Semantic Web]] | [[RDF|RDF]] | [[RDFS e OWL|RDFS e OWL]]
 
 ### Appunti Monografici (Gambero)
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/uri|Gambero: URI]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/html|Gambero: HTML]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/css|Gambero: CSS]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/http|Gambero: HTTP]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/javascript|Gambero: JavaScript]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/ajax|Gambero: AJAX]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/rest|Gambero: REST]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/components|Gambero: Components]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/semanticweb|Gambero: Semantic Web]]
-- [[UNIBO_ricky/secondo_anno/TecnologieWeb/Appunti/appunti gambero/typescript|Gambero: TypeScript]]
+- [[uri|Gambero: URI]]
+- [[html|Gambero: HTML]]
+- [[UNIBO_ricky/secondo_anno/Tecnologie Web/Appunti/appunti gambero/css|Gambero: CSS]]
+- [[UNIBO_ricky/secondo_anno/Tecnologie Web/Appunti/appunti gambero/http|Gambero: HTTP]]
+- [[javascript|Gambero: JavaScript]]
+- [[ajax|Gambero: AJAX]]
+- [[rest|Gambero: REST]]
+- [[components|Gambero: Components]]
+- [[semanticweb|Gambero: Semantic Web]]
+- [[typescript|Gambero: TypeScript]]
 
 ### Risorse Esterne
 - [Esercitazioni CSS - Tecnologie Web](https://gspinaci.dev/esercizi_tw/)

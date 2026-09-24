@@ -52,4 +52,4 @@ SORT done ASC, deadline ASC
 
 ## Extracurriculars
 
-- [Laboratori fra pari](../../secondo_anno/LaboratoriFraPari/Appunti/Laboratori%20fra%20pari.md)
+- [Laboratori fra pari](Laboratori%20fra%20pari.md)

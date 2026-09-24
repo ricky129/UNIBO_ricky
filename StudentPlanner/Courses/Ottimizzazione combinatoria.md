@@ -8,7 +8,7 @@ durata: 2o semestre
 stato: Finito
 ssd: ""
 virtuale: https://virtuale.unibo.it/course/view.php?id=68889
-appunti: "[[UNIBO_ricky/secondo_anno/OttimizzazioneCombinatoria/Appunti/Ottimizzazione combinatoria|Apri appunti]]"
+appunti: "[[UNIBO_ricky/secondo_anno/Ottimizzazione Combinatoria/Appunti/Ottimizzazione combinatoria|Apri appunti]]"
 ---
 
 ## Quick links
