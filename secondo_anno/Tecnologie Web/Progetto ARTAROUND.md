@@ -29,13 +29,11 @@
 	- In visita guidata: il clic invoca vaiATappa(indiceTappa), portando istantaneamente il visualizzatore alla slide corrispondente e aggiornando audio, testo e controlli;
 	- In esplorazione libera: il clic invoca caricaDettagliItem(item_id), caricando la scheda approfondita dell'opera selezionata.
 - Caso 2: Hotspot multiplo (più opere nello stesso punto):
-	- Il clic apre un menu a comparsa (scheda popover) direttamente sopra l'hotspot.
-	- La scheda elenca tutte le opere presenti in quell'area, mostrando miniatura, titolo, autore, numero di tappa ed eventuale etichetta In corso.
+	- Il clic apre un menu a comparsa (scheda popover) direttamente sopra l'hotspot;
+	- La scheda elenca tutte le opere presenti in quell'area, mostrando miniatura, titolo, autore, numero di tappa ed eventuale etichetta In corso;
 	- L'utente seleziona l'opera desiderata e viene indirizzato alla relativa slide o scheda.
 
   ──────
 ### 5. Hover e interazione con la mappa
-
-  • Tooltip al passaggio del mouse: passando il cursore su un cerchio appare un box informativo leggero con titolo e autore.
-  • Inibizione del drag: quando la mappa si trova al livello di zoom base (1x), lo spostamento/pan è disattivato per non interferire con la navigazione; il drag si attiva solo quando l'utente ingrandisce la mappa con lo zoom per
-  muoversi nei dettagli.
+- Tooltip al passaggio del mouse: passando il cursore su un cerchio appare un box informativo leggero con titolo e autore;
+- Inibizione del drag: quando la mappa si trova al livello di zoom base (1x), lo spostamento/pan è disattivato per non interferire con la navigazione; il drag si attiva solo quando l'utente ingrandisce la mappa con lo zoom per muoversi nei dettagli.
