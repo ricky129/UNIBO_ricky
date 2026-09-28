@@ -1,39 +1,149 @@
 # Mappa cliccabile
-### 1. Raccolta degli elementi (Visita vs Esplorazione Libera)
-
-  La lista delle opere da posizionare dipende dalla modalità:
-  
-  - Visita guidata: vengono selezionate esclusivamente le opere che fanno parte delle tappe della visita (visitaData.tappe), associando a ciascuna il rispettivo numero di tappa (es. Tappa 1, Tappa 2);
-  - Esplorazione libera: vengono recuperate tutte le opere registrate per quel museo (museumItems), rendendole tutte esplorabili liberamente.
+La logica degli elementi cliccabili sulla mappa all'interno di SlideViewer.tsx è suddivisa in 5 fasi principali a livello di codice:
   ──────
-### 2. Risoluzione delle coordinate e filtro per piano
+  ### 1. Risoluzione delle coordinate dell'opera (getItemMapPosition)
+  Prima di poter posizionare un'opera sulla mappa, il sistema deve calcolarne coordinate percentuali (x, y) e numero del piano:
 
-  Per ogni opera da visualizzare:
+    export const getItemMapPosition = (item: any): { x: number; y: number; piano: number } | null => {
+      // 1. Coordinate esplicite nel documento (es. da MongoDB o items.json)
+      if (item?.coordinate_mappa?.x !== undefined && item?.coordinate_mappa?.y !== undefined) {
+        return {
+          x: Number(item.coordinate_mappa.x),
+          y: Number(item.coordinate_mappa.y),
+          piano: item.piano !== undefined && item.piano !== null ? Number(item.piano) : 1
+        };
+      }
+    
+      // 2. Fallback per id opera (DEFAULT_MAP_COORDINATES)
+      const byId = DEFAULT_MAP_COORDINATES[item?.item_id || item?.id];
+      if (byId) return byId;
+    
+      // 3. Fallback per sala generica (ROOM_MAP_COORDINATES)
+      const sala = item?.sala_id || item?.details?.sala_id;
+      if (sala && ROOM_MAP_COORDINATES[sala]) {
+        return ROOM_MAP_COORDINATES[sala];
+      }
+    
+      return null;
+    };
 
-  3. Recupero posizione: il sistema determina la percentuale (x, y) e il piano (0, 1, 2) leggendo in ordine di priorità:
-      - Il campo coordinate_mappa salvato direttamente sull'opera nel database;
-      - Il dizionario predefinito DEFAULT_MAP_COORDINATES basato sul codice Q dell'opera (item_id);
-      - Il dizionario di sala ROOM_MAP_COORDINATES basato sulla sala (sala_id).
-  4. Filtro del piano: vengono renderizzati sulla mappa solo i pin il cui piano corrisponde a quello correntemente selezionato dall'utente sul selettore (activeFloor).
+  Se l'opera non ha coordinate valide, la funzione ritorna null e l'opera viene esclusa dai pin della mappa.
   ──────
-### 3. Raggruppamento per prossimità (Clustering Hotspot)
+  ### 2. Filtraggio per piano attivo (itemsOnFloor)
 
-  Spesso più opere si trovano nella stessa stanza o a brevissima distanza l'una dall'altra (ad esempio nella Cappella Sistina o nelle Stanze di Raffaello):
+  All'interno del componente, un hook useMemo estrae tutte le opere appartenenti al piano visualizzato in quel momento (activeFloor), differenziando la logica tra tour libero e visita guidata:
 
-  - La funzione groupItemsIntoHotspots calcola la distanza euclidea tra i punti: se due o più opere si trovano entro un raggio ristretto (soglia di circa 3.8% della mappa), vengono fuse in un unico Hotspot multiplo;
-  - L'hotspot mostra l'icona circolare dell'opera principale e un badge numerico (es. +1, +2) con stile visivo dedicato per segnalare la presenza di più opere.
+  • Tour Libero (visitId === 'free'): itera su allMuseumItems (l'elenco di tutte le opere del museo scaricate dall'API). Per ogni opera chiama getItemMapPosition: se piano === activeFloor, la mappa crea un'istanza di MapPinItem.
+  • Visita Guidata: itera sulle tappe del percorso (visitaData.tappe), unisce le informazioni anagrafiche dell'opera e include l'attributo orderNumber = idx + 1 (il numero progressivo della tappa, es. 1, 2, 3...) e lo stato
+  isCurrent (se coincide con la tappa attuale).
   ──────
-### 4. Comportamento al Click
+  ### 3. Clustering per vicinanza geografica (groupItemsIntoHotspots)
 
-  - Caso 1: Hotspot con singola opera:
-	- In visita guidata: il clic invoca vaiATappa(indiceTappa), portando istantaneamente il visualizzatore alla slide corrispondente e aggiornando audio, testo e controlli;
-	- In esplorazione libera: il clic invoca caricaDettagliItem(item_id), caricando la scheda approfondita dell'opera selezionata.
-- Caso 2: Hotspot multiplo (più opere nello stesso punto):
-	- Il clic apre un menu a comparsa (scheda popover) direttamente sopra l'hotspot;
-	- La scheda elenca tutte le opere presenti in quell'area, mostrando miniatura, titolo, autore, numero di tappa ed eventuale etichetta In corso;
-	- L'utente seleziona l'opera desiderata e viene indirizzato alla relativa slide o scheda.
-
+  Se più opere si trovano nella stessa stanza o a coordinate molto vicine, sovrapporle renderebbe i pin illeggibili e non cliccabili. Viene quindi applicato un algoritmo di clustering basato sulla distanza euclidea percentuale
+  con ricalcolo del baricentro (centroid):
+    export const groupItemsIntoHotspots = (items: MapPinItem[], threshold: number = 1.8): MapHotspot[] => {
+      const hotspots: MapHotspot[] = [];
+    
+      // Ordinamento deterministico per stabilita visiva
+      const sortedItems = [...items].sort((a, b) => {
+        if (a.orderNumber !== undefined && b.orderNumber !== undefined) {
+          return a.orderNumber - b.orderNumber;
+        }
+        return a.item_id.localeCompare(b.item_id);
+      });
+    
+      sortedItems.forEach((item) => {
+        // Calcolo della distanza euclidea con la soglia di default (1.8% della mappa)
+        const found = hotspots.find((h) => Math.hypot(h.x - item.x, h.y - item.y) <= threshold);
+        if (found) {
+          found.items.push(item);
+          // Ricalcolo del baricentro medio dell'hotspot
+          found.x = Number((found.items.reduce((acc, it) => acc + it.x, 0) / found.items.length).toFixed(2));
+          found.y = Number((found.items.reduce((acc, it) => acc + it.y, 0) / found.items.length).toFixed(2));
+          if (item.isCurrent) found.isCurrent = true;
+          if (item.orderNumber !== undefined && !found.orderNumbers.includes(item.orderNumber)) {
+            found.orderNumbers.push(item.orderNumber);
+            found.orderNumbers.sort((a, b) => a - b);
+          }
+        } else {
+          hotspots.push({
+            id: item.item_id,
+            x: item.x,
+            y: item.y,
+            items: [item],
+            isCurrent: Boolean(item.isCurrent),
+            orderNumbers: item.orderNumber !== undefined ? [item.orderNumber] : []
+          });
+        }
+      });
+    
+      return hotspots;
+    };
   ──────
-### 5. Hover e interazione con la mappa
-- Tooltip al passaggio del mouse: passando il cursore su un cerchio appare un box informativo leggero con titolo e autore;
-- Inibizione del drag: quando la mappa si trova al livello di zoom base (1x), lo spostamento/pan è disattivato per non interferire con la navigazione; il drag si attiva solo quando l'utente ingrandisce la mappa con lo zoom per muoversi nei dettagli.
+  ### 4. Rendering e interazione dei pin sulla mappa
+
+  Nel JSX di FullscreenMapModal, ciascun hotspot viene posizionato in coordinate percentuali assolute rispetto all'immagine della mappa:
+
+    <div
+      key={hotspot.id}
+      className={`map-artwork-pin ${hotspot.isCurrent ? 'is-current' : ''} ${isMultiple ? 'has-multiple' : ''}`}
+      style={{
+        left: `${hotspot.x}%`,
+        top: `${hotspot.y}%`
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (isMultiple) {
+          // Piu opere nello stesso punto: apre il menu di selezione
+          setSelectedHotspot(hotspot);
+        } else {
+          // Opera singola: seleziona direttamente l'opera
+          handlePinClick(e, singleItem);
+        }
+      }}
+    >
+
+  #### A. Protezione contro trascinamento / Pan
+
+  Per impedire che il rilascio del mouse dopo aver fatto "pan" (trascinamento per muovere la mappa ingrandita) venga scambiato per un click su un pin, i pointer handlers calcolano la distanza percorsa (dragDistanceRef.current =
+  Math.hypot(dx, dy)). Se la distanza supera 12 pixel, il flag hasDraggedRef viene impostato su true e l'evento click viene ignorato.
+
+  #### B. Pin singolo vs Pin multiplo
+
+  • Pin Singolo: mostra il numero della tappa (in tour guidato) o un indicatore circolare, oltre a un tooltip al passaggio del mouse con titolo e autore dell'opera.
+  • Pin Multiplo (has-multiple): mostra un badge con il conteggio delle opere raggruppate (es. "2") o l'intervallo di tappe (es. "1,2"). Al click, non seleziona subito un'opera ma imposta selectedHotspot(hotspot).
+
+  #### C. Menu a comparsa per hotspot multipli (hotspot-menu-card)
+
+  Quando selectedHotspot non è nullo, viene renderizzato un menu modale che elenca tutte le opere presenti in quella sala, ciascuna con:
+
+  • Miniatura dell'opera (HotspotMenuThumbnail)
+  • Titolo e autore
+  • Badge di tappa e badge "In corso" (se l'utente si trova già lì)
+  ──────
+  ### 5. Selezione e navigazione (handleSelectArtworkFromMap)
+
+  Quando l'utente clicca su un pin singolo o sceglie un'opera dal menu di un hotspot multiplo, viene invocata la callback passata da SlideViewer.tsx:
+
+    const handleSelectArtworkFromMap = useCallback((itemId: string, orderIndex?: number) => {
+      setIsMapModalOpen(false); // Chiude la modale della mappa
+
+      if (visitId === 'free') {
+        // Nel tour libero carica la scheda completa dell'opera e avvia l'audioguida
+        const idx = tappeIds.indexOf(itemId);
+        if (idx >= 0) setIndiceTappa(idx);
+        caricaDettagliItem(itemId, undefined, true);
+      } else if (orderIndex !== undefined && orderIndex >= 0) {
+        // Nella visita guidata naviga alla tappa corrispondente nel percorso
+        vaiATappa(orderIndex);
+      } else {
+        const idx = tappeIds.indexOf(itemId);
+        if (idx >= 0) {
+          vaiATappa(idx);
+        } else {
+          caricaDettagliItem(itemId, undefined, true);
+        }
+      }
+    }, [visitId, tappeIds, vaiATappa, caricaDettagliItem]);
+
+  La mappa viene chiusa e l'interfaccia principale carica immediatamente l'opera selezionata, aggiornando audio, testo e immagini.
