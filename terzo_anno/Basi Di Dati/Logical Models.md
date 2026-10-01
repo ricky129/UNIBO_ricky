@@ -4,7 +4,7 @@
 - **uninformative**: il valore sia c'è che no, è a metà strada, come il tram a Bologna.
 Nelle basi di dati non c'è un modo per distinguere questi valori. 
 # Vincoli d'integrità
-Cercando di assicurarsi che le informazioni nel nostro database siano rappresentative della situazione reale. I vincoli temporali non sono generalmente supportati.dfgfthgf
+Cercando di assicurarsi che le informazioni nel nostro database siano rappresentative della situazione reale. I vincoli temporali non sono generalmente supportati.
 ## Esempi
 - voto 32 non esistente o 27 con lode;
 - 2 utenti con lo stesso id;
