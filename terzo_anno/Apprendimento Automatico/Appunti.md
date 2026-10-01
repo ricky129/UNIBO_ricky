@@ -13,6 +13,7 @@ Ho una funzione di stato e associando l'input all'output imparo il comportamento
 Useremo pytorch e tensor flow come backend e keras come frontend.
 # Entropia
 (log in base 2)
+L'entropia è la quantità media di informazione prodotta da una sorgente stocastica di dati. ricevo dei valori discreti, posso quantificare qual è l'informazione media trasmessa da questa sorgente (Shannon)? Devo trovare una distribuzione matematica di contenuto informativo. Tanto più cresce la probabilità tanto meno considero quell'informazione. Trovo la media pesata dei valori che può assumere la mia variabile aleatoria, ovvero la formula di sotto dell'entropia. La distribuzione dei caratteri ASCII,  è bilanciata perché tutti i caratteri usano lo stesso numero di bit => la sua entropia è minore.
 Misura il grado di disordine della informazione. e.g., assegnando a un nodo un attributo e creando un nodo figlio per ogni possibile valore di X_i e propagare i dati verso i figli a seconda del loro valore, calcola quanto i dati sono concentrati in una classe o l'altra.
 ![[Pasted image 20260925143925.png]]
 ![[Pasted image 20260925143945.png]]![[Pasted image 20260925143957.png]]
@@ -27,4 +28,13 @@ $$P(X=i)\times \log(P(X=i))$$
 $$\frac{1}{n}\times \log(\frac{1}{n})=-n\times \frac{1}{n}\times \log(\frac{1}{n})$$
 
 L'entropia nel caso generale va da 0 a log n.
-entropia bilanciata: entrambe le entropie dei due casi entrano nel calcolo dell'entropia bilanciata. moltiplico la prima entropia per la probabilità di entrare in quel caso e stessa cosa per il secondo, poi sommo i due prodotti. 
+entropia bilanciata: entrambe le entropie dei due casi entrano nel calcolo dell'entropia bilanciata. moltiplico la prima entropia per la probabilità di entrare in quel caso e stessa cosa per il secondo, poi sommo i due prodotti.
+
+// recuperare appunti da gambero su telegram
+
+aggiungere alla loss una funzione di entropia per essere più discriminativo nelle scelte, sennò diminuirla/toglierla per avere più spread.
+
+regola di classificazione: per classificare il mio dato devo confrontare x2 con x3 (le ultime due features), se sono diverse le classifico 1 sennò 0. esempio: \[1,0,0,0] = 0, \[1010] = 1. Le prime due features sono lì perché erano nel training set dato ma nel nostro caso possono non avere importanza.
+Per fare il training:
+- tree.DecisionTreeClassifier(...)
+- clf.fit(...)
