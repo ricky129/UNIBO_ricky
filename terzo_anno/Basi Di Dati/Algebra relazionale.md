@@ -15,4 +15,3 @@ selezione e proiezione:
 ## Natural join
 combino due tabelle sulla colonna di una e l'altra tabella che hanno lo stesso nome. Lo schema di risultato è l'unione dei due schema di relazione.
 insieme di tuple t dato da x1 unito a x2, t.c. esiste una t1 che appartiene a r1 e stessa cosa per r2, per cui vale che la tupla t ristretta agli attributi x1 produce t1 e stessa cosa per t2.
-	\\
