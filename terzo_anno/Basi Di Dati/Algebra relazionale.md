@@ -63,4 +63,9 @@ WHERE Chief NOT IN (
     WHERE e.Wage <= 40
 );
 ```
-Posso raccogliere tutte le matricole dei capi e poi togliere tutte le matricole dei capi che hanno almeno un dipendente che non rispetta la condizione. 
+Posso raccogliere tutte le matricole dei capi e poi togliere tutte le matricole dei capi che hanno almeno un dipendente che non rispetta la condizione.
+# Viste (c'è già sulle slide)
+## Viste materializzate
+Vista salvata fisicamente sullo storage del sistema, e.g., una tabella che fa join/select tra due tabelle, viene salvata. informazioni ridondanti rispetto alle due tabelle da cui proviene, problema della consistenza dei dati.
+## Relazioni virtuali o viste
+Sono virtuali, i dati dentro non ci sono.
