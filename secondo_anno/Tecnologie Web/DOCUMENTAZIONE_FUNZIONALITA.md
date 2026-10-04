@@ -247,9 +247,8 @@ Nei musei reali, molte opere (o teche con più reperti) si trovano a distanza ra
      $$\text{distanza} = \sqrt{(x_{\text{hotspot}} - x_{\text{opera}})^2 + (y_{\text{hotspot}} - y_{\text{opera}})^2}$$
 2. **Fusione e Ricalcolo del Baricentro (Centroid):**
    - Se la distanza è $\le 1.8\%$, l'opera viene annessa all'hotspot esistente.
-   - Le coordinate del pin vengono istantaneamente ricalcolate come media aritmetica (baricentro) di tutte le opere aggregate nel gruppo:
-     $$x_{\text{hotspot}} = \frac{1}{N} \sum_{i=1}^N x_i, \quad y_{\text{hotspot}} = \frac{1}{N} \sum_{i=1}^N y_i$$
-3. **Interazione Dinamica con Hotspot Multipli:**
+   - Le coordinate del pin vengono istantaneamente ricalcolate come media aritmetica (baricentro) di tutte le opere aggregate nel gruppo.
+1. **Interazione Dinamica con Hotspot Multipli:**
    - Se l'hotspot contiene una singola opera: il click seleziona direttamente l'opera aprendone la scheda descrittiva.
    - Se l'hotspot aggrega più opere: sul pin compare un badge numerico (es. `2`, `3+`). Al tocco si apre un popover/drawer (`hotspot-menu-card`) che mostra l'anteprima delle miniature, i titoli e i numeri di tappa di tutte le opere di quella sala, consentendo al visitatore di scegliere quale esaminare.
 
