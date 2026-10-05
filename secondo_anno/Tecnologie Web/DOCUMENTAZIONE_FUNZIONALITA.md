@@ -23,10 +23,16 @@ Questo documento costituisce la guida tecnica e funzionale completa del progetto
 
 ---
 
-## 2. Gestione Musei e Back-office (Staff & Onboarding)
+## 2. Il Marketplace e Gestione Musei (Back-office)
 
-### 2.1 Flusso di Onboarding Iniziale (Creazione Nuovo Museo)
-Quando un utente con privilegi elevati (Proprietario) accede all'area staff senza un museo associato, il sistema presenta la procedura di **Onboarding dichiarativo**:
+### 2.1 Il Marketplace: Vetrina e Ricerca Dinamica
+Il **Marketplace** funge da portale di accesso principale per gli utenti, permettendo loro di scoprire e selezionare i musei disponibili prima di immergersi nella visita con il Navigator. È stato progettato per massimizzare le prestazioni e l'usabilità senza fare uso di framework SPA pesanti, puntando su velocità e SEO.
+* **Caricamento Dinamico e Categorizzazione:** I dati dei musei vengono prelevati in tempo reale tramite MongoDB (`GET /api/museums`). Il frontend (`home_marketplace.js`) smista dinamicamente i dati in diverse corsie espositive in base ai filtri che sono stati assegnati ai musei nel db.
+* **Filtri Rapidi (Chip):** L'interfaccia offre una serie di "pillole" (es. *Musei*, *Gallerie d'Arte*, *Parchi Archeologici*) per isolare immediatamente specifiche tipologie di istituzioni tramite un semplice click.
+* **Accessibilità (A11y):** Tutte le card dei musei sono navigabili integralmente da tastiera. Impiegano attributi `tabindex="0"`, stili visibili di `:focus-visible` (gestiti centralmente da `keyboardNavigation.ts` e CSS condiviso) e listener per i tasti `Enter`/`Spazio`, rendendo la selezione del museo fluida anche per utenti non dotati di mouse.
+
+### 2.2 Flusso di Onboarding Iniziale (Creazione Nuovo Museo)
+Quando un utente con privilegi elevati, il proprietario accede all'area staff senza un museo associato, il sistema presenta la procedura di **Onboarding**:
 1. **Upload del File JSON di Configurazione:**
    - Il curatore carica un file conforme al template `museum_config_template.json`.
    - Il backend effettua la validazione e l'estrazione automatica di:
@@ -38,7 +44,7 @@ Quando un utente con privilegi elevati (Proprietario) accede all'area staff senz
    - La procedura richiede l'inserimento del numero di piano (`floor_number_X`) e l'upload del corrispondente file grafico (PNG, JPG, SVG).
    - I file vengono memorizzati sul filesystem server e referenziati nel documento MongoDB del museo nell'array `mappe_piani`.
 
-### 2.2 Gestione Anagrafica e Orari Settimanali Strutturati
+### 2.3 Gestione Anagrafica e Orari Settimanali Strutturati
 Una volta completato l'onboarding, il museo entra in modalità **Modifica** (`formMuseum`):
 * **Interfaccia Dinamica degli Orari:**
   - Il container `#orari-strutturati-container` viene popolato da JavaScript al caricamento del DOM leggendo i dati serializzati dal server.
@@ -47,7 +53,7 @@ Una volta completato l'onboarding, il museo entra in modalità **Modifica** (`fo
 * **Salvataggio sul Backend:**
   - Al submit del form, una scansione ciclica recupera lo stato dei 7 giorni, li converte in un array JSON e li invia tramite `FormData` all'endpoint `/api/museum/upload-config`, aggiornando la collezione `museums`.
 
-### 2.3 Struttura Logica dei Dati (Modellazione MongoDB) e Relazioni
+### 2.4 Struttura Logica dei Dati (Modellazione MongoDB) e Relazioni
 A differenza di un database relazionale tradizionale (SQL) con tabelle rigide e vincoli di chiave esterna formali, ArtAround sfrutta un **database documentale NoSQL (MongoDB)** strutturato su 4 collezioni principali, utilizzando un modello ibrido tra *referencing* (riferimenti per ID) ed *embedding* (oggetti e array annidati).
 
 #### A. Collezione `museums` (Struttura Dati Museo)
