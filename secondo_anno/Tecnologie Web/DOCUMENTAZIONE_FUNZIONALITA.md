@@ -55,7 +55,7 @@ Rappresenta l'entità espositiva globale. Ogni documento adotta una struttura a 
 ```json
 {
   "_id": "ObjectId(...)",
-  "id": "Q182955",                 // Identificativo univoco (spesso allineato a Wikidata)
+  "id": "Q182955",                 // Identificativo univoco allineato a Wikidata
   "museo_id": "Q182955",
   "slug": "musei-vaticani",         // Identificatore leggibile per URL semantici
   "name": "Musei Vaticani",
