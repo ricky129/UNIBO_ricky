@@ -23,8 +23,7 @@ Questo documento costituisce la guida tecnica e funzionale completa del progetto
 
 ---
 
-## 2. Il Marketplace e Gestione Musei (Back-office)
-
+## 2. Il Marketplace e Gestione Musei
 ### 2.1 Il Marketplace: Vetrina e Ricerca Dinamica
 Il **Marketplace** funge da portale di accesso principale per gli utenti, permettendo loro di scoprire e selezionare i musei disponibili prima di immergersi nella visita con il Navigator. È stato progettato per massimizzare le prestazioni e l'usabilità senza fare uso di framework SPA pesanti, puntando su velocità e SEO.
 * **Caricamento Dinamico e Categorizzazione:** I dati dei musei vengono prelevati in tempo reale tramite MongoDB (`GET /api/museums`). Il frontend (`home_marketplace.js`) smista dinamicamente i dati in diverse corsie espositive in base ai filtri che sono stati assegnati ai musei nel db.
@@ -34,7 +33,7 @@ Il **Marketplace** funge da portale di accesso principale per gli utenti, permet
   - **Feedback Visivo Intelligente (`:focus-visible`):** L'utilizzo dello pseudo-selettore `:focus-visible` nel CSS garantisce che il contorno di focus (outline) si attivi in modo evidente *solo* quando la navigazione avviene realmente tramite tastiera. Per chi usa il mouse o il touch, l'interfaccia rimane esteticamente pulita, ma per chi fa affidamento sulla tastiera viene generato un netto anello di contrasto visivo attorno all'elemento correntemente attivo.
   - **Intercettazione Comandi (Keydown Listener):** Poiché elementi strutturali come le `<div tabindex="0">` non reagiscono nativamente all'invio, il comportamento viene normalizzato tramite script centralizzati (come `keyboardNavigation.ts` nell'ambiente React e utilità analoghe lato Vanilla JS). Tali script agganciano listener globali per gli eventi `keydown`: se un elemento focalizzato riceve la pressione del tasto `Enter` o della barra spaziatrice (`Space`), il codice intercetta l'evento e invoca programmaticamente un `click()`, garantendo un'interazione fluida e accessibile identica a quella dei classici bottoni HTML.
 
-### 2.2 Flusso di Onboarding Iniziale (Creazione Nuovo Museo)
+### 2.2 Flusso di Onboarding Iniziale
 Quando un utente con privilegi elevati, il proprietario accede all'area staff senza un museo associato, il sistema presenta la procedura di **Onboarding**:
 1. **Upload del File JSON di Configurazione:**
    - Il curatore carica un file conforme al template `museum_config_template.json`.
