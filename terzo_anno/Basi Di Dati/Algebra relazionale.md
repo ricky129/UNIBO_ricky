@@ -58,7 +58,7 @@ SELECT DISTINCT Chief
 FROM SUPERVISOR
 WHERE Chief NOT IN (
     SELECT s.Chief
-    FROM SUPERVISOR s
+    FROM SUPERVISOR s.
     JOIN EMPLOYEE e ON s.Employee = e.Number
     WHERE e.Wage <= 40
 );

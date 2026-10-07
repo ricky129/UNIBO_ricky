@@ -5,7 +5,7 @@ tags:
 codice: "88566"
 cfu: 9
 durata: 1o semestre
-stato: Finito
+stato: Verbalizzato
 ssd: INF/01
 virtuale: https://virtuale.unibo.it/course/view.php?id=69315
 appunti: "[[UNIBO_ricky/secondo_anno/Tecnologie Web/Appunti/Tecnologie Web|Apri appunti]]"
