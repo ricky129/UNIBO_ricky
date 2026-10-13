@@ -1,4 +1,4 @@
-# Differenti classi di problemi di apprendimento
+**# Differenti classi di problemi di apprendimento
 ## Apprendimento supervisionato
 ???
 # Features
@@ -42,4 +42,3 @@ Per fare il training:
 Insieme di modelli, tra cui posso dare più peso ad alcuni di essi. **ensmeble**: uso delle foreste di modelli, e.g., reti neurali, e ottengo prestazioni migliori rispetto a un grande modello unico. Posso creare le foreste in due modi diversi o usarli entrambi:
 - **bagging**: uso sempre dei sottoinsiemi diversi dei miei dati, aumenta la robustezza perché ogni albero è nato da dei dati leggeremente diversi quindi evito l'overfitting;
 - **feature randomness**: non gioco sui dati ma sulle features, alleno i modelli mascherando alcune features selettivamente. Da 10 modelli alleno 10 modelli diversi, ognuno senza una feature (diversa) di input, tipo 'dammi la risposta senza usare questa specifica feature'.
-# Approccio probabilistico
