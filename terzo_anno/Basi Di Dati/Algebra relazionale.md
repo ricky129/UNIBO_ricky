@@ -67,5 +67,3 @@ Posso raccogliere tutte le matricole dei capi e poi togliere tutte le matricole 
 # Viste (c'è già sulle slide)
 ## Viste materializzate
 Vista salvata fisicamente sullo storage del sistema, e.g., una tabella che fa join/select tra due tabelle, viene salvata. informazioni ridondanti rispetto alle due tabelle da cui proviene, problema della consistenza dei dati.
-## Relazioni virtuali o viste
-Sono virtuali, i dati dentro non ci sono.
