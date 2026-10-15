@@ -1,4 +1,4 @@
-### 1. Cos'è formalmente un "Modello" in Machine Learning?
+### 1. Cos'è formalmente un modello in Machine Learning?
 
 In informatica e matematica, l'apprendimento automatico affronta problemi di **approssimazione di funzioni**. Dato un insieme di esempi di addestramento, il cosiddetto _training set_, composti da coppie input-output:
 $$\mathcal{D} = \{(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), \dots, (x^{(m)}, y^{(m)})\}$$
@@ -15,7 +15,7 @@ Il modello è definito da:
 
 ### 2. Cos'è concretamente lo Spazio delle Ipotesi $\mathcal{H}$?
 
-Lo **spazio delle ipotesi** $\mathcal{H} = \{h \mid h: X \to Y\}$ rappresenta la "tavolozza" di funzioni tra cui l'algoritmo può scegliere. Scegliere una determinata famiglia di modelli significa **fissare a priori i confini matematici di $\mathcal{H}$**.
+Lo **spazio delle ipotesi** $\mathcal{H} = \{h \mid h: X \to Y\}$ rappresenta l'insieme di funzioni tra cui l'algoritmo può scegliere. Scegliere una determinata famiglia di modelli significa **fissare a priori i confini matematici di $\mathcal{H}$**.
 
 #### A. Nei Modelli Lineari per Regressione e Classificazione
 
@@ -72,8 +72,7 @@ Per capire come viene presa una decisione all'interno di un riquadro, occorre ch
 
 Nel piano cartesiano formato dalle feature d'ingresso $x_1$ e $x_2$, i dati di addestramento **non sono uniti da una linea o da una curva matematica continua**. Si presentano invece come un insieme di **punti discreti dispersi**, uno _scatter plot_, in cui ogni punto possiede le sue coordinate $(x_1, x_2)$ e un'etichetta target $Y$, indicata visivamente da un colore come un **pallino blu** o un **pallino rosso**.
 
-> [!IMPORTANT] Chiarimento fondamentale: i punti blu e rossi NON rappresentano le feature $x_1$ e $x_2$
-> Per chiarire la differenza nel modo più semplice e concreto possibile:
+> [!IMPORTANT] Chiarimento fondamentale
 > 
 > 1. **Le Feature $x_1$ e $x_2$ sono gli assi del grafico, ovvero le sue coordinate**:  
 >    Le feature sono gli attributi di input che descrivono ciascun dato. Nel grafico a due dimensioni:
@@ -109,7 +108,7 @@ Quando l'albero applica i suoi tagli e isola un riquadro, corrispondente a un no
     - L'albero calcola la media aritmetica dei valori target $y$ di tutti i punti contenuti nel riquadro.
     - L'albero assegna a **tutto il riquadro** un unico valore predittivo pari a tale media.
 
-#### C. L'effetto "Mosaico" e le predizioni su nuovi dati
+#### C. Le predizioni su nuovi dati
 
 L'albero trasforma lo spazio delle feature in un **mosaico a tessere monocolore**:
 
@@ -118,7 +117,7 @@ L'albero trasforma lo spazio delle feature in un **mosaico a tessere monocolore*
 
 ---
 
-### 5. Algoritmo di Divisione: Come l'albero sceglie dove tagliare
+### 5. Algoritmo di Divisione: come l'albero sceglie dove tagliare
 
 L'algoritmo decide dove tracciare la linea di divisione, ovvero se dividere secondo la condizione $x_i < \Theta$ oppure $x_i \ge \Theta$, valutando tutte le combinazioni possibili di feature e soglie e scegliendo quella che **massimizza la purezza dei due sotto-riquadri generati**, minimizzando quindi il disordine interno dei dati.
 
