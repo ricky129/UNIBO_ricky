@@ -43,3 +43,10 @@ Il Bridge si usa quando ci sono due o più assi di variazione indipendenti e la 
 # Proxy Pattern
 Simile all'implementazione dell'adapter ma l'oggetto/classe proxy è usato per la presentazione. Possono essere usati per accesso remoto, accesso virtuale e per sicurezza. Il proxy sta vicino alla risorsa che deve accedere, mentre il codice utente no e parla al proxy.
 ## Pattern comportamentali
+Riguardano algoritmi e assegnazioni di responsabilità.
+## Visitor Pattern
+Permette di definire operazioni, come un nuovo metodo, che devono essere applicate ad ogni elemento di una struttura dati senza doverla modificare. L'oggetto visitato decide esattamente che cosa fare. Leaf 1 e 2 accettano il visitor e decidono come e se utilizzarlo.
+![[Pasted image 20261019152428.png]]
+Nel visitor ho una funzione esterna che si applica alla mia struttura dati, come un filter, mentre la strategy definisce che azione devo andare a fare.
+## Catena di responsabilità
+Quando ho una serie di oggetti che rispondono a una richiesta, quest'ultima viene passata su per la catena finché un oggetto non la gestisce. Se nessuno risponde viene data una gestione di default. In questo modo vengono gestiti gli intent di Android.
