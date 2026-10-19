@@ -100,7 +100,7 @@ $$
 = \arg\max_{\pi,\theta} L(\pi,\theta;\mathcal D)
 $$
 
-Si può quindi massimizzare la log-verosimiglianza, cioè il logaritmo della verosimiglianza:
+Si può quindi massimizzare la log-verosimiglianza $\ell$, cioè il logaritmo della verosimiglianza $L$:
 
 $$
 \ell(\pi,\theta;\mathcal D)
@@ -122,9 +122,7 @@ $$
 = \frac{\#\{m : x_i^{(m)}=x_{ij},\, y^{(m)}=y_k\}}
 {\#\{m : y^{(m)}=y_k\}}
 $$
-
-Quindi $\hat{\pi}_k$ è la frazione di esempi di training appartenenti alla classe $y_k$, mentre $\hat{\theta}_{ijk}$ è la frazione di esempi di quella classe in cui $X_i$ assume il valore $x_{ij}$. Il cappello indica che si tratta di una stima ricavata dai dati. Queste sono le formule di stima mostrate nelle slide.
-
+Quindi $\hat{\pi}_k$ è la frazione di esempi di training appartenenti alla classe $y_k$, mentre $\hat{\theta}_{ijk}$ è la frazione di esempi di quella classe in cui $X_i$ assume il valore $x_{ij}$. Il cappello indica che si tratta di una stima ricavata dai dati.
 La stima per massima verosimiglianza non applica automaticamente correzioni ai conteggi: se una combinazione non compare nei dati, la probabilità stimata può essere zero.
 ## Classificazione di una nuova istanza con Naïve Bayes
 Di fronte a un nuovo dato con attributi $x_1, \dots, x_n$, il classificatore Naïve Bayes combina la frequenza base della classe con la probabilità che quel dato abbia i dati attributi (in virtù dell'indipendenza condizionale) e assegna al dato la classe statisticamente più probabile.
@@ -147,16 +145,13 @@ Poiché $-5.81 > -12.44$, il modello predice Spam.
 Questa formula e la sua fattorizzazione in termini delle singole feature sono specifiche del classificatore Naïve Bayes. Per calcolare il punteggio si può però usare una trasformazione più generale, descritta nella sezione seguente.
 ## Punteggio logaritmico per la classificazione
 Durante la predizione, si confronta per ogni classe il punteggio non normalizzato dato dalla probabilità a priori e dalla probabilità delle feature osservate. La trasformazione di un prodotto in una somma tramite i logaritmi è utile in generale quando si devono calcolare o confrontare prodotti di probabilità:
-
 $$
 \log\left(\prod_{i=1}^{n} p_i\right)
 = \sum_{i=1}^{n} \log(p_i)
 $$
-
 Poiché il logaritmo è una funzione crescente, sostituire un punteggio positivo con il suo logaritmo non ne cambia l'ordinamento. Inoltre, sommare logaritmi evita i problemi numerici che possono verificarsi moltiplicando molte probabilità piccole.
 
-Nel metodo Naïve Bayes, questa proprietà trasforma il punteggio di una singola istanza:
-
+Nel metodo Naïve Bayes, questa proprietà trasforma il calcolo del punteggio di una singola istanza:
 $$
 y^{\text{new}}
 = \arg\max_{y_k}
@@ -165,22 +160,16 @@ y^{\text{new}}
 \sum_{i=1}^{n} \log P(X_i = x_i \mid Y = y_k)
 \right]
 $$
-
 La classe con il punteggio più alto è la predizione. La fattorizzazione delle probabilità condizionate è l'assunzione specifica di Naïve Bayes; il passaggio da prodotto a somma è invece una proprietà generale dei logaritmi. Non va confusa con la stima per massima verosimiglianza: qui si usa il logaritmo per confrontare le classi di una nuova istanza, mentre nel training la massima verosimiglianza serve a stimare i parametri dai dati osservati.
-
 ## Esempio di predizione: Play Tennis
-
 Consideriamo la nuova istanza:
-
 $$
 \text{Outlook}=\text{Sunny},\quad
 \text{Temperature}=\text{Cool},\quad
 \text{Humidity}=\text{High},\quad
 \text{Wind}=\text{Strong}
 $$
-
 Confrontiamo i punteggi non normalizzati per le due classi, Yes e No:
-
 $$
 \begin{aligned}
 P(\text{Yes}) &\cdot
@@ -192,7 +181,6 @@ P(\text{Strong} \mid \text{Yes}) \\
 \approx 0.0053
 \end{aligned}
 $$
-
 $$
 \begin{aligned}
 P(\text{No}) &\cdot
@@ -204,16 +192,13 @@ P(\text{Strong} \mid \text{No}) \\
 \approx 0.0206
 \end{aligned}
 $$
-
 Il punteggio per No è maggiore, quindi la predizione è **No**. I valori sono punteggi non normalizzati: basta confrontarli per scegliere la classe.
 # Limitazioni
 Naïve Bayes smette di funzionare quando le probabilità prese in considerazione sono booleane, perché la probabilità calcolata da Naïve Bayes per la classe A e per la classe B sarà sempre identica:
-Suponiamo di avere un insieme di immagini random, con pixels a
-valori 0 0 1.
+Supponiamo di avere un insieme di immagini random, con pixels a valori 0 0 1.
 
-Sciegliamo due pixel p; e p>. Vogliamo classificare I'immagine
-nella categoria A se p; == p> e nella categoria B altrimenti .
-Per prendere una decisione su una nuova immagine con pixel $(p_1, p_2)$, Naïve Bayes applica l'assunzione di **indipendenza condizionale** e calcola la verosimiglianza moltiplicando le probabilità dei singoli pixel isolati1:
+Scegliamo due pixel p; e p>. Vogliamo classificare I'immagine nella categoria A se p; == p> e nella categoria B altrimenti .
+Per prendere una decisione su una nuova immagine con pixel $(p_1, p_2)$, Naïve Bayes applica l'assunzione di **indipendenza condizionale** e calcola la verosimiglianza moltiplicando le probabilità dei singoli pixel isolati:
 
 - **Verosimiglianza per la Categoria A**: $$P(p_1, p_2 \mid A) = P(p_1 \mid A) \cdot P(p_2 \mid A) = 0.5 \cdot 0.5 = \mathbf{0.25}$$
 - **Verosimiglianza per la Categoria B**: $$P(p_1, p_2 \mid B) = P(p_1 \mid B) \cdot P(p_2 \mid B) = 0.5 \cdot 0.5 = \mathbf{0.25}$$
