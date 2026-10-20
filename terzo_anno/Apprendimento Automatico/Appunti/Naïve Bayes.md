@@ -72,7 +72,7 @@ Per addestrare un classificatore Naïve Bayes, nel training vengono calcolati e 
 - La probabilità che la feature $X_i$ assuma il valore $x_{ij}$, dato che la classe è $y_k$:
 
   $$
-  \theta_{ijk} = P(X_i = x_{ij} \mid Y = y_k)
+  \1_{ijk} = P(X_i = x_{ij} \mid Y = y_k)
   $$
 
 Qui $x_{ij}$ indica il valore $j$-esimo possibile della feature $X_i$. Per feature discrete, ogni insieme di probabilità (per esempio, i valori di $\theta_{ijk}$ al variare di $j$) deve sommare a 1.
@@ -196,9 +196,8 @@ Il punteggio per No è maggiore, quindi la predizione è **No**. I valori sono p
 # Limitazioni
 Naïve Bayes smette di funzionare quando le probabilità prese in considerazione sono booleane, perché la probabilità calcolata da Naïve Bayes per la classe A e per la classe B sarà sempre identica:
 Supponiamo di avere un insieme di immagini random, con pixels a valori 0 0 1.
-
-Scegliamo due pixel p; e p>. Vogliamo classificare I'immagine nella categoria A se p; == p> e nella categoria B altrimenti .
-Per prendere una decisione su una nuova immagine con pixel $(p_1, p_2)$, Naïve Bayes applica l'assunzione di **indipendenza condizionale** e calcola la verosimiglianza moltiplicando le probabilità dei singoli pixel isolati:
+Scegliamo due pixel $p_1$ e $p_2$. Vogliamo classificare I'immagine nella categoria A se $p_1$ e $p_2$ e nella categoria B altrimenti.
+Per prendere una decisione su una nuova immagine con pixel $p_1, p_2$, Naïve Bayes applica l'assunzione di **indipendenza condizionale** e calcola la verosimiglianza moltiplicando le probabilità dei singoli pixel isolati:
 
 - **Verosimiglianza per la Categoria A**: $$P(p_1, p_2 \mid A) = P(p_1 \mid A) \cdot P(p_2 \mid A) = 0.5 \cdot 0.5 = \mathbf{0.25}$$
 - **Verosimiglianza per la Categoria B**: $$P(p_1, p_2 \mid B) = P(p_1 \mid B) \cdot P(p_2 \mid B) = 0.5 \cdot 0.5 = \mathbf{0.25}$$
