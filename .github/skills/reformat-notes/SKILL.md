@@ -1,0 +1,47 @@
+---
+name: reformat-notes
+description: Reformat and clarify study notes, especially Italian Obsidian notes drafted with AI assistance. Use when asked to make notes sound less AI-generated, fix Markdown or LaTeX rendering, or improve headings and structure.
+---
+
+# Reformat notes
+
+When asked to reformat study notes, edit the requested note directly. Preserve its meaning, useful examples, mathematical content, and the author's intended scope while making it clearer, more natural, and easier to review.
+
+## Style
+
+- Use natural, concise Italian when the source is in Italian. Keep established technical terms where appropriate.
+- Remove em dashes and other conspicuous AI-style phrasing. Prefer commas, colons, or separate sentences.
+- Avoid parentheses used only to introduce a synonym or alternate heading label. Prefer wording such as “L'assunzione *naïve* o indipendenza condizionale” instead of “L'assunzione *naïve* (indipendenza condizionale)”. Keep parentheses when they are needed for mathematical notation, abbreviations, or genuinely useful asides.
+- Replace examples in parentheses with a colon or a comma when that reads more naturally, for example “Riconoscimento di immagini: cifre MNIST”.
+- Remove duplicated explanations, stray transcription artifacts, malformed list numbering, and unclear or overly emphatic prose. Do not add filler or unsupported claims.
+
+## Markdown and Obsidian math
+
+- Use `$...$` for inline math and `$$` on separate lines for display math.
+- Keep display equations in standalone blocks, not embedded in paragraphs or list labels.
+- Escape prose inside equations with `\text{...}` where needed. Use standard LaTeX commands and balanced delimiters.
+- Repair malformed Markdown headings, lists, blockquotes, tables, and code spans. Keep heading levels logical and consistent.
+- Preserve valid Obsidian wikilinks and embeds, including image embeds, unless they are clearly broken and can be safely corrected.
+
+## Organization and scope
+
+- Read the whole note before editing. Group related material under descriptive headings and use heading levels to show the hierarchy.
+- Keep material in the current chapter while it explains, applies, or provides relevant context for that chapter's main subject.
+- When the note clearly changes to a distinct subject, make that transition a new top-level chapter (`#`); make its subsections `##` and lower levels as appropriate. Do not split a topic merely because one formula or method is also used elsewhere.
+- Distinguish a method's specific assumptions and formulas from general mathematical tools it uses. For example, in Naïve Bayes, conditional-independence factorization is a model assumption, while taking logarithms to turn products into sums is a general property.
+- Make explicit which model or method a statement describes when the scope could otherwise be mistaken as universal.
+- If a supplied source, such as lecture slides or a PDF, is available and the request involves identifying topic boundaries or checking formulas, consult the relevant source. Do not invent missing content.
+
+## Mathematical explanations
+
+- Explain the role of each important formula and define its notation close to where it appears.
+- Distinguish training-time parameter estimation from inference-time prediction, and explain what quantities are estimated, stored, or computed for each new example.
+- State whether a value is a probability, density, likelihood, score, or normalized posterior when that distinction matters.
+- For derivations, include only the steps needed to understand the result. Skip routine formal derivative algebra unless explicitly requested; state the result and explain its meaning instead.
+- Preserve the author's level of detail. Do not expand a formatting task into a textbook treatment.
+
+## Editing and verification
+
+- Change only the requested note and directly related documentation or assets when necessary. Do not overwrite unrelated worktree changes.
+- After editing, review the full modified note for heading hierarchy, mathematical delimiter balance, formatting artifacts, and consistency of terminology.
+- Report briefly what was changed. Mention any content that could not be verified or whose meaning remains uncertain.
