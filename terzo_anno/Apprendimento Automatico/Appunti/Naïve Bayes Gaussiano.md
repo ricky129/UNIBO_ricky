@@ -15,7 +15,7 @@ $$
 
 Qui $\mu_{ik}$ e $\sigma_{ik}^{2}$ sono rispettivamente la media e la varianza della feature $X_i$ tra gli esempi della classe $y_k$. La formula restituisce una densità, non la probabilità del singolo valore. La probabilità che la feature cada in un intervallo si ottiene integrando la densità su quell'intervallo.
 
-Come nel Naïve Bayes discreto, si assume inoltre che le feature siano indipendenti condizionatamente alla classe. La densità congiunta delle feature è quindi il prodotto delle densità delle singole feature; il classificatore combina questo prodotto con la probabilità a priori della classe per assegnare l'etichetta.
+Come nel [[Naïve Bayes#Assunzione di indipendenza condizionale|Naïve Bayes discreto]], si assume inoltre che le feature siano indipendenti condizionatamente alla classe. La densità congiunta delle feature è quindi il prodotto delle densità delle singole feature; il classificatore combina questo prodotto con la probabilità a priori della classe per assegnare l'etichetta.
 
 ### Esempio: classificazione in base all'altezza
 
@@ -45,7 +45,6 @@ $$
 $$
 
 Qui $N_k$ è il numero di esempi di training appartenenti alla classe $y_k$. Si usano i valori della feature relativi a quella classe; la varianza di massima verosimiglianza divide per $N_k$.
-
 # Metriche di valutazione della classificazione
 
 Le metriche seguenti valutano le predizioni di un classificatore confrontandole con le etichette corrette. Per una classe considerata positiva, $TP$ è il numero di veri positivi, $TN$ quello dei veri negativi, $FP$ quello dei falsi positivi e $FN$ quello dei falsi negativi.
@@ -85,9 +84,33 @@ Le metriche seguenti valutano le predizioni di un classificatore confrontandole 
 
 ## Dalla Gaussiana alla regressione logistica
 
-Naïve Bayes Gaussiano stima le distribuzioni delle feature condizionate alla classe, $P(X\mid Y)$, e la probabilità a priori $P(Y)$; poi usa il teorema di Bayes per ricavare $P(Y\mid X)$. La regressione logistica, invece, modella direttamente la probabilità della classe dato l'input, $P(Y\mid X)$.
+Naïve Bayes Gaussiano stima le distribuzioni delle feature condizionate alla classe, $P(X\mid Y)$, e le probabilità a priori $P(Y)$; poi usa il teorema di Bayes per ricavare $P(Y\mid X)$. La regressione logistica, invece, modella direttamente la probabilità della classe dato l'input. Il calcolo del classificatore discreto è descritto in [[Naïve Bayes#Classificazione di una nuova istanza con Naïve Bayes|Naïve Bayes]].
 
-Nel caso binario, se Naïve Bayes Gaussiano assume che le classi abbiano la stessa varianza per ciascuna feature, cioè $\sigma_{ik}^{2}=\sigma_i^{2}$ per ogni classe $k$, il logaritmo del rapporto tra le probabilità a posteriori è una funzione lineare delle feature. Di conseguenza, la probabilità della classe $Y=1$ ha forma logistica:
+Nel caso binario $Y\in\{0,1\}$, supponiamo che ogni feature abbia distribuzione Gaussiana condizionata alla classe e la stessa varianza in entrambe le classi:
+
+$$
+\sigma_{i0}^{2}=\sigma_{i1}^{2}=\sigma_i^{2}
+$$
+
+Usando il teorema di Bayes e l'[[Naïve Bayes#Assunzione di indipendenza condizionale|ipotesi di indipendenza condizionale]], si confrontano le probabilità posteriori delle due classi. La densità Gaussiana contiene termini quadratici nelle feature; quando le varianze corrispondenti sono uguali, questi termini si cancellano nel confronto. Restano termini lineari e costanti, quindi il log-rapporto tra le probabilità posteriori è una combinazione lineare delle feature:
+
+$$
+\log\frac{P(Y=0\mid X=x)}{P(Y=1\mid X=x)}
+= b + \sum_{i=1}^{n} a_i x_i
+$$
+
+I simboli $a_i$ e $b$ indicano coefficienti determinati dai parametri del modello. Per capire il risultato non serve ricavarne o memorizzarne le formule: è l'uguaglianza delle varianze a eliminare i termini quadratici.
+
+Se le varianze delle classi fossero diverse, i termini in $x_i^2$ in generale non si cancellerebbero. Il log-rapporto conterrebbe quindi termini quadratici e la frontiera di decisione potrebbe essere curva.
+
+### Forma logistica e confine di decisione
+
+La forma lineare del log-rapporto equivale a una forma lineare dei log-odds della classe 1 rispetto alla classe 0. Di conseguenza, la probabilità della classe 1 ha forma logistica:
+
+$$
+\log\frac{P(Y=1\mid X=x)}{P(Y=0\mid X=x)}
+= w_0 + \sum_{i=1}^{n}w_i x_i
+$$
 
 $$
 P(Y=1\mid X=x)
@@ -95,24 +118,22 @@ P(Y=1\mid X=x)
 = \sigma\left(w_0+\sum_{i=1}^{n}w_i x_i\right)
 $$
 
-La funzione $\sigma(z)=1/(1+e^{-z})$ è la sigmoide. Questa relazione mostra un legame tra i due modelli sotto specifiche ipotesi; non significa che la regressione logistica stimi le stesse distribuzioni di Naïve Bayes.
+La sigmoide è $\sigma(z)=1/(1+e^{-z})$. Questa è la stessa forma funzionale usata dalla regressione logistica, ma i due metodi stimano i parametri in modo diverso: Naïve Bayes Gaussiano è generativo e stima le distribuzioni delle feature per classe, mentre la regressione logistica è discriminativa e modella direttamente $P(Y\mid X)$.
 
-## Log-odds e regola di decisione
-
-Il logaritmo del rapporto tra le probabilità a posteriori delle due classi è detto *log-odds*:
-
-$$
-\log\frac{P(Y=1\mid X=x)}{P(Y=0\mid X=x)}
-= w_0+\sum_{i=1}^{n}w_i x_i
-$$
-
-Con soglia di classificazione $0{,}5$, si predice la classe 1 quando $P(Y=1\mid X=x)\geq 0{,}5$. Per la forma logistica, ciò equivale a:
+Con soglia di classificazione $0{,}5$, si predice la classe 1 quando:
 
 $$
 w_0+\sum_{i=1}^{n}w_i x_i \geq 0
 $$
 
-L'uguaglianza definisce la frontiera di decisione lineare.
+L'uguaglianza definisce il confine di decisione. È lineare nelle feature: una retta in due dimensioni, un piano in tre dimensioni e, in generale, un iperpiano. La linearità del confine non implica che le distribuzioni delle feature siano uguali: segue qui dall'ipotesi di varianze uguali per ciascuna feature tra le due classi.
+
+### Da ricordare
+
+- **Varianze uguali tra le classi**: i termini quadratici si cancellano; il log-rapporto è lineare nelle feature, la frontiera è un iperpiano e la probabilità ha forma logistica.
+- **Varianze diverse**: in generale restano termini quadratici e la frontiera può essere curva.
+- **Addestramento**: Naïve Bayes Gaussiano stima in forma chiusa le medie e le varianze per classe. La regressione logistica non ha in generale una soluzione esplicita in forma chiusa e apprende i pesi con metodi iterativi, come la discesa del gradiente.
+- La forma logistica ottenuta con Naïve Bayes Gaussiano coincide con quella della regressione logistica, ma non rende identici i modelli né il loro addestramento.
 
 ## Addestramento della regressione logistica
 

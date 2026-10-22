@@ -1,1 +1,3 @@
 È sufficiente conoscere la forma standard di Bayes e applicare la proprietà fondamentale dei logaritmi per passare da una forma all'altra: $$\log(A \cdot B) = \log(A) + \log(B)$$In questo modo, applicando il logaritmo all'interno dell'operatore $\arg\max$, il prodotto si trasforma direttamente in una somma: $$\arg\max_{y_k} \left( \pi_k \cdot \prod_{i} \theta_{ijk} \right) \quad \Longleftrightarrow \quad \arg\max_{y_k} \left( \log(\pi_k) + \sum_{i} \log(\theta_{ijk}) \right)$$
+
+Nel classificatore Naïve Bayes questa trasformazione si usa per confrontare i punteggi delle classi, come spiegato in [[Naïve Bayes#Punteggio logaritmico per la classificazione|Naïve Bayes]].

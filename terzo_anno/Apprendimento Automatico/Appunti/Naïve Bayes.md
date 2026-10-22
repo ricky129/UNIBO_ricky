@@ -39,6 +39,8 @@ $$
 
 L'ipotesi è spesso una semplificazione, non una descrizione letterale dei dati. Permette però di stimare un numero molto più contenuto di parametri.
 
+La stessa ipotesi si usa con feature continue nel [[Naïve Bayes Gaussiano|Naïve Bayes Gaussiano]].
+
 ## Numero di parametri
 
 Supponiamo che le $n$ feature siano booleane e che anche la classe $Y$ abbia due valori.
@@ -144,7 +146,7 @@ $$
 Poiché $-5.81 > -12.44$, il modello predice Spam.
 Questa formula e la sua fattorizzazione in termini delle singole feature sono specifiche del classificatore Naïve Bayes. Per calcolare il punteggio si può però usare una trasformazione più generale, descritta nella sezione seguente.
 ## Punteggio logaritmico per la classificazione
-Durante la predizione, si confronta per ogni classe il punteggio non normalizzato dato dalla probabilità a priori e dalla probabilità delle feature osservate. La trasformazione di un prodotto in una somma tramite i logaritmi è utile in generale quando si devono calcolare o confrontare prodotti di probabilità:
+Durante la predizione, si confronta per ogni classe il punteggio non normalizzato dato dalla probabilità a priori e dalla probabilità delle feature osservate. La trasformazione di un prodotto in una somma tramite i logaritmi è utile in generale quando si devono calcolare o confrontare prodotti di probabilità. La proprietà è approfondita in [[Da prodotti a log]]:
 $$
 \log\left(\prod_{i=1}^{n} p_i\right)
 = \sum_{i=1}^{n} \log(p_i)

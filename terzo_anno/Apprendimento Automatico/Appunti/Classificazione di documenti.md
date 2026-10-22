@@ -1,7 +1,9 @@
 Classifichiamo le parole nei documenti in modo che ciascuna variabile aleatoria $X_i$ e $Y$ siano le varie parole del vocabolario, della categoria $\ell$ e in posizione $i$:
 $$\theta_{i,\text{word},\ell}=P(X_{i}=\text{word}|Y=\ell)$$
-ovvero la probabilità che nel documento della categoria $\ell$ la parola **word** appaia in posizione $i$. Assumiamo che tutti gli eventi siano indipendenti e la probabilità sia indipendente dalla posizione.
+ovvero la probabilità che nel documento della categoria $\ell$ la parola **word** appaia in posizione $i$. Assumiamo che tutti gli eventi siano [[Naïve Bayes#Assunzione di indipendenza condizionale|indipendenti condizionatamente alla classe]] e che la probabilità sia indipendente dalla posizione.
 # Training e Classificazione (Naive Bayes)
+
+Per le formule generali del classificatore e la stima dei parametri, vedi [[Naïve Bayes#Apprendimento e stima dei parametri|Naïve Bayes]].
 - Per ogni possibile valore $y_k$ di $Y$, stimiamo la probabilità a priori di appartenere alla categoria $y_k$:
 $$\pi_k = P(Y = y_k)$$
 - Per ogni possibile parola $w_j$ del vocabolario (valore $x_{ij}$ dell'attributo $X_i$), stimiamo la probabilità condizionata che la feature $X_i$ assuma quel valore dato che la classe è $y_k$:
@@ -14,7 +16,7 @@ $$\begin{aligned}
     \end{aligned}$$
     *dove $x_{ij} = a_i$
 
-  - **Log-likelihood** per evitare l'underflow numerico e trasformare i prodotti in somme:
+  - **Log-likelihood** per evitare l'underflow numerico e trasformare i prodotti in somme, come spiegato in [[Da prodotti a log]]:
 $$\begin{aligned}
     Y^{new} &= \arg \max_{y_k} \log\left(P(Y = y_k) \cdot \prod_i P(X_i = a_i \mid Y = y_k)\right) \\
     &= \arg \max_k \log(\pi_k) + \sum_i \log(\theta_{ijk})
