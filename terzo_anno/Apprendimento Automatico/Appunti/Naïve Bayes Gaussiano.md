@@ -84,7 +84,32 @@ Le metriche seguenti valutano le predizioni di un classificatore confrontandole 
 
 ## Dalla Gaussiana alla regressione logistica
 
-Naïve Bayes Gaussiano stima le distribuzioni delle feature condizionate alla classe, $P(X\mid Y)$, e le probabilità a priori $P(Y)$; poi usa il teorema di Bayes per ricavare $P(Y\mid X)$. La regressione logistica, invece, modella direttamente la probabilità della classe dato l'input. Il calcolo del classificatore discreto è descritto in [[Naïve Bayes#Classificazione di una nuova istanza con Naïve Bayes|Naïve Bayes]].
+Naïve Bayes Gaussiano stima le distribuzioni delle feature condizionate alla classe, $P(X\mid Y)$, e le probabilità a priori $P(Y)$. La regressione logistica, invece, modella direttamente la probabilità della classe dato l'input.
+
+tabella copilot
+Modello
+
+Tipo di Feature ($X_i$)
+
+Come calcola $P(X_i \mid Y)$?
+
+Quando si studia?
+
+**Naïve Bayes Discreto**
+
+**Discrete / Booleane** (es. presenza parole $0/1$, pixel $0/1$)
+
+Tramite **conteggi e frequenze relative** (quante volte compare).
+
+**Prima** (sezione iniziale del capitolo).
+
+**Naïve Bayes Gaussiano**
+
+**Continue** (es. altezze, temperature, valori reali)
+
+Tramite la **funzione di densità Gaussiana** (stimando media $\mu$ e varianza $\sigma^2$).
+
+**Subito dopo** (è il ponte verso la Regressione Logistica).
 
 Nel caso binario $Y\in\{0,1\}$, supponiamo che ogni feature abbia distribuzione Gaussiana condizionata alla classe e la stessa varianza in entrambe le classi:
 
@@ -92,7 +117,7 @@ $$
 \sigma_{i0}^{2}=\sigma_{i1}^{2}=\sigma_i^{2}
 $$
 
-Usando il teorema di Bayes e l'[[Naïve Bayes#Assunzione di indipendenza condizionale|ipotesi di indipendenza condizionale]], si confrontano le probabilità posteriori delle due classi. La densità Gaussiana contiene termini quadratici nelle feature; quando le varianze corrispondenti sono uguali, questi termini si cancellano nel confronto. Restano termini lineari e costanti, quindi il log-rapporto tra le probabilità posteriori è una combinazione lineare delle feature:
+Usando il teorema di Bayes e l'[[Naïve Bayes#Assunzione di indipendenza condizionale|ipotesi di indipendenza condizionale]], si confrontano le @probabilità posteriori delle due classi. La densità Gaussiana contiene termini quadratici nelle feature; quando le varianze corrispondenti sono uguali, questi termini si cancellano nel confronto. Restano termini lineari e costanti, quindi il log-rapporto tra le probabilità posteriori è una combinazione lineare delle feature:
 
 $$
 \log\frac{P(Y=0\mid X=x)}{P(Y=1\mid X=x)}
