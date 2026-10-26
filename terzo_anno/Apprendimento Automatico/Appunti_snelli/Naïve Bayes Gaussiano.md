@@ -8,6 +8,10 @@ f(x_i\mid Y=y_k)
 \exp\left(-\frac{(x_i-\mu_{ik})^2}{2\sigma_{ik}^2}\right)
 $$
 
+
+> [!NOTE] La funzione $\text{exp}$
+> La funzione esponenziale $\exp(z)=e^z$ trasforma qualsiasi numero reale $z \in (-\infty, +\infty)$, nel nostro caso la combinazione lineare delle feature $z = w_0 + w^\mathsf{T}x$, in un valore **positivo** $\in$ $(0, +\infty)$. è uno **strumento algebrico intermedio** per eliminare i numeri negativi e preparare i punteggi alla normalizzazione che verrà fatta dalla sigmoide.
+
 $\mu_{ik}$ e $\sigma_{ik}^2$ sono la media e la varianza della feature $X_i$ tra gli esempi della classe $y_k$. La formula dà una densità, non la probabilità di un singolo valore. Durante il training media e varianza si stimano separatamente per ogni feature e classe, in forma chiusa. Per la probabilità congiunta si assume **indipendenza condizionale**, come nel [[Appunti_snelli/Naïve Bayes#Assunzione di indipendenza condizionale|Naïve Bayes discreto]].
 
 ## Caso binario con varianze uguali
@@ -95,11 +99,23 @@ La regressione logistica apprende i pesi dai dati massimizzando la verosimiglian
 | Training      | Stima frequenze o parametri delle distribuzioni.      | Ottimizza i pesi, in genere con discesa del gradiente. |
 
 ## Più di due classi
-La regressione logistica multinomiale usa la funzione softmax, che restituisce probabilità sulle classi la cui somma è 1:
+
+La **regressione logistica multinomiale** estende la regressione logistica a $K$ classi:
+- Con $n$ feature in input e $K$ classi, il numero totale di parametri è $n \times K + K$ (cioè una matrice di pesi $n \times K$ più $K$ termini di bias, crescendo come $\mathcal{O}(n \cdot K)$).
+- Il vettore di punteggi lineari $s_k(x) = w_{0k} + w_k^\mathsf{T}x$ valuta ogni feature con un peso tipicamente distinto per ciascuna classe; i pesi indicano l'importanza della feature per la specifica classe e possono assumere valori sia positivi sia negativi.
+- Per un dato input non è garantito che esista una classe con probabilità $>0{,}5$ (ad esempio, con molte classi le probabilità possono distribuirsi uniformemente).
+
+Per convertire i punteggi $s_k(x)$ in probabilità si usa la **funzione softmax**:
 
 $$
 P(Y=k\mid X=x)
 =\frac{\exp(s_k(x))}{\sum_{j=1}^{K}\exp(s_j(x))}
 $$
 
-Ogni classe ha i propri pesi; i parametri non si ricavano in generale con una formula chiusa.
+La funzione softmax:
+- Generalizza la sigmoide logistica al caso multiclasse (restituendo probabilità nell'intervallo aperto $(0,1)$, mai negative o superiori a 1).
+- Per ogni singolo esempio di input, la somma delle probabilità predette su tutte le classi è esattamente 1 (mentre non è la somma su un minibatch a fare 1).
+- Può essere usata anche nel caso binario ($K=2$), dove coincide con la formulazione logistica standard.
+- Nelle reti neurali per classificazione multiclasse è l'attivazione finale tipicamente associata alla loss di *categorical crossentropy*.
+
+Come nel caso binario, i parametri non si ricavano in generale in forma chiusa ma si ottimizzano con la discesa del gradiente.
