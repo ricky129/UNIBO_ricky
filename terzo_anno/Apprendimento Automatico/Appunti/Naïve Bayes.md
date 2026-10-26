@@ -34,7 +34,7 @@ $$
 
 L'indipendenza condizionale è una semplificazione, non un requisito perché l'algoritmo possa essere usato. Se è poco plausibile, il classificatore può comunque funzionare, ma le probabilità stimate possono essere meno accurate.
 
-La stessa ipotesi è usata per le feature continue nel [[Appunti_snelli/Naïve Bayes Gaussiano|Naïve Bayes Gaussiano]].
+La stessa ipotesi è usata per le feature continue nel [[Naïve Bayes Gaussiano|Naïve Bayes Gaussiano]].
 
 ## Parametri e addestramento
 
@@ -72,4 +72,4 @@ $$
 \pi_k\prod_{i=1}^{n}P(X_i=x_i\mid Y=y_k)
 $$
 
-Il prodotto è proporzionale alla probabilità a posteriori della classe; per ottenere probabilità normalizzate servirebbe dividere per la probabilità marginale dell'esempio. In pratica si può confrontare il logaritmo del punteggio, che trasforma il prodotto in una somma e riduce l'underflow. La trasformazione è spiegata in [[Appunti_snelli/Da prodotti a log]]. Un'applicazione tipica per dati testuali è la [[Appunti_snelli/Classificazione di documenti|classificazione di documenti]].
+Il prodotto è proporzionale alla probabilità a posteriori della classe; per ottenere probabilità normalizzate servirebbe dividere per la probabilità marginale dell'esempio. In pratica si può confrontare il logaritmo del punteggio, che trasforma il prodotto in una somma e riduce l'underflow. La trasformazione è spiegata in [[Da prodotti a log]]. Un'applicazione tipica per dati testuali è la [[Classificazione di documenti|classificazione di documenti]].
