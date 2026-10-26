@@ -1,0 +1,98 @@
+# Regressione logistica
+
+## Modello e decisione
+La regressione logistica è un classificatore **discriminativo**: modella direttamente la probabilità a posteriori $P(Y\mid X)$, senza stimare le distribuzioni $P(X\mid Y)$ delle feature per classe come fa [[Appunti_snelli/Naïve Bayes|Naïve Bayes]].
+
+Nel caso binario ($Y \in \{0, 1\}$), data la combinazione lineare $z$ delle feature $x$ con i rispettivi pesi $w$ e il termine di bias $w_0$:
+
+$$
+P(Y=1\mid X=x)
+=\sigma(w_0+w^\mathsf{T}x),
+\qquad
+\sigma(z)=\frac{1}{1+e^{-z}}
+$$
+
+> [!NOTE] Sigmoide o funzione logistica
+> La **sigmoide** $\sigma(z)$ è una funzione non lineare continua che mappa qualsiasi valore reale $z \in (-\infty, +\infty)$ nell'intervallo aperto $(0,1)$, interpretandone il risultato come probabilità.
+>
+> La sua derivata prima vale:
+> $$
+> \sigma'(z)=\sigma(z)(1-\sigma(z))
+> $$
+> È simmetrica, tende a 0 per $z \to \pm\infty$ ed è massima in $z=0$, dove $\sigma(0)=0{,}5$ e $\sigma'(0)=0{,}25$.
+
+Con soglia di decisione fissata a $0{,}5$, la frontiera di separazione è l'iperpiano definito da:
+
+$$
+w_0+w^\mathsf{T}x=0
+$$
+
+Allontanandosi dall'iperpiano verso una classe, la probabilità predetta cresce rapidamente verso 1 (o decresce verso 0).
+
+A parità di varianze tra le classi, anche Naïve Bayes Gaussiano produce una probabilità a posteriori che ha la stessa forma logistica: vedi il confronto in [[Appunti_snelli/Naïve Bayes Gaussiano#Caso binario con varianze uguali|Naïve Bayes Gaussiano]].
+
+## Limitazioni
+
+### Assunzione di linearità e separabilità
+Il modello assume che le classi siano separabili tramite un iperpiano lineare nello spazio delle feature. Se la frontiera reale è marcatamente non lineare (ad esempio cerchi concentrici o problema dello XOR), la regressione logistica standard fallisce, a meno di non rimappare preliminarmente le feature in uno spazio dimensionale superiore. Inoltre, il modello lineare entra in difficoltà quando la decisione richiede un confronto diretto tra le feature.
+
+### Assenza di soluzione in forma chiusa
+A differenza di [[Appunti_snelli/Naïve Bayes|Naïve Bayes]] o della [[Appunti_snelli/Regressione lineare|regressione lineare]], per la regressione logistica non esiste una formula analitica esplicita per calcolare i parametri ottimali. L'addestramento richiede algoritmi iterativi basati su discesa del gradiente.
+
+### Efficienza campionaria
+Grazie all'assunzione di indipendenza condizionale, [[Appunti_snelli/Naïve Bayes#Assunzione di indipendenza condizionale|Naïve Bayes]] converge con un numero ridotto di esempi di training. La regressione logistica fa meno assunzioni a priori, ma richiede generalmente un campione di dati più ampio per trovare pesi stabili ed evitare forti oscillazioni.
+
+### Rilevamento di anomalie e generazione dati
+Modellando direttamente la frontiera discriminativa $P(Y\mid X)$ anziché la distribuzione dei dati $P(X\mid Y)$:
+- **Rilevamento di anomalie**: un esempio anomalo ma posizionato lontano dalla frontiera sul lato positivo riceverà comunque una probabilità vicina a 1 con alta confidenza; il modello non ha modo di segnalare che l'esempio è atipico rispetto alla distribuzione di input.
+- **Nessuna generazione di dati**: non conoscendo $P(X\mid Y)$, non è possibile campionare dati sintetici.
+
+### Dati mancanti e regolarizzazione
+- **Dati mancanti**: la mancanza di una feature impedisce di valutare il prodotto scalare $w^\mathsf{T}x$ senza un'imputazione preliminare (a differenza di [[Appunti_snelli/Naïve Bayes|Naïve Bayes]] che può semplicemente escludere la probabilità dal prodotto).
+- **Rischio di overfitting**: con feature correlate o dati sparsi i pesi possono assumere valori molto grandi; si ricorre a termini di regolarizzazione ($L_1$ o $L_2$) per mantenere i coefficienti vicini a zero.
+
+## Addestramento
+L'algoritmo stima i pesi massimizzando la verosimiglianza delle etichette (o minimizzando la [[Appunti_snelli/Modelli e alberi di decisione#Entropia e cross-entropy|cross-entropy]] / log-loss) tramite metodi iterativi come la discesa del gradiente:
+- Il risultato può dipendere dall'inizializzazione dei pesi e dal learning rate (non garantisce necessariamente la convergenza al minimo globale in contesti complessi).
+- Con mini-batch piccoli gli aggiornamenti sono più frequenti ma più rumorosi.
+- Il bilanciamento delle classi nel training set influenza i pesi appresi e le probabilità predette.
+
+> [!NOTE] Soluzioni in forma chiusa a confronto
+> - **Naïve Bayes**: **Sì**, stima frequenze, medie e varianze analiticamente in un unico passaggio sui dati.
+> - **Regressione Lineare**: **Sì**, i pesi si ottengono analiticamente tramite l'[[Appunti_snelli/Regressione lineare#Soluzione e addestramento|equazione normale]] dei minimi quadrati.
+> - **Regressione Logistica**: **No**, richiede discesa del gradiente.
+> - **Alberi di Decisione**: **No**, impiegano una procedura euristica ricorsiva greedy ([[Appunti_snelli/Modelli e alberi di decisione#Alberi di decisione|alberi di decisione]]).
+
+## Confronto con modelli generativi
+
+| Proprietà | Generativo: [[Appunti_snelli/Naïve Bayes|Naïve Bayes]] | Discriminativo: Regressione logistica |
+| :--- | :--- | :--- |
+| **Cosa apprende** | Distribuzione congiunta modellando $P(X\mid Y)$ e $P(Y)$; ricava $P(Y\mid X)$ con Bayes | Modella direttamente la frontiera $P(Y\mid X)$ |
+| **Addestramento** | Conteggi e stime di parametri (forma chiusa) | Ottimizzazione iterativa dei pesi (discesa del gradiente) |
+| **Campioni ridotti** | Più rapido a convergere con pochi dati | Richiede tipicamente più dati |
+
+## Più di due classi: regressione multinomiale
+
+La **regressione logistica multinomiale** estende il modello a $K > 2$ classi:
+- Con $n$ feature di input e $K$ classi, il numero totale di parametri è $n \times K + K$ (matrice di pesi di ordine $n \times K$ più $K$ termini di bias, con complessità $\mathcal{O}(n \cdot K)$).
+
+> [!NOTE] Bias ($w_0$ oppure $b$) — Legato al Modello / alla Classe
+> - **Che cos'è**: È un termine costante additivo che non dipende da alcuna feature d'ingresso.
+> - **Cosa fa**: Rappresenta il punteggio di base (a priori) quando tutti gli attributi $x_i$ sono pari a zero.
+> - **Additivo**: Non viene moltiplicato per le feature. Geometricamente trasla l'iperpiano di separazione lontano dall'origine, mentre probabilisticamente riflette quanto una classe sia favorita a prescindere dai dati specifici.
+
+- Ogni feature ha un peso valutato specificamente per ciascuna classe; i pesi possono essere sia positivi sia negativi e riflettono l'influenza della feature per quella classe.
+- Per un generico input non è affatto garantito che esista una classe con probabilità $>0{,}5$.
+
+I punteggi lineari $s_k(x) = w_{0k} + w_k^\mathsf{T}x$ vengono trasformati in probabilità mediante la **funzione softmax**:
+
+$$
+P(Y=k\mid X=x)
+=\frac{\exp(s_k(x))}{\sum_{j=1}^{K}\exp(s_j(x))}
+$$
+
+Caratteristiche fondamentali della softmax:
+- Generalizza la sigmoide al caso multiclasse producendo valori strettamente nell'intervallo $(0, 1)$.
+- Per ogni singolo esempio di input, la somma delle probabilità predette su tutte le classi è pari a 1.
+- Nel caso con 2 sole classi coincide con la sigmoide della regressione logistica binaria.
+- È la funzione di attivazione di output tipicamente impiegata nelle reti neurali multiclasse associata alla loss di *categorical cross-entropy* (vedi [[Appunti_snelli/Modelli e alberi di decisione#Entropia e cross-entropy|cross-entropy]]).
