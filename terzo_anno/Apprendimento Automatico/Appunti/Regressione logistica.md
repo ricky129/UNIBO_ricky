@@ -91,7 +91,7 @@ P(Y=k\mid X=x)
 =\frac{\exp(s_k(x))}{\sum_{j=1}^{K}\exp(s_j(x))}
 $$
 
-Caratteristiche fondamentali della softmax:
+Caratteristiche fondamentali della **softmax**:
 - Generalizza la sigmoide al caso multiclasse producendo valori strettamente nell'intervallo $(0, 1)$.
 - Per ogni singolo esempio di input, la somma delle probabilità predette su tutte le classi è pari a 1.
 - Nel caso con 2 sole classi coincide con la sigmoide della regressione logistica binaria.
