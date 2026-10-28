@@ -24,9 +24,9 @@ PeVv
 + note:
 + & possibile farlo perché P e V sono implementate direttamente
 dal sistema operativo
-« lintervallo temporale in cui gli interrupt sono disabilitati &€ molto
+« l'intervallo temporale in cui gli interrupt sono disabilitati &€ molto
 breve
-+ owiamente, eseguire un'operazione suspend deve comportare
++ ovviamente, eseguire un'operazione suspend deve comportare
 anche la riabilitazione degli interrupt
 In un sistema multiprocessore
 + ¢& possibile disabilitare gli interrupt?
@@ -36,4 +36,30 @@ In un sistema multiprocessore
 > Utilizzando queste tecniche non abbiamo eliminato busy-waiting ma l'abbiamo limitato nelle sezioni critiche di **P** e **V**, che sono molto brevi.
 ![[Pasted image 20261028160511.png]]
 
-ciao
+## Semafori binari
+Definizione
+ variante dei semafori in cui il valore può assumere solo i valori
+0 e 1
+ Cosa servono?
+ servono a garantire mutua esclusione, semplificando il lavoro
+del programmatore
+ hanno lo stesso potere espressivo dei semafori "normali"
+ Invariante dei semafori binari:
+ 0 ≤ nV + init - nP ≤ 1, oppure
+ 0 ≤ s.value ≤ 1
+
+``` java
+void P() {
+	mutex.P();
+	if (value > 0) {
+		value--;
+		mutex.V();
+	} else {
+		S = new BinarySemaphore(0);
+		queue.enqueue(S);
+		mutex.V();
+		S.P();
+		free(S);
+	}
+}
+```

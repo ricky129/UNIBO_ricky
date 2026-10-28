@@ -160,7 +160,7 @@ process Consumer {
 	while (true) {
 		x = pcController.read();
 		consume(x);
-	}
+	}producer
 }
 monitor PCController {
 	Object buffer;
