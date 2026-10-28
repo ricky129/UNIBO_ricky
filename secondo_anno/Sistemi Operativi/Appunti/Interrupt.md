@@ -15,7 +15,7 @@ Meccanismo che permette l’interruzione del normale ciclo di esecuzione della C
 
 Dal punto di vista del processo utente, l’unico modo per vedere se c’è stato un interrupt è un’operazione particolarmente lunga, perchè sono invisibili.
 
-![image.png](UNIBO_ricky/secondo_anno/Sistemi%20Operativi/Appunti/Interrupt/image.png)
+![image.png](../../../../media/Interrupt_image.png)
 
 Gli interrupts vanno in coda se ne arriva uno mentre se ne sta già eseguendo uno.
 

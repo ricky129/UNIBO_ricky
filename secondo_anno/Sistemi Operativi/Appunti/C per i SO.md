@@ -47,7 +47,7 @@ In sintesi, `wait()` è uno **strumento di sincronizzazione**: il padre lo usa p
 
 Quando eseguo una fork vengono ereditati tutti i registri CPU tranne il valore di ritorno della fork. Non vengono ereditati PID e PPID.
 
-![image.png](UNIBO_ricky/secondo_anno/Sistemi%20Operativi/Appunti/C%20per%20i%20SO/image.png)
+![image.png](../../../../media/C per i SO_image.png)
 
 In UNIX un file deve avere un nome ma può averne più di uno attraverso gli hard links. Il file esiste fino a che ha almeno un nome.
 

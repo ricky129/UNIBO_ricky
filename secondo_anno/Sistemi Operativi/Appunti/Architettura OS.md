@@ -11,7 +11,7 @@ kernel monolitico (esempio: Linux): il S.O. è un unico eseguibile non modulare,
 
 Minix: kernel diviso in task che prendono le richieste dai moduli esterni. il dialogo tra politica e meccanismi è dato dai driver tramite message passing.
 
-![image.png](UNIBO_ricky/secondo_anno/Sistemi%20Operativi/Appunti/Architettura%20OS/image.png)
+![image.png](../../../../media/Architettura OS_image.png)
 
 Nella virtualizzazione le istruzioni possono essere mandate direttamente all’hardware o tradotte dalla macchina virtuale.
 
