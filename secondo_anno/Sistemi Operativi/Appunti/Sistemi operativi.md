@@ -13,6 +13,7 @@
 - [[Monitors|Monitors]] — Struttura del Monitor, variabili condition (wait/signal)
 - [[Problema dei 3 processi|Problema dei 3 processi]] — Risoluzione di problemi concorrenti a 3 vie
 - [[Problema dei lettori scrittori|Problema dei lettori/scrittori]] — Sincronizzazione con precedenza a lettori o scrittori
+- [[Programmazione concorrente]] -- Testo da studiare per esame di programmazione
 
 ## 💻 Programmazione di Sistema in C
 - [[C per i SO|C per i SO]] — Gestione della memoria, puntatori e system call POSIX
