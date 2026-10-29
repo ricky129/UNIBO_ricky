@@ -8,7 +8,7 @@ durata: tutto l'anno
 stato: Finito
 ssd: INF/01
 virtuale: https://virtuale.unibo.it/course/view.php?id=68541
-appunti: "[[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Sistemi operativi|Apri appunti]]"
+appunti: "[[Indice|Apri appunti]]"
 ---
 
 ## Modalità d’esame
@@ -75,7 +75,7 @@ La prova orale è facoltativa. Per accedere all'orale, è necessario conseguire 
 
 ## Quick links
 
-- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Sistemi operativi|Apri Indice Completo degli Appunti]]
+- [[Indice|Apri Indice Completo degli Appunti]]
 - [[Prova pratica|Guida Completa Prova Pratica e Codici C]]
 - [[PandOSsh|Specifiche Progetto PandOSsh]]
 
