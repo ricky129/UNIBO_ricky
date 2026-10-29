@@ -207,3 +207,47 @@ Invariante
  Note
  il controllo può passare dai lettori agli scrittori o viceversa quando:
 nr == 0 && nw == 0
+```c
+process Reader {
+    while (true) {
+        mutex.P();
+        if (nw > 0 || waitingw > 0)
+        { waitingr++; mutex.V();
+          semr.P(); waitingr--; }
+        nr++;
+        if (waitingr > 0)
+            semr.V();
+        else
+            mutex.V();
+        read the database
+        mutex.P();
+        nr--;
+        if (nr == 0 && waitingw > 0)
+            semw.V();
+        else
+            mutex.V();
+    }
+}
+
+process Writer {
+    while (true) {
+        mutex.P();
+        if (nr > 0 || nw > 0) {
+            waitingw++; mutex.V();
+            semw.P(); waitingw--;
+        }
+        nw++;
+        mutex.V();
+        write the database
+        mutex.P();
+        nw--;
+        if (waitingr > 0)
+            semr.V();
+        else if (waitingw > 0)
+            semw.V();
+        else
+            mutex.V();
+    }
+}
+```
+in questo caso l'accesso alla risorsa condivisa è gestito da `semw` e `semr`, mentre l'accesso alle variabili di gestione delle code, `nw` e `nr`, è gestito da `mutex`.
