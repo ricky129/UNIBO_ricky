@@ -48,7 +48,7 @@ del programmatore
  0 ≤ nV + init - nP ≤ 1, oppure
  0 ≤ s.value ≤ 1
 
-``` java
+``` c
 void P() {
 	mutex.P();
 	if (value > 0) {
@@ -63,3 +63,92 @@ void P() {
 	}
 }
 ```
+# Produttori e consumatori
+## Definizione
+ esiste un processo "produttore" Producer che genera valori
+(record, caratteri, oggetti, etc.) e vuole trasferirli a un processo
+"consumatore" Consumer che prende i valori generati e li
+"consuma"
+ la comunicazione avviene attraverso una singola variabile
+condivisa
+## Proprietà da garantire
+ Producer non deve scrivere nuovamente l'area di memoria
+condivisa prima che Consumer abbia effettivamente utilizzato
+il valore precedente
+ Consumer non deve leggere due volte lo stesso valore, ma
+deve attendere che Producer abbia generato il successivo
+ assenza di deadlock
+## Codice
+``` c
+shared Object buffer;
+
+Semaphore empty = new Semaphore(1);
+Semaphore full = new Semaphore(0);
+
+process Producer {
+    while (true) {
+        Object val = produce();
+        empty.P();
+        buffer = val;
+        full.V();
+    }
+}
+
+process Consumer {
+    while (true) {
+        full.P();
+        Object val = buffer;
+        empty.V();
+        consume(val);
+    }
+}
+```
+# Produttori e consumatori con buffer limitato
+## Definizione
+ è simile al problema del produttore / consumatore
+ in questo caso, però, lo scambio tra produttore e
+consumatore non avviene tramite un singolo elemento, ma
+tramite un buffer di dimensione limitata, i.e. un vettore di
+elementi
+## Proprietà da garantire
+ Producer non deve sovrascrivere elementi del buffer prima
+che Consumer abbia effettivamente utilizzato i relativi valori
+ Consumer non deve leggere due volte lo stesso valore, ma
+deve attendere che Producer abbia generato il successivo
+ assenza di deadlock
+ assenza di starvation
+## Codice
+``` c
+Queue q(maxsize = SIZE);
+
+Semaphore empty =
+    new Semaphore(SIZE);
+Semaphore full =
+    new Semaphore(0);
+Semaphore mutex =
+    new Semaphore(1);
+
+process Producer {
+    while (true) {
+        Object val = produce();
+        empty.P();
+        mutex.P();
+        q.enqueue(val);
+        mutex.V();
+        full.V();
+    }
+}
+
+process Consumer {
+    while (true) {
+        Object val;
+        full.P();
+        mutex.P();
+        val = q.dequeue();
+        mutex.V();
+        empty.V();
+        consume(val);
+    }
+}
+```
+
