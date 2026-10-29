@@ -151,4 +151,59 @@ process Consumer {
     }
 }
 ```
-
+# Filosofi a cena
+## Descrizione
+ cinque filosofi passano la loro vita a
+pensare
+e a mangiare (alternativamente)
+ per mangiare fanno uso di una tavola
+rotonda con 5 sedie, 5 piatti e 5 posate
+fra i piatti
+ per mangiare, un filosofo ha bisogno di
+entrambe le posate (destra/sinistra)
+ per pensare, un filosofo lascia le posate
+dove le ha prese
+Definizioni
+ upi il numero di volte che la bacchetta i viene preso dal
+tavolo
+ downi il numero di volte che la bacchetta i viene rilasciata sul
+tavolo
+ Invariante
+ downi ≤ upi ≤ downi + 1
+ Per comodità:
+ si può definire chopstick[i] = 1 - (upi-downi)
+(può essere pensato come un semaforo binario)
+## Codice
+```c
+Semaphore chopsticks =
+{ new Semaphore(1), ..., new Semaphore(1) };
+process Philo[i] { /* i = 0...3 */      process Philo[4] {
+while (true) {                      while (true) {
+think                                                think
+chopstick[i].P();                   chopstick[e].P();
+chopstick[i+1].P();                 chopstick[4].P();
+eat                                                   eat
+chopstick[i].V();                   chopstick[0].V();
+chopstick[i+1].V();                 chopstick[4].V();
+}                                   }
+}                                     }
+```
+E' sufficiente che uno dei filosofi sia mancino:
+ cioè che prenda prima la bacchetta opposta rispetto a tutti i
+colleghi, perché il problema venga risolto.
+# Lettori e scrittori
+Descrizione
+ un database è condiviso tra un certo numero di processi
+ esistono due tipi di processi
+ gli scrittori accedono in mutua esclusione al database per aggiornarne il
+contenuto
+se nessuno scrittore sta accedendo al database, un numero
+arbitrario di lettori può accedere al database in lettura
+Invariante
+ sia nr il numero dei lettori che stanno accendo al database
+ sia nw il numero di scrittori che stanno accedendo al database
+ l'invariante è il seguente:
+(nr >= 0 && nw0) || (nr == 0 && nw == 1)
+ Note
+ il controllo può passare dai lettori agli scrittori o viceversa quando:
+nr == 0 && nw == 0
