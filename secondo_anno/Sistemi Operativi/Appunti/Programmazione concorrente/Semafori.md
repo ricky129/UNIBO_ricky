@@ -1,64 +1,65 @@
-# Descrizione informale
-Un semaforo può essere visto come una variabile intera che viene inizializzata ad un valore non negativo. L'operazione **P** attende che il valore del semaforo sia positivo e decrementa il valore del semaforo, l'operazione **V** incrementa il valore del semaforo. Le operazioni **P** e **V** sono atomiche, ovvero si garantisce che l'azione non interferisca con altri processi durante la sua esecuzione.
-# Invariante
-Siano
-+ $n_p$ il numero di operazioni P completate
-+ $n_v$ il numero di operazioni V completate
-+ init il valore iniziale del semaforo
-Vale il seguente invariante:
-+ $n_p<n_v+\text{init}$
-In altre parole, detto valore del semaforo: $n_v +\text{init} - n_p$
-+ il valore del semaforo deve sempre essere non negativo ($\geq 0$)
-Due casi d’uso:
-+ eventi ($\text{init} = 0$)
-+ il numero di eventi "consegnati" deve essere non superiore al numero di
-volte che I'evento si è verificato
-+ risorse ($\text{init} > 0$)
-+ il numero di richieste soddisfatte non deve essere superiore al numero
-iniziale di risorse + il numero di risorse restituite.
-# Implementazione
-In un sistema uniprocessore
-+ & possibile disabilitare/riabilitare gli interrupt all'inizio/fine di
-PeVv
-+ note:
-+ & possibile farlo perché P e V sono implementate direttamente
-dal sistema operativo
-« l'intervallo temporale in cui gli interrupt sono disabilitati &€ molto
-breve
-+ ovviamente, eseguire un'operazione suspend deve comportare
-anche la riabilitazione degli interrupt
-In un sistema multiprocessore
-+ ¢& possibile disabilitare gli interrupt?
-+ No occorrono spinlock
+# Semafori
 
-> [!NOTE] Nota
-> Utilizzando queste tecniche non abbiamo eliminato busy-waiting ma l'abbiamo limitato nelle sezioni critiche di **P** e **V**, che sono molto brevi.
-![[Pasted image 20261028160511.png]]
+## Descrizione informale
+Un semaforo è una variabile intera non negativa che gestisce l'accesso a risorse condivise. Le due operazioni fondamentali sono:
+- **P (wait)**: attende che il valore del semaforo sia positivo e lo decrementa.
+- **V (signal)**: incrementa il valore del semaforo.
 
-# Semafori binari
-Definizione
- variante dei semafori in cui il valore può assumere solo i valori
-0 e 1
- Cosa servono?
- servono a garantire mutua esclusione, semplificando il lavoro
-del programmatore
- hanno lo stesso potere espressivo dei semafori "normali"
- Invariante dei semafori binari:
- 0 ≤ nV + init - nP ≤ 1, oppure
- 0 ≤ s.value ≤ 1
+Entrambe le operazioni sono **atomiche**, garantendo che non vi siano interferenze tra processi concorrenti.
 
-``` c
+## Invariante del semaforo
+Siano:
+- `n_p` il numero di operazioni **P** completate,
+- `n_v` il numero di operazioni **V** completate,
+- `init` il valore iniziale del semaforo.
+
+Allora vale l'invariante:
+
+$$n_p \le n_v + \text{init}$$
+
+Il valore corrente del semaforo è quindi:
+
+$$\text{valore} = n_v + \text{init} - n_p \ge 0$$
+
+## Casi d'uso
+| Tipo | `init` | Significato |
+|------|--------|------------|
+| **Eventi** | `0` | Il semaforo conta eventi; il valore non può superare il numero di eventi prodotti. |
+| **Risorse** | `>0` | Il semaforo conta risorse disponibili; il valore indica quante risorse sono libere.
+
+## Implementazione pratica
+### Sistema monoprocessore
+- È possibile **disabilitare** gli interrupt all'inizio dell'operazione **P/V** e riabilitarli alla fine, evitando interruzioni critiche.
+- La sezione critica è breve, quindi il tempo di disabilitazione è limitato.
+
+### Sistema multiprocessore
+- Non è pratico disabilitare gli interrupt; si usano **spin‑lock** o primitive del kernel per garantire l'atomicità.
+
+> **Nota**: queste tecniche riducono il busy‑waiting ma non lo eliminano completamente nelle sezioni critiche di **P** e **V**.
+
+![Diagramma semaforo](![[Pasted image 20261028160511.png]])
+
+## Semafori binari
+Un semaforo binario è una variante in cui il valore può essere solo `0` o `1`.
+- Serve a garantire **mutua esclusione** (simile a un mutex).
+- Ha lo stesso potere espressivo dei semafori generali.
+
+### Invariante
+$$0 \le n_v + \text{init} - n_p \le 1$$
+
+### Implementazione in C
+```c
 void P() {
-	mutex.P();
-	if (value > 0) {
-		value--;
-		mutex.V();
-	} else {
-		S = new BinarySemaphore(0);
-		queue.enqueue(S);
-		mutex.V();
-		S.P();
-		free(S);
-	}
+    mutex.P();
+    if (value > 0) {
+        value--;
+        mutex.V();
+    } else {
+        BinarySemaphore *S = new BinarySemaphore(0);
+        queue.enqueue(S);
+        mutex.V();
+        S->P();
+        free(S);
+    }
 }
 ```
