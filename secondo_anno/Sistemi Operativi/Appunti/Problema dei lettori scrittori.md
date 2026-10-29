@@ -50,7 +50,7 @@ Con il codice attuale, quando è vera sia la condizione del read che del write, 
 
 Il sistema utilizza:
 
-- Un [[Semafori|semaforo]] di mutua esclusione `mutex` (inizializzato a 1, non mostrato ma implicito);
+- Un [[UNIBO_ricky/secondo_anno/Sistemi Operativi/concorrenza/Appunti/Semafori|semaforo]] di mutua esclusione `mutex` (inizializzato a 1, non mostrato ma implicito);
 - Un array di semafori `sem` (inizializzati a 0), uno per ogni condizione Bj, usati per bloccare i processi in attesa;
 - Un array di contatori `waiting` (inizializzati a 0), per sapere quanti processi sono in attesa su ciascuna condizione.
 

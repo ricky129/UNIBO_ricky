@@ -9,7 +9,7 @@
 - [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Sicurezza|Sicurezza]] — Protezione delle risorse, permessi Unix, autenticazione
 
 ## 🔄 Concorrenza e Sincronizzazione
-- [[Semafori|Semafori]] — Mutua esclusione, sincronizzazione e primitive di Dijkstra
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/concorrenza/Appunti/Semafori|Semafori]] — Mutua esclusione, sincronizzazione e primitive di Dijkstra
 - [[Monitors|Monitors]] — Struttura del Monitor, variabili condition (wait/signal)
 - [[Problema dei 3 processi|Problema dei 3 processi]] — Risoluzione di problemi concorrenti a 3 vie
 - [[Problema dei lettori scrittori|Problema dei lettori/scrittori]] — Sincronizzazione con precedenza a lettori o scrittori

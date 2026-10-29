@@ -7,7 +7,7 @@ Last updated time: January 13, 2026 4:59 PM
 
 # Monitors
 
-Forniscono un approccio più strutturato (rispetto ai [[Semafori]]) alla programmazione concorrente. La definizione è paragonabile a quella di una classe perché le altre strutture implementano i suoi metodi ma non sanno intrinsecamente come funzionano. Solo un processo alla volta può accedere al monitor, gli altri processi che invocano il monitor sono sospesi → automatica mutua esclusione. 
+Forniscono un approccio più strutturato (rispetto ai [[UNIBO_ricky/secondo_anno/Sistemi Operativi/concorrenza/Appunti/Semafori]]) alla programmazione concorrente. La definizione è paragonabile a quella di una classe perché le altre strutture implementano i suoi metodi ma non sanno intrinsecamente come funzionano. Solo un processo alla volta può accedere al monitor, gli altri processi che invocano il monitor sono sospesi → automatica mutua esclusione. 
 
 ```c
 monitor name {
