@@ -89,7 +89,7 @@ process Consumer {
 # Implementazione dei semafori generali mediante semafori binari
 Le librerie di sistema come POSIX o le API dei linguaggi costruiscono i semafori contatori generali, le variabili di condizione e le code di sincronizzazione proprio combinando queste primitive binarie di basso livello con strutture dati in memoria come `int value`, code FIFO.
 - Si usa un semaforo binario `mutex(1)` per la mutua esclusione sulle variabili interne `value`, `queue`.
-- Ogni processo che deve bloccarsi alloca dinamica un **semaforo binario privato** inizializzato a 0 (`S = new BinarySemaphore(0)`), lo inserisce in una coda ed esegue `S.P()`. Un altro processo lo risveglierà chiamando `S.V()`. Qui il semaforo binario `S` serve esclusivamente come meccanismo di sospensione/risveglio individuale
+- Ogni processo che deve bloccarsi alloca dinamica un **semaforo binario privato** inizializzato a 0: `S = new BinarySemaphore(0)`, lo inserisce in una coda ed esegue `S.P()`. Un altro processo lo risveglierà chiamando `S.V()`. Qui il semaforo binario `S` serve esclusivamente come meccanismo di sospensione/risveglio individuale
 ## Come funziona la coda di semafori binari privati?
 La coda `queue` di tipo `QueueOfBinSem` contiene i riferimenti ai semafori binari privati creati dinamicamente dai processi che devono sospendersi.
 
@@ -119,7 +119,7 @@ La classe `Semaphore` contiene:
 - In `V()`, se la coda è vuota, si incrementa `value++`; altrimenti la risorsa prodotta viene trasferita direttamente al processo sbloccato tramite `s.V()`, senza modificare `value`.
 
 ## Codice di riferimento
-```cpp
+```c
 class Semaphore {
     private BinarySemaphore mutex(1);
     int value;

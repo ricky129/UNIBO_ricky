@@ -61,11 +61,11 @@
   - *Micro-argomenti*: Astrazione di file e directory • Struttura fisica: Superblock, descrittori inode, tabella dei blocchi • Allocazione: contigua, concatenata, indicizzata • File system gerarchico e hard link vs soft/symbolic link • Coerenza del file system, crash consistency e **Journaling** (write-ahead logging).
 
 ### Sicurezza e Controllo Accessi
-- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Teoria/Sicurezza|Sicurezza nei Sistemi Operativi]]
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Teoria/Sicurezza|Sicurezza nei Sistemi Operativi]]
   - *Micro-argomenti*: Autenticazione (utenti, gruppi, UID/GID) • Modelli di autorizzazione: DAC (Discretionary Access Control) vs MAC • Matrice degli accessi, Access Control List (ACL) e Capability • Permessi Unix standard (rwx per owner, group, others) • Bit speciali: SUID (SetUID), SGID, Sticky bit.
 
 ### Esercizi e Ragionamento per lo Scritto
-- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Teoria/Esercizi|Quesiti ed Esercizi d'Esame di Teoria]]
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Teoria/Esercizi|Quesiti ed Esercizi d'Esame di Teoria]]
   - *Micro-argomenti*: Domande non nozionistiche del Prof. Davoli su tempi di turnaround/scheduling, calcolo overhead di context switch, gestione memoria e paging.
 
 ---
