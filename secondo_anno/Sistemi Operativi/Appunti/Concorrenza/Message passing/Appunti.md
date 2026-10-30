@@ -4,17 +4,17 @@
 
 ---
 
-# Natura del Paradigma e Definizioni Fondamentali
+# Natura del paradigma e definizioni fondamentali
 - **Paradigma di comunicazione vs sincronizzazione**:
   - *Semafori e Monitor* sono paradigmi di sincronizzazione su memoria condivisa.
-  - *Message Passing* è un paradigma di **comunicazione** a **memoria privata**: la sincronizzazione avviene come effetto collaterale dello scambio dei dati.
+  - *Message passing* è un paradigma di **comunicazione** a **memoria privata**: la sincronizzazione avviene come effetto collaterale dello scambio dei dati.
 - **Messaggio**: insieme strutturato di informazioni formattato dal processo mittente e interpretato dal processo destinatario.
 - **Meccanismo di scambio**: il sistema operativo copia le informazioni del messaggio dallo spazio di indirizzamento del mittente a quello del destinatario (isolamento e protezione della memoria).
   - *Overhead*: comporta la copiatura fisica dei dati tra spazi di memoria distinti (minore efficienza rispetto alla memoria condivisa pura).
 
 ---
 
-# Primitive di Base e Tassonomia
+# Primitive di base e tassonomia
 
 ## Operazioni
 - **`send`**: usata dal mittente per spedire un messaggio a un destinatario. Il destinatario deve essere **sempre specificato esplicitamente** (indirizzamento diretto).
@@ -34,7 +34,7 @@
   - Il mittente non si sblocca alla semplice `receive`, ma solo quando il ricevente chiama esplicitamente `reply(ack, sender)`.
 ---
 
-# Implementazioni Incrociate e Potere Espressivo
+# Implementazioni incrociate e potere espressivo
 
 ## MP sincrono implementato tramite MP asincrono
 È sufficiente un protocollo di handshake con messaggio **ACK** di riscontro:
@@ -103,7 +103,7 @@ msg_t areceive(pid_t snd) {
 
 ---
 
-# Filosofi a Cena con Processi Chopstick e MP Asincrono
+# Filosofi a cena con MP asincrono
 Ogni bacchetta è gestita come un processo servitore con gestione atomica delle richieste:
 ```c
 process Philo[i] {
@@ -151,7 +151,7 @@ process chopstick[i] {
 }
 ```
 
-# Produttore-Consumatore con Processo Manager (MP Sincrono)
+# Produttore-consumatore con processo manager (MP sincrono)
 ```c
 process Producer {
     while (true) {
@@ -177,7 +177,7 @@ process PCmanager {
 
 ---
 
-# Ennalogo per il Message Passing
+# Ennalogo per il message passing
 1. **Nessun mescolamento di paradigmi**: negli esercizi di message passing è severamente vietato usare semafori, lock, variabili condivise o procedure entry di monitor.
 2. **Nessun busy-waiting**: non implementare cicli di attesa attiva (`while(!received) { ... }`).
 3. **Nessuna funzione inventata**: non usare primitive non definite (come `sleep`, `yield`, `check_message`, `wakeup`).
@@ -185,7 +185,7 @@ process PCmanager {
 
 ---
 
-# Prove ed Esercizi d'Esame Collegati
+# Prove ed esercizi d'esame collegati
 Nei temi d'esame in [`Appunti/1. Scritto - Concorrenza/prove`](file:///home/ricky/Documents/Obsidian%20Vault/UNIBO_ricky/secondo_anno/Sistemi%20Operativi/Appunti/1.%20Scritto%20-%20Concorrenza/prove) trovi le tipiche tracce di Message Passing risolte:
 - [`c2_pssend.c`](file:///home/ricky/Documents/Obsidian%20Vault/UNIBO_ricky/secondo_anno/Sistemi%20Operativi/Appunti/1.%20Scritto%20-%20Concorrenza/prove/2019-02-14/c2_pssend.c): Implementazione di *pseudo-send* sincrono senza processi server.
 - [`c2_sasend.c`](file:///home/ricky/Documents/Obsidian%20Vault/UNIBO_ricky/secondo_anno/Sistemi%20Operativi/Appunti/1.%20Scritto%20-%20Concorrenza/prove/2022-01-17/c2_sasend.c): Servizio di *send* asincrono avanzato.
