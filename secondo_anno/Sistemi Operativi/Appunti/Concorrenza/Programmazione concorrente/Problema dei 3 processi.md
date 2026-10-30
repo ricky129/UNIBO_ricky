@@ -5,7 +5,6 @@ Prof: Davoli
 Created by: Riccardo Marchesini
 Last updated time: January 7, 2026 11:17 AM
 
-
 # Spiegazione del prolema
 
 ```c
@@ -105,4 +104,4 @@ Quando un processo esce `exit()`, decrementa `processing`. Se il suo è l'ultimo
 # File di codice sorgente collegati
 
 > [!example] Codice sorgente collegato
-> - [[Proc3.c|Davoli/Proc3.c]] — Sorgente C di sincronizzazione per il problema dei 3 processi
+> - [[Proc3.c|Davoli/Proc3.c]] - Sorgente C di sincronizzazione per il problema dei 3 processi

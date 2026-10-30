@@ -5,7 +5,6 @@ Prof: Davoli
 Created by: Riccardo Marchesini
 Last updated time: January 7, 2026 11:40 AM
 
-
 # Spiegazione del problema
 
 Ho una struttura dati (qualunque) condivisa. Per avere parallelismo devo avere un sistema di controllo che permette a più lettori o a un solo scrittore di accedere contemporaneamente, nel nostro caso attraverso un’invariante:
@@ -53,7 +52,7 @@ Il sistema utilizza:
 - Un array di semafori `sem` (inizializzati a 0), uno per ogni condizione Bj, usati per bloccare i processi in attesa;
 - Un array di contatori `waiting` (inizializzati a 0), per sapere quanti processi sono in attesa su ciascuna condizione.
 
-## Procedura standard `<S>`
+# Procedura standard `<S>`
 
 Questa è una procedura generica del [[Monitors|monitor]] che non ha bisogno di attendere una condizione.
 
@@ -61,7 +60,7 @@ Questa è una procedura generica del [[Monitors|monitor]] che non ha bisogno di 
 - `S;`: È il corpo della procedura, la sezione critica vera e propria dove il processo opera sui dati condivisi protetti dal monitor.
 - `SIGNAL();`: Questa è la "porta d'uscita". Prima di uscire, il processo esegue la logica di `SIGNAL()` per (eventualmente) risvegliare un altro processo che era in attesa.
 
-## Procedura condizionale **`<await(B_i) -> S_i>`**
+# Procedura condizionale **`<await(B_i) -> S_i>`**
 
 Questa è la parte più complessa. È una procedura che può essere eseguita solo se la condizione Bi è vera. Se non lo è, il processo deve attendere.
 
@@ -74,7 +73,7 @@ Questa è la parte più complessa. È una procedura che può essere eseguita sol
 - `S_i;`: Se la condizione Bi era vera fin dall'inizio, o se il processo si è appena risvegliato (e quindi la condizione *dovrebbe* essere vera), esegue il suo codice critico Si.
 - `SIGNAL();`: Come per `<S>`, all'uscita esegue `SIGNAL()` per passare il controllo o rilasciare il monitor.
 
-## La procedura `SIGNAL()`
+# La procedura `SIGNAL()`
 
 Questa funzione gestisce l'uscita dal monitor e il risveglio di altri processi.
 
