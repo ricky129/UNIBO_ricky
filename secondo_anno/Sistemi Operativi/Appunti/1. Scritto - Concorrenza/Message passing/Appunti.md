@@ -36,8 +36,8 @@
 
 # Implementazioni Incrociate e Potere Espressivo
 
-## MP Sincrono implementato tramite MP Asincrono
-È sufficiente un protocollo di handshake con messaggio di riscontro (**ACK**):
+## MP sincrono implementato tramite MP asincrono
+È sufficiente un protocollo di handshake con messaggio **ACK** di riscontro:
 ```c
 void ssend(msg_t msg, pid_t dst) {
     asend(<getpid(), msg>, dst);
@@ -53,8 +53,8 @@ msg_t sreceive(pid_t snd) {       // snd può essere ANY
 }
 ```
 
-## MP Asincrono implementato tramite MP Sincrono
-Poiché l'operazione `ssend` nativa blocca il mittente, per rendere l'invio asincrono è necessario introdurre un processo ausiliario un **server di smistamento (buffer)** con code private:
+## MP asincrono implementato tramite MP sincrono
+Poiché l'operazione `ssend` nativa blocca il mittente, per rendere l'invio asincrono è necessario introdurre un **server di smistamento (buffer)** con code private:
 ```c
 /* Processo Server */
 process server {
@@ -63,6 +63,7 @@ process server {
 
     while (true) {
         msg_t msg = sreceive(ANY);
+        
         if (msg == <SND, m, p, q>) {
             if (waiting[p][q] > 0) {
                 ssend(m, q);     // consegna diretta al destinatario in attesa
@@ -102,9 +103,7 @@ msg_t areceive(pid_t snd) {
 
 ---
 
-# Risoluzione di Problemi Classici con Message Passing
-
-## Filosofi a Cena (con Processi Chopstick e MP Asincrono)
+# Filosofi a Cena con Processi Chopstick e MP Asincrono
 Ogni bacchetta è gestita come un processo servitore con gestione atomica delle richieste:
 ```c
 process Philo[i] {
@@ -152,7 +151,7 @@ process chopstick[i] {
 }
 ```
 
-## Produttore-Consumatore con Processo Manager (MP Sincrono)
+# Produttore-Consumatore con Processo Manager (MP Sincrono)
 ```c
 process Producer {
     while (true) {
