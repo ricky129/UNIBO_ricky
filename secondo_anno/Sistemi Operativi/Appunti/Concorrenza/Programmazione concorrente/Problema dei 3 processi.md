@@ -5,9 +5,8 @@ Prof: Davoli
 Created by: Riccardo Marchesini
 Last updated time: January 7, 2026 11:17 AM
 
-# Problema dei 3 processi
 
-## Spiegazione del prolema
+# Spiegazione del prolema
 
 ```c
 proc Pn
@@ -20,7 +19,7 @@ while true {
 
 Il codice può proseguire alla `exit()` solo dopo che 3 processi siano arrivati alla `enter()`. Un processo può andare ad elaborare quando ci sono almeno 3 processi in attesa e nessuno sta elaborando.
 
-## Soluzione con i semafori
+# Soluzione con i semafori
 
 ```c
 proc Pn
@@ -103,7 +102,7 @@ Se invece **nessuno sta elaborando** e ci sono **almeno due processi in attesa**
 
 Quando un processo esce `exit()`, decrementa `processing`. Se il suo è l'ultimo processo a uscire `processing == 0` e ci sono **almeno tre** processi nel frattempo in attesa `q.len() >= 3`, allora **risveglia i tre processi** successivi, permettendo loro di iniziare il nuovo ciclo di elaborazione.
 
-## File di codice sorgente collegati
+# File di codice sorgente collegati
 
 > [!example] Codice sorgente collegato
 > - [[Proc3.c|Davoli/Proc3.c]] — Sorgente C di sincronizzazione per il problema dei 3 processi

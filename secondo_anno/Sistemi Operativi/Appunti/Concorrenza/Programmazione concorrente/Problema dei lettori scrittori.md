@@ -5,9 +5,8 @@ Prof: Davoli
 Created by: Riccardo Marchesini
 Last updated time: January 7, 2026 11:40 AM
 
-# Problema dei lettori e scrittori
 
-## Spiegazione del problema
+# Spiegazione del problema
 
 Ho una struttura dati (qualunque) condivisa. Per avere parallelismo devo avere un sistema di controllo che permette a più lettori o a un solo scrittore di accedere contemporaneamente, nel nostro caso attraverso un’invariante:
 
@@ -17,14 +16,14 @@ $$
 
 Se il numero di lettori $nr$ non diventa mai zero, continuano a lavorare sulla struttura dati e gli scrittori $nw$ non potranno mai accedere.
 
-## definizioni utili - Andrews
+# definizioni utili - Andrews
 
 - `B` condizione booleana;
 - `S` statement, istruzione o blocco di;
 - `<S>` esegue `S` in modo atomico;
 - `<await(B)→S>` attende fino a che la condizione `B` è verificata e quindi esegue `S`.
 
-## Soluzione
+# Soluzione
 
 ```c
 process Reader {
@@ -42,11 +41,11 @@ process Writer {
 
 Con il codice attuale, quando è vera sia la condizione del read che del write, si potrebbe creare starvation.
 
-## Codice
+# Codice
 
 ![image.png](Problema_dei_lettori_scrittori_image.png)
 
-## Spiegazione del codice
+# Spiegazione del codice
 
 Il sistema utilizza:
 
@@ -54,7 +53,7 @@ Il sistema utilizza:
 - Un array di semafori `sem` (inizializzati a 0), uno per ogni condizione Bj, usati per bloccare i processi in attesa;
 - Un array di contatori `waiting` (inizializzati a 0), per sapere quanti processi sono in attesa su ciascuna condizione.
 
-### Procedura standard `<S>`
+## Procedura standard `<S>`
 
 Questa è una procedura generica del [[Monitors|monitor]] che non ha bisogno di attendere una condizione.
 
@@ -62,7 +61,7 @@ Questa è una procedura generica del [[Monitors|monitor]] che non ha bisogno di 
 - `S;`: È il corpo della procedura, la sezione critica vera e propria dove il processo opera sui dati condivisi protetti dal monitor.
 - `SIGNAL();`: Questa è la "porta d'uscita". Prima di uscire, il processo esegue la logica di `SIGNAL()` per (eventualmente) risvegliare un altro processo che era in attesa.
 
-### Procedura condizionale **`<await(B_i) -> S_i>`**
+## Procedura condizionale **`<await(B_i) -> S_i>`**
 
 Questa è la parte più complessa. È una procedura che può essere eseguita solo se la condizione Bi è vera. Se non lo è, il processo deve attendere.
 
@@ -75,7 +74,7 @@ Questa è la parte più complessa. È una procedura che può essere eseguita sol
 - `S_i;`: Se la condizione Bi era vera fin dall'inizio, o se il processo si è appena risvegliato (e quindi la condizione *dovrebbe* essere vera), esegue il suo codice critico Si.
 - `SIGNAL();`: Come per `<S>`, all'uscita esegue `SIGNAL()` per passare il controllo o rilasciare il monitor.
 
-### La procedura `SIGNAL()`
+## La procedura `SIGNAL()`
 
 Questa funzione gestisce l'uscita dal monitor e il risveglio di altri processi.
 
@@ -90,7 +89,7 @@ Questa funzione gestisce l'uscita dal monitor e il risveglio di altri processi.
 
 La `SIGNAL();` in fondo fa il passaggio del testimone (la mutua esclusione): controlla se data la nostra situazione delle variabili globali, c’è qualcuno che può proseguire: è vero ciò che aspettava la condizione `B_0` e c’è qualcuno che la attende? ⇒ va avanti la prima con `sem[0].V();` e non rilascia la mutua esclusione. è verificata la seconda e c’è qualcuno che la attende? ⇒ va avanti la seconda e non rilascia la mutua esclusione. Se sono false tutte le cose precedenti, rilascia la mutua esclusione `mutex.V();`. I quadrati indicano gli if non deterministici, la parte che il metodo di Andrews non riesce a risolvere. Non sono `if-else` perché se più di queste condizioni sono verificate non c’è nessun motivo per cui io debba attivare il `then` di un `if` rispetto che di un altro: la soluzione funziona per qualsiasi ordine di questi blocchi `if`. La scelta viene fatta arbitrariamente in base a come si vuole gestire il problema. Il semaforo binario è gestito tra i vari semafori ⇒ **Split Binary Semaphore**.
 
-## Codice no starvation
+# Codice no starvation
 
 ![image.png](Problema_dei_lettori_scrittori_image_1.png)
 
