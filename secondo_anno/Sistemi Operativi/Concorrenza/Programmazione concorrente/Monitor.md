@@ -269,28 +269,61 @@ void get(int n, T objects[]) {
 **Testo:** Magazzino gestisce vettori di 16 componenti. `add(components)` aggiunge disponibilità. `get(components)` ritira i necessari, se mancano blocca. Evasione richieste in FIFO.
 **Spiegazione:** Simile alla `get` di un array di risorse, un `while` loop permette di rimettersi in `wait()` qualora, venendo sbloccati, un altro processo avesse già attinto alle risorse sufficienti.
 ```c
-int mag[16];
-condition c;
+monitor Storage {
+    int mag[3] = {0};
 
-void add(int components[]) {
-    for (int i = 0; i < 16; i++)
-        mag[i] += components[i];
-    c.signal();
-}
+    struct Request {
+        int components[3];
+        condition c;
+    };
 
-void get(int components[]) {
-    int pronto = 0;
-    while (!pronto) {
-        pronto = 1;
-        for (int i = 0; i < 16; i++)
-            if (mag[i] < components[i]) {
-                pronto = 0;
-                c.wait();
-                break;
-            }
+    Queue<Request*> q;
+
+    bool canSatisfy(int comp[]) {
+        for (int i = 0; i < 16; i++) {
+            if (mag[i] < comp[i]) return false;
+        }
+
+        return true;
     }
-    for (int i = 0; i < 16; i++)
-        mag[i] -= components[i];
+
+    procedure entry void add(int components[]) {
+        // 1. Produzione: aggiunta dei nuovi pezzi al magazzino
+        for (int i = 0; i < 16; i++) {
+            mag[i] += components[i];
+        }
+
+        // 2. Notifica: se il consumatore in testa ha risorse sufficienti, lo risveglia
+        if (!q.empty() && canSatisfy(q.peek()->components)) {
+            q.peek()->c.signal();
+        }
+    }
+
+    procedure entry void get(int components[]) {
+        // Se la coda non è vuota oppure le risorse non bastano, ci si sospende
+        if (!q.empty() || !canSatisfy(components)) {
+            Request req;
+            for (int i = 0; i < 16; i++) {
+                req.components[i] = components[i];
+            }
+
+            q.enqueue(&req);
+            req.c.wait();
+
+            // Risveglio: la get si rimuove dalla coda ed entra in sezione critica
+            q.dequeue();
+        }
+
+        // Consumo: la get decrementa le proprie risorse in autonomia
+        for (int i = 0; i < 16; i++) {
+            mag[i] -= components[i];
+        }
+
+        // Cascata: controlla se le risorse residue bastano per il prossimo consumatore FIFO
+        if (!q.empty() && canSatisfy(q.peek()->components)) {
+            q.peek()->c.signal();
+        }
+    }
 }
 ```
 
@@ -298,7 +331,7 @@ void get(int components[]) {
 
 ### Scambio sincrono di messaggi (2023-01-18)
 **Testo:** Monitor `synmsg` con `send(msg_t *msg)` e `recv(msg_t *msg)`. Scambio sincrono senza buffer interni (solo copia diretta).
-**Spiegazione:** Implementazione del Rendez-vous. Chi arriva per primo aspetta, chi arriva per secondo esegue la `copymsg` tramite i puntatori precedentemente salvati dal primo e lo sblocca.
+**Spiegazione:** Implementazione del rendez-vous. Chi arriva per primo aspetta, chi arriva per secondo esegue la `copymsg` tramite i puntatori precedentemente salvati dal primo e lo sblocca.
 ```c
 msg_t *sendBuf, *recvBuf;
 int ws = 0, wr = 0;
@@ -308,9 +341,9 @@ void copymsg(msg_t *src, msg_t *dest) { *dest = *src; }
 
 void send(msg_t *msg) {
     if (wr == 0) {
-        wr++;
+        ws++;
         okToSend.wait();
-        wr--;
+        ws--;
         copymsg(recvBuf, msg);
     } else {
         sendBuf = msg;
