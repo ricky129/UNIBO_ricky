@@ -67,11 +67,11 @@ Il codice dà priorità ai lettori: `okToRead.signal()` risveglia il primo letto
 
 ---
 ## Confronto con altri meccanismi di sincronizzazione
-| Meccanismo | Mutua esclusione | Attesa bloccante | FIFO | Passaggio del testimone |
-|------------|------------------|------------------|------|--------------------------|
-| Monitor | ✔️ (condizione) | ✔️ (`wait`) | ✔️ | ✔️ |
-| Semaforo | ✔️ (contatore) | ✔️ (`P`) | opzionale | ✖️ |
-| Message passing | ✖️ (memoria condivisa) | ✔️ (receive) | dipende | ✖️ |
+| Meccanismo      | Mutua esclusione       | Attesa bloccante | FIFO      | Passaggio del testimone |
+| --------------- | ---------------------- | ---------------- | --------- | ----------------------- |
+| Monitor         | ✔️ (condizione)        | ✔️ (`wait`)      | ✔️        | ✔️                      |
+| Semaforo        | ✔️ (contatore)         | ✔️ (`P`)         | opzionale | ✖️                      |
+| Message passing | ✖️ (memoria condivisa) | ✔️ (receive)     | dipende   | ✖️                      |
 
 ## Diagramma di flusso del monitor
 ```mermaid
@@ -238,6 +238,7 @@ type get() {
 
 ### Multi-buffer (2022-01-17)
 **Testo:** Monitor `multibuf` limitato con `add(int n, T objects[])` e `get(int n, T objects[])`. `add` inserisce `n` elementi, `get` estrae i primi `n`. Non sono ammesse esecuzioni parziali. Devono attendere le condizioni adeguate.
+
 **Spiegazione:** Il risveglio non può far superare i limiti. Verifiche cicliche (`while`) o controllo rigoroso dello spazio/dati disponibili prevengono i deadlock.
 ```c
 #define MAX 10
@@ -245,7 +246,7 @@ T buf[MAX];
 condition okToAdd, okToGet;
 int size = 0, len = 0;
 
-void add(int n, T objexts[]) {
+void add(int n, T objects[]) {
     while (size - len < n) // Spazio libero non sufficiente
         okToAdd.wait();
     // Copia oggetti...
