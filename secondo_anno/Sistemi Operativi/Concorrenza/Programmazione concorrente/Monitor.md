@@ -373,17 +373,18 @@ obj_t *a_in, *a_out, *b_in, *b_out;
 condition okToA, okToB;
 
 void swapa(obj_t *in, obj_t *out) {
+    a_in = in;
+    a_out = out;
+
     if (wb == 0) {
         wa++;
-        a_in = in;
-        a_out = out;
         okToA.wait();
         wa--;
     } else {
-        b_in = out;
-        in = b_out;
         okToB.signal();
     }
+
+    *in = *b_out;
 }
 // swapb è speculare
 ```
@@ -414,6 +415,7 @@ float meanblack(float f) {
 ## Pattern 4 – Sincronizzazione a gruppi / Barriere
 
 ### Buffer sincrono strampalato (2021-05-26)
+
 **Testo:** Monitor `bss` con `put(T value)` e `get()`. Se mancano `get`, le `put` si bloccano; una `get` raccoglie tutti i valori dalle `put` sbloccandole. Viceversa, le `get` si bloccano finché una `put` le sblocca tutte dando lo stesso singolo valore inserito.
 **Spiegazione:** Notifiche a cascata (`for(i=0; i<wait_count; i++) c.signal()`). Necessario pulire i container prima che il processo esca, passandosi i dati.
 ```c
@@ -473,7 +475,7 @@ int delay(int value) {
 
 ### At-least rendez-vous (2021-09-15)
 **Testo:** `at_least(n)` sincronizza chi la chiama con un insieme di almeno `n` processi totali. 
-**Spiegazione:** L'attesa è indicizzata sul parametro `n`. Si scansiona l'array per vedere se si raggiunge la massa critica; se si, si scatenano `signal` per tutta la barriera raggiunta.
+**Spiegazione:** L'attesa è indicizzata sul parametro `n`. Si scansiona l'array per vedere se si raggiunge la massa critica; se sì, si scatenano `signal` per tutta la barriera raggiunta.
 ```c
 #define MAX 100
 int w[MAX];
