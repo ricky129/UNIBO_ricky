@@ -247,7 +247,7 @@ int sumgo(void);
 
 `sumstop` deve mettere in attesa il processo chiamante. `sumgo` deve sbloccare tutti i processi messi in attesa con `sumstop` e restituire la somma algebrica dei valori passati come parametro dai processi sbloccati. Se `sumgo` viene chiamata quando non ci sono processi bloccati, deve restituire zero.
 **Spiegazione:** `sumstop` incrementa in mutua esclusione la somma e si blocca su un semaforo contatore. `sumgo` cattura la somma, la resetta, e poi esegue tante `V()` quanti sono i processi bloccati (noti tramite il contatore `count`).
-
+s
 ```c
 semaphore mutex = 1, blocked = 0;
 int sum = 0, count = 0;
