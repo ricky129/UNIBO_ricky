@@ -206,7 +206,7 @@ SAU_exit();
 ```
 
 Scrivere le funzioni `SAU_enter` e `SAU_exit` usando semafori.
-**Spiegazione:** Servono due contatori: uno per chi è dentro (`es`) e uno per chi è bloccato all'uscita (`we`). L'ultimo processo che termina l'esecuzione (cioè porta `es` a $0$) è responsabile di sbloccare la barriera all'uscita per tutti.
+**Spiegazione:** Servono due contatori: `es` per chi è dentro e `we` per chi è bloccato all'uscita. L'ultimo processo che termina l'esecuzione (cioè porta `es` a $0$) è responsabile di sbloccare la barriera all'uscita per tutti.
 
 ```c
 semaphore mutex = 1, s = 0;
@@ -227,7 +227,8 @@ void SAU_exit() {
         s.P();
         we--; // Mi sveglio con il testimone
     }
-    // Passaggio a cascata (testimone)
+    // abbiamo la certezza che dal blocco precedente al prossimo non sia cambiato `es` perché ho ancora il mutex
+    // Passaggio del testimone
     if (we > 0)
         s.V();
     else
