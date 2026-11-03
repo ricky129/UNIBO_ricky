@@ -389,54 +389,88 @@ void PLV() {
 > `void V(void)`
 > *L'invariante dei semafori ennari è `0 <= nV + init <= nP + N - 1` dove nP è il numero di operazioni P completate, nV il numero delle operazioni V completate e init è il valore iniziale del semaforo. Semafori ennari e semafori ordinari hanno lo stesso potere espressivo?*
 
-Nel modello della programmazione concorrente, due paradigmi A e B possiedono lo stesso potere espressivo se **A** $\ge$ **B** e **B** $\ge$ **A**, ossia quando è possibile implementare le primitive di B mediante A e viceversa attraverso una libreria di funzioni2. Per rispondere al quesito occorre mostrare la fattibilità di entrambe le simulazioni.
-A. Dimostrazione: Semafori ordinari $\ge$ Semafori ennari
+**Risposta:** Sì, assumendo il modello usuale in cui l'implementazione può usare variabili intere e strutture dati condivise.
+Due primitive hanno lo stesso potere espressivo se ciascuna può implementare l'altra. Mostriamo entrambe le simulazioni.
 
-È possibile costruire la classe `ensem` utilizzando semafori ordinari1. A tale scopo si utilizzano:
+#### Semafori ordinari con semafori ennari
 
-- `valore`: variabile intera che mantiene il conteggio corrente, inizializzata a `init`.
-- `N_max`: valore massimo ammissibile, pari a $N - 1$.
-- `wp`, `wv`: contatori dei processi sospesi rispettivamente in `P` e in `V`, inizializzati a 0.
-- `mutex`: semaforo ordinario di mutua esclusione sulle variabili condivise, inizializzato a 1.
-- `okToP`, `okToV`: semafori privati per la sospensione dei processi, inizializzati a 0.
+Per un semaforo ennario con parametri `N` e `init`, si mantiene `valore` nell'intervallo $[0, N-1]$. `wp` e `wv` contano i processi sospesi rispettivamente in `P()` e `V()`. Il mutex protegge lo stato condiviso; `okToP` e `okToV` sospendono i processi in attesa.
 
 ```c
-class ensem {
-    int valore, N_max;
-    int wp = 0, wv = 0;
-    sem mutex = 1, okToP = 0, okToV = 0;
+int valore = init;
+int N_max = N - 1;
+int wp = 0, wv = 0;
+semaphore mutex = 1, okToP = 0, okToV = 0;
 
-    void P() {
-        mutex.P();
-        if (valore == 0) {
-            wp++;
-            mutex.V();
-            okToP.P();
-            wp--;
-        }
-        valore--;
-        if (wv > 0)
-            okToV.V(); // Sblocca produttori bloccati sul limite superiore
-        else
-            mutex.V();
+void P() {
+    mutex.P();
+    if (valore == 0) {
+        wp++;
+        mutex.V();
+        okToP.P();
+        wp--;
     }
+    valore--;
+    if (wv > 0)
+        okToV.V();
+    else
+        mutex.V();
+}
 
-    void V() {
-        mutex.P();
-        if (valore == N_max - 1) {
-            wv++;
-            mutex.V();
-            okToV.P();
-            wv--;
-        }
-        valore++;
-        if (wp > 0)
-            okToP.V(); // Sblocca consumatori bloccati a 0
-        else
-            mutex.V();
+void V() {
+    mutex.P();
+    if (valore == N_max) {
+        wv++;
+        mutex.V();
+        okToV.P();
+        wv--;
     }
+    valore++;
+    if (wp > 0)
+        okToP.V();
+    else
+        mutex.V();
 }
 ```
+
+Il risveglio passa il mutex al processo sbloccato: per questo, dopo `okToP.P()` o `okToV.P()`, il processo non acquisisce nuovamente `mutex`.
+
+#### Semafori ennari con semafori ordinari
+
+Un semaforo ordinario può essere implementato usando un semaforo ennario binario, cioè con `N = 2`, come mutex e per sospendere individualmente i processi. Un contatore intero, protetto dal mutex, memorizza il numero di risorse disponibili; una coda conserva i semafori privati dei processi bloccati. Così `V()` non è limitata dalla capacità finita di un singolo semaforo ennario.
+
+```c
+int valore = init;
+ensem mutex(2, 1);
+Queue<ensem*> coda;
+
+void P() {
+    mutex.P();
+    if (valore > 0) {
+        valore--;
+        mutex.V();
+    } else {
+        ensem* attesa = new ensem(2, 0);
+        coda.enqueue(attesa);
+        mutex.V();
+        attesa->P();
+        delete attesa;
+    }
+}
+
+void V() {
+    mutex.P();
+    if (coda.empty())
+        valore++;
+    else {
+        ensem* attesa = coda.dequeue();
+        attesa->V();
+    }
+    mutex.V();
+}
+```
+
+Le due simulazioni mostrano che, nel modello indicato, i semafori ennari e quelli ordinari hanno lo stesso potere espressivo.
 
 ## Pattern 3 – Traduzione Monitor ↔ Semafori (Passing the Baton)
 
