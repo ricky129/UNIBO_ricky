@@ -114,7 +114,7 @@ flowchart TD
 ## Pattern 1 – Semaforo personalizzato con monitor
 
 ### Semaforo monobinario (2019-02-14)
-**Testo:** Definiamo col nome di semaforo monobinario un semaforo che può assumere solamente i valori zero e uno. Come un semaforo binario ordinario, un'operazione `monoP` quando il semaforo ha valore zero deve bloccare il processo chiamante, altrimenti porta il valore del semaforo da 1 a 0. Quando il valore del semaforo è zero, un'operazione `monoV` sblocca il primo processo bloccato, se ve ne sono, altrimenti porta il valore da 0 a 1. Un'operazione `monoV` su un semaforo monobinario che ha valore 1 non produce alcun effetto.
+**Testo:** Definiamo semaforo monobinario un semaforo che può assumere solamente i valori zero e uno. Come un semaforo binario ordinario, un'operazione `monoP`, quando il semaforo ha valore zero, deve bloccare il processo chiamante; altrimenti porta il valore del semaforo da 1 a 0. Quando il valore del semaforo è zero, un'operazione `monoV` sblocca il primo processo bloccato, se ve ne sono, altrimenti porta il valore da 0 a 1. Un'operazione `monoV` su un semaforo monobinario che ha valore 1 non produce alcun effetto. Scrivere il monitor `monobinarysem` che implementi i metodi `monoP` e `monoV`.
 **Spiegazione:** Il monitor modella internamente lo stato del semaforo con una variabile intera. Se la `monoP` trova `0`, si sospende su una condition. Se la `monoV` trova processi in attesa li risveglia con `signal`, altrimenti imposta il contatore a `1`.
 ```c
 condition c;
@@ -142,7 +142,14 @@ void monoV() {
 - L'assenza di un ciclo `while` sulla `c.wait()` è giustificata dal passaggio del testimone.
 
 ### Semaforo con scelta (2024-06-25)
-**Testo:** Scrivere il monitor `choicesem` che implementa un semaforo con scelta `P()`, `V(int n)`. Il semaforo soddisfa l'invariante ma i processi non vengono riattivati in ordine FIFO. La funzione `V(n)` se vi sono in attesa al più `n` processi riattiva il primo, altrimenti viene riattivato quello in posizione `n + 1` nella sequenza di attesa.
+**Testo:** Scrivere il monitor `choicesem` che implementa un semaforo con scelta e fornisce le procedure d'ingresso:
+
+```c
+void P(void);
+void V(int n);
+```
+
+Il semaforo con scelta soddisfa l'invariante dei semafori, ma i processi non vengono riattivati in ordine FIFO. Se vi sono processi in attesa, `V(n)` riattiva il primo quando il loro numero è al più `n`; altrimenti riattiva il processo in posizione `n + 1` nella sequenza d'attesa. Per esempio, se sono in attesa i processi A, B e C, `V(0)` attiva A, `V(1)` attiva B e `V(2)` attiva C; per tutti i valori del parametro maggiori di 2 viene riattivato A.
 **Spiegazione:** Si aggira la restrizione FIFO delle condition classiche istanziando una condition separata (o array) per permettere alla `V` di decidere esattamente chi sbloccare mediante `signal()` mirati.
 ```c
 int value = 0;
@@ -173,7 +180,14 @@ Nello sviluppo standard di un monitor, quando si desidera servire i processi in 
 ## Pattern 2 – Buffer limitato / illimitato
 
 ### Buffer ad accoppiamento (2019-07-15)
-**Testo:** Scrivere un monitor `pairbuf` ad accoppiamento con `put(T x)` e `T get(void)`. Sia `get` sia `put` sono bloccanti. Solo quando il numero di scrittori in `put` è uguale a quello dei lettori in `get` tutti i processi vengono sbloccati. Chi ha chiamato la `get` riceve i dati in FIFO dagli scrittori.
+**Testo:** Scrivere un monitor `pairbuf` che implementi un buffer illimitato ad accoppiamento, con le procedure d'ingresso:
+
+```c
+void put(T x);
+T get(void);
+```
+
+Gli elementi devono essere consegnati in ordine FIFO. Sia `get` sia `put` sono bloccanti. Tutti i processi in attesa vengono sbloccati solo quando il numero degli scrittori che hanno chiamato `put` è uguale a quello dei lettori che hanno chiamato `get`. Per esempio, se un solo scrittore ha chiamato `put`, quando arriva un lettore entrambi vengono sbloccati e il lettore riceve il valore passato dallo scrittore. Se ci sono 10 lettori in attesa, occorrono 10 scrittori perché tutti e 20 i processi proseguano. Chi ha chiamato `get` per primo riceve il dato passato dal primo chiamante di `put`, e così via in ordine FIFO.
 **Spiegazione:** Produttori e consumatori procedono a braccetto. Si usano contatori e una condizione di appuntamento (`ng != np`). Il dato va inserito in coda *prima* della wait per evitare di perdere l'ordine in caso di risvegli asimmetrici.
 ```c
 T buf[];
@@ -200,10 +214,14 @@ T get() {
 ```
 
 ### Buffer con molteplicità (2019-09-13)
-**Testo:** Scrivere un monitor `mbuf` per la gestione di un buffer limitato con capacità massima pari a `MAXELEM` slot, in cui ciascun elemento è salvato con una relativa molteplicità di lettura.
-Il monitor deve fornire le seguenti procedure d'ingresso:
-- **void add(type data, int n)**: inserisce nel buffer una singola voce contenente il valore `data` e la sua molteplicità `n`. Ogni inserimento occupa **un solo slot** nel buffer, indipendentemente dalla grandezza di `n`. Se il buffer contiene già `MAXELEM` elementi, il processo produttore si blocca in attesa di uno slot libero.
-- **type get(void)**: preleva i dati dal buffer rispettando l'ordine **FIFO**. L'elemento in testa al buffer, avente molteplicità `n`, può essere rimosso solo quando **n** **processi consumatori** si sono messi in attesa invocando la `get()`. Raggiunta questa soglia di `n` processi sincronizzati, il valore `data` viene restituito a tutti gli `n` chiamanti e lo slot nel buffer viene liberato per successive operazioni di inserimento.
+**Testo:** Scrivere un monitor `mbuf` che realizzi un buffer limitato in cui ogni elemento viene inserito con una molteplicità. Il monitor deve fornire le procedure d'ingresso:
+
+```c
+void add(type data, int n);
+type get(void);
+```
+
+`add` inserisce il dato `data` con molteplicità `n`; `get` restituisce il primo dato disponibile. Il buffer deve contenere al più `MAXELEM` elementi, contando ogni operazione `add` come un solo elemento indipendentemente dalla molteplicità `n`. I dati devono essere consegnati in ordine FIFO. Un dato inserito con molteplicità `n` deve essere ricevuto da `n` processi: il monitor deve attendere che `n` processi chiamino, o abbiano chiamato, `get`; a quel punto restituisce il dato a tutti e rimuove l'elemento dal buffer.
 **Spiegazione:** Serve tenere traccia di chi aspetta (`wg`). L'ultimo lettore della molteplicità fa scattare l'effettiva rimozione dal buffer o concede un posto ai produttori bloccati.
 ```c
 #define MAXELEM 10
@@ -237,7 +255,14 @@ type get() {
 ```
 
 ### Multi-buffer (2022-01-17)
-**Testo:** Monitor `multibuf` limitato con `add(int n, T objects[])` e `get(int n, T objects[])`. `add` inserisce `n` elementi, `get` estrae i primi `n`. Non sono ammesse esecuzioni parziali. Devono attendere le condizioni adeguate.
+**Testo:** Scrivere il monitor `multibuf` che implementi un buffer limitato di `MAX` oggetti di tipo `T` e fornisca le procedure d'ingresso:
+
+```c
+void add(int n, T objects[]);
+void get(int n, T objects[]);
+```
+
+`add` deve inserire nel buffer gli `n` oggetti passati nel parametro `objects`. `get` deve prelevare dal buffer, in modalità FIFO, i primi `n` elementi e copiarli nel vettore `objects`. Entrambe le funzioni devono attendere finché non sono soddisfatte le condizioni necessarie per completarsi: devono esserci `n` posti liberi per `add` e `n` elementi nel buffer per `get`. Non sono ammesse esecuzioni parziali: durante l'attesa nessun elemento può essere aggiunto o rimosso dal buffer. La definizione del problema C.1 presenta casi di possibile deadlock? Quali?
 
 **Spiegazione:** Il risveglio non può far superare i limiti. Verifiche cicliche (`while`) o controllo rigoroso dello spazio/dati disponibili prevengono i deadlock.
 ```c
@@ -266,7 +291,9 @@ void get(int n, T objects[]) {
 ```
 
 ### Magazzino componenti (2019-05-18)
-**Testo:** Magazzino gestisce vettori di 16 componenti. `add(components)` aggiunge disponibilità. `get(components)` ritira i necessari, se mancano blocca. Evasione richieste in FIFO.
+**Testo:** Una fabbrica usa 16 tipi di componenti, per esempio ruote, telaio, scocca, sellino e catena. Per costruire un prodotto occorre prelevare dal magazzino le parti necessarie: per esempio, per un go-kart serve una scocca e quattro ruote; per una bicicletta servono un telaio, un sellino, due ruote e una catena. Scrivere un monitor `storage` per gestire il magazzino, rappresentato da un vettore di 16 interi.
+
+Quando un magazziniere riceve un carico di componenti dal fornitore, chiama `storage.add(components)`, dove `components` è un vettore di 16 elementi che indica quanti componenti di ciascun tipo vengono aggiunti al magazzino. Quando un operaio deve costruire un prodotto, chiama `storage.get(components)`, dove `components` indica quanti componenti di ciascun tipo sono necessari. Se manca qualche componente, l'operaio deve attendere che i magazzinieri ricevano e aggiungano le parti mancanti. Le richieste degli operai devono essere soddisfatte in ordine FIFO. Ci possono essere casi di deadlock o starvation? Perché?
 **Spiegazione:** Simile alla `get` di un array di risorse, un `while` loop permette di rimettersi in `wait()` qualora, venendo sbloccati, un altro processo avesse già attinto alle risorse sufficienti.
 ```c
 monitor Storage {
@@ -330,7 +357,16 @@ monitor Storage {
 ## Pattern 3 – Rendezvous / Scambio sincrono
 
 ### Scambio sincrono di messaggi (2023-01-18)
-**Testo:** Monitor `synmsg` con `send(msg_t *msg)` e `recv(msg_t *msg)`. Scambio sincrono senza buffer interni (solo copia diretta).
+**Testo:** Scrivere il monitor `synmsg` per consentire uno scambio sincrono di messaggi fra due processi. Un processo produttore esegue ripetutamente `produce_new_msg()` e invia il messaggio con `synmsg.send(&msg)`; un processo consumatore riceve con `synmsg.recv(&msg)` e poi chiama `consume_msg(&msg)`.
+
+Le procedure d'ingresso hanno come parametro l'indirizzo del messaggio:
+
+```c
+void send(msg_t *msg);
+void recv(msg_t *msg);
+```
+
+Il monitor deve trasferire il contenuto del messaggio direttamente fra i processi usando `copymsg(msg_t *src, msg_t *dest)`. Non deve contenere buffer di tipo `msg_t`, ma solo variabili di tipo puntatore a `msg_t`.
 **Spiegazione:** Implementazione del rendez-vous. Chi arriva per primo aspetta, chi arriva per secondo esegue la `copymsg` tramite i puntatori precedentemente salvati dal primo e lo sblocca.
 ```c
 msg_t *sendBuf, *recvBuf;
@@ -365,7 +401,7 @@ void recv(msg_t *msg) {
 ```
 
 ### Swap bidirezionale (2025-02-11)
-**Testo:** Processi A chiamano `swapa(in, out)`, processi B chiamano `swapb(in, out)`. Copiano vicendevolmente in FIFO. 
+**Testo:** I processi di tipo A chiamano `swapa`, quelli di tipo B chiamano `swapb`. In ordine FIFO, i processi che chiamano `swapa` e quelli che chiamano `swapb` si scambiano reciprocamente il valore degli oggetti passati come parametri: il primo processo che chiama `swapa` copia il valore del proprio parametro `out` nel parametro `in` del primo processo che ha chiamato `swapb`, e viceversa. Lo stesso scambio avviene fra il secondo processo che chiama `swapa` e il secondo che chiama `swapb`, e così via.
 **Spiegazione:** È un rendez-vous esteso: entrambi espongono i loro dati di scambio, chi arriva ultimo copia i dati del primo nel proprio output e sblocca l'altro, il quale copierà.
 ```c
 int wa = 0, wb = 0;
@@ -390,7 +426,7 @@ void swapa(obj_t *in, obj_t *out) {
 ```
 
 ### Media red-black con una sola condition (2025-06-13)
-**Testo:** Processi neri `meanblack` e rossi `meanred`. Restituiscono media. Sincronizzazione a coppie. Se mancano richieste dell'altro colore attendono in FIFO. Usare 1 sola condition variable e tipi base.
+**Testo:** Esistono due tipi di processo: i processi neri chiamano `meanblack` e quelli rossi chiamano `meanred`. Entrambe le funzioni restituiscono la media dei valori passati come parametro da una chiamata di `meanblack` e una di `meanred`. Ogni chiamata deve sincronizzarsi con una chiamata dell'altro colore. Se la prima chiamata è `meanblack`, il processo chiamante attende; quando successivamente un processo rosso chiama `meanred`, entrambi si sbloccano e restituiscono la stessa media dei valori dei rispettivi parametri. Se non arrivano chiamate `meanred`, i processi neri che chiamano `meanblack` attendono in ordine FIFO; vale lo stesso per i processi rossi in attesa di una chiamata `meanblack`. Il monitor `rb` deve usare una sola variabile di condizione e nessuna coda, lista o array, ma solo valori scalari (`int` o `float`).
 **Spiegazione:** Si mantengono counter separati. Poiché si usa una sola `condition c`, il risveglio non è mirato per colore: si usa un check per stabilire se i partner ci sono, e si scambia il parametro `float f` salvato nell'unica variabile d'appoggio `other`.
 ```c
 float other, result;
@@ -416,7 +452,14 @@ float meanblack(float f) {
 
 ### Buffer sincrono strampalato (2021-05-26)
 
-**Testo:** Monitor `bss` con `put(T value)` e `get()`. Se mancano `get`, le `put` si bloccano; una `get` raccoglie tutti i valori dalle `put` sbloccandole. Viceversa, le `get` si bloccano finché una `put` le sblocca tutte dando lo stesso singolo valore inserito.
+**Testo:** Un buffer sincrono strampalato (`bss`) ha le procedure d'ingresso:
+
+```c
+void put(T value);
+list of T get(void);
+```
+
+`put` aggiunge un elemento e `get` legge tutti gli elementi disponibili. Se più processi chiamano `put` quando nessuno è in attesa di una `get`, rimangono tutti bloccati. Quando un processo chiama successivamente `get`, riceve la lista di tutti gli elementi inseriti con le chiamate a `put` e tutti i processi vengono sbloccati. Se il buffer è vuoto, tutti i processi che chiamano `get` rimangono bloccati. Quando un processo chiama successivamente `put`, tutti i processi in attesa di `get` si sbloccano e ricevono lo stesso valore di ritorno: una lista contenente il solo valore passato come parametro a `put`.
 **Spiegazione:** Notifiche a cascata (`for(i=0; i<wait_count; i++) c.signal()`). Necessario pulire i container prima che il processo esca, passandosi i dati.
 ```c
 condition c;
@@ -451,7 +494,20 @@ list of T get(void) {
 ```
 
 ### Delay pool a N costanti (2021-06-23)
-**Testo:** `delay(int value)` sospende i primi `NDELAY` processi. Le chiamate successive mantengono `NDELAY` processi bloccati: svegliano il più vecchio e si sospendono al suo posto restituendo il parametro che le ha sbloccate.
+**Testo:** Scrivere il monitor `delayvalue` con una sola procedura d'ingresso:
+
+```c
+int delay(int value);
+```
+
+Il monitor deve sospendere i primi `NDELAY` processi che chiamano `delay`. Le chiamate successive devono mantenere costante il numero di processi sospesi: ciascuna riattiva il primo processo in attesa e poi si sospende al suo posto. La chiamata a `delay` restituisce il valore passato come parametro dal processo che ne ha riattivato l'esecuzione. Per esempio, se `NDELAY` vale 2:
+
+```text
+P1: delay(44) -> P1 si sospende
+P2: delay(40) -> P2 si sospende
+P3: delay(42) -> P1 si riattiva e restituisce 42, P3 si sospende
+P4: delay(22) -> P2 si riattiva e restituisce 22, P4 si sospende
+```
 **Spiegazione:** Un passaggio del testimone a staffetta.
 ```c
 #define NDELAY 2
@@ -474,7 +530,15 @@ int delay(int value) {
 ```
 
 ### At-least rendez-vous (2021-09-15)
-**Testo:** `at_least(n)` sincronizza chi la chiama con un insieme di almeno `n` processi totali. 
+**Testo:** Scrivere il monitor `alrv` (*at least rendez-vous*) con una sola procedura d'ingresso:
+
+```c
+void at_least(int n);
+```
+
+Quando un processo chiama `at_least(n)`, vuole sincronizzarsi con un insieme di almeno `n` processi, incluso il chiamante. Per esempio, `at_least(1)` non blocca. Se un processo P chiama `at_least(2)`, si blocca; se poi Q chiama `at_least(2)` oppure `at_least(1)`, entrambi si sbloccano. Se P chiama `at_least(2)` e poi Q chiama `at_least(3)`, entrambi si bloccano: la richiesta di P sarebbe soddisfatta, ma Q attende almeno tre processi. Un terzo processo che chiama `at_least(x)` con `x` pari a 1, 2 o 3 li sblocca tutti.
+
+Suggerimento: sia `w[k]` il numero di processi in attesa di essere in almeno `k`, cioè quelli che hanno chiamato `at_least(k)` e non hanno ancora completato la funzione. Sia `s[n] = Σ(k=1..n) w[k]` il numero di processi le cui richieste possono essere soddisfatte. Se esiste un indice massimo `m` tale che `s[m] ≥ m`, possono essere sbloccati tutti i processi in attesa con soglia `n ≤ m`.
 **Spiegazione:** L'attesa è indicizzata sul parametro `n`. Si scansiona l'array per vedere se si raggiunge la massa critica; se sì, si scatenano `signal` per tutta la barriera raggiunta.
 ```c
 #define MAX 100
@@ -507,7 +571,17 @@ void at_least(int n) {
 ## Pattern 5 – Alternanza e scheduling
 
 ### Red-Black alternato (2023-02-15)
-**Testo:** `rb(color, value)` deve alternare esecuzioni rosse e nere. Valore di ritorno: la media della chiamata corrente e di quella bloccata corrispondente dell'altro colore.
+**Testo:** Scrivere il monitor `redblack` con le procedure d'ingresso:
+
+```c
+#define red 0
+#define black 1
+double rb(int color, double value);
+```
+
+I processi che usano il monitor devono completare le chiamate a `rb` in modo alternato: se l'ultimo processo che ha completato `rb` era rosso, il prossimo deve essere nero, e viceversa. In altre parole, non possono proseguire consecutivamente due processi che hanno chiamato `rb` con lo stesso colore. Il valore restituito deve essere la media dei parametri `value` delle chiamate `rb` dello stesso colore che sono state sbloccate.
+
+Esempio: `rb(red, 2)` non si blocca e restituisce 2. Successivamente `rb(red, 4)` si blocca perché l'ultima chiamata sbloccata era rossa. `rb(black, 5)` non si blocca perché l'ultima chiamata sbloccata era rossa; a questo punto può sbloccarsi anche la chiamata precedente `rb(red, 4)`, che restituisce 3, la media fra 2 e 4.
 **Spiegazione:** Semplice controllo di stato `last == color`. Un processo si blocca se l'ultimo entrato era del suo stesso colore. In uscita dà `signal` alla condition del colore opposto.
 ```c
 int last = -1;
@@ -527,7 +601,15 @@ double rb(int color, double value) {
 ```
 
 ### Bit-condition FIFO (2022-09-06)
-**Testo:** Lo stato del sistema è tracciato dai bit. `statuswait(bit2wait)` attende (FIFO) che tutti i bit in `bit2wait` siano veri. 
+**Testo:** I bit di un numero intero rappresentano le condizioni di un sistema. Per esempio, se lo stato attuale è 6 (`0110`), sono vere le condizioni 2 (`0010`) e 4 (`0100`). Scrivere un monitor `bitcond` con queste procedure d'ingresso:
+
+```c
+void set(int bit2set);       // accende nello stato attuale i bit indicati
+void unset(int bit2unset);   // spegne nello stato attuale i bit indicati
+void statuswait(int bit2wait);
+```
+
+`statuswait` attende finché lo stato attuale soddisfa tutte le condizioni indicate da `bit2wait`, cioè finché tutti i bit richiesti sono accesi. Le richieste a `statuswait` devono essere servite in ordine FIFO: anche se le condizioni necessarie sono già presenti, un processo deve attendere se è in coda un processo che ha chiamato `statuswait` prima. Lo stato iniziale è zero, cioè nessuna risorsa è disponibile.
 **Spiegazione:** Cascading signals su una singola queue di `condition` per rispettare l'ordine.
 ```c
 int stato = 0;
@@ -552,13 +634,45 @@ void statuswait(int bit2wait) {
 ```
 
 ### Collocamento lavoratori (2022-06-21)
-**Testo:** Lavoratori attendono con `cercolavoro(nome, skill)`. Datori cercano con `assumo(skill)` e ricevono il nome.
+**Testo:** Scrivere il monitor di collocamento con le procedure:
+
+```c
+void cercolavoro(char *nome, char *skill);
+char *assumo(char *skill);
+```
+
+Quando un processo chiama `cercolavoro`, indica il nome e la capacità (`skill`) dell'aspirante lavoratore e resta bloccato nel monitor in attesa di una richiesta di lavoro finché non viene assunto. Un datore di lavoro chiama `assumo` specificando la capacità richiesta. Se è in attesa almeno un aspirante con quella capacità, il datore riceve il nome del nuovo dipendente ed entrambi i processi escono dal monitor. Se non ci sono richieste compatibili, il datore si blocca in attesa di un lavoratore con la capacità cercata. Quando arriva un lavoratore che soddisfa la richiesta, si sbloccano sia il lavoratore sia il datore. `assumo` restituisce in ogni caso il nome del dipendente da assumere.
 **Spiegazione:** Array/Map di strutture condivise (hash in C). Se il datore non trova il lavoratore adatto fa `wait` nella condition della skill specifica, viceversa fa il lavoratore.
 
 ## Pattern 6 – Conversione monitor ↔ semafori
 
 ### bohm: traduzione da monitor a semafori (2019-09-13)
-**Testo:** Trasformare un monitor in semafori (passaggio del testimone - *Passing the baton*).
+**Testo:** Si considerino i processi `bohm` e il monitor `m` mostrati qui sotto. Completare il programma equivalente, usando semafori al posto del monitor, in modo che abbia lo stesso comportamento e sia minimale nel numero di istruzioni e variabili utilizzate.
+
+```c
+process bohm[i, i = 0, 1] {
+    for (;;) {
+        m.pre(i);
+        print(i);
+        m.post(i);
+    }
+}
+
+monitor m {
+    condition ok[2];
+    int state = 0;
+
+    procedure entry pre(int n) {
+        if (state != n)
+            ok[n].wait();
+    }
+
+    procedure entry post(int n) {
+        state = 1 - state;
+        ok[state].signal();
+    }
+}
+```
 **Spiegazione:** I monitor garantiscono mutua esclusione nativa che con i semafori deve essere emulata (`mutex.P()` in ingresso). Al posto della `signal()`, si usano `V()` su array di semafori per "passare il testimone", o si ridà il `mutex` se nessuno attende.
 ```c
 int state = 0, waiting[2] = {0,0};
@@ -588,7 +702,14 @@ void post(int n) {
 ## Pattern 7 – Dato condiviso "uno o centomila"
 
 ### Passaggio uno-a-molti (2019-06-18)
-**Testo:** `put(T dato)`: tutti i lettori in attesa ricevono il dato, oppure si attende il primo lettore. `get()` riceve i dati (FIFO degli scrittori in `put`).
+**Testo:** Scrivere un monitor per il passaggio di dati «uno o centomila, ma non nessuno», con le procedure d'ingresso:
+
+```c
+put(T dato);
+T get(void);
+```
+
+Esistono due tipi di processo: gli scrittori chiamano `put` e i lettori chiamano `get`. `put` deve fare in modo che tutti i lettori in attesa, se ce ne sono, ricevano il dato passato come parametro. Se non ci sono lettori in attesa, `put` deve attendere la prima chiamata a `get` e trasferirle il dato. Se ci sono già scrittori in attesa, il nuovo scrittore si mette in coda in ordine FIFO. Se c'è uno scrittore in attesa, `get` deve restituire il dato del primo scrittore in attesa e sbloccarlo; altrimenti deve attendere la successiva chiamata a `put`. Domanda ulteriore: è possibile implementare il monitor con una sola variabile di condizione? Perché?
 **Spiegazione:** Se c'è una platea di `get()` (count `wg > 0`), il dato viene salvato, un loop sblocca tutti quanti con `signal()` ripetuti. 
 ```c
 condition ok;
@@ -624,7 +745,15 @@ T get() {
 ```
 
 ### Delay con tick (2020-02-20)
-**Testo:** `delay(timeout)` blocca il chiamante per x tick. `tick()` decrementa i timer. `count()` dice chi aspetta.
+**Testo:** Il monitor `delay` deve fornire tre procedure d'ingresso:
+
+```c
+boolean delay(unsigned int timeout);
+int count(void);
+void tick(void);
+```
+
+`tick` viene chiamata a ogni millisecondo. Un processo sospeso da `delay` deve attendere il numero di millisecondi, o tick, indicato dal parametro. `count` deve restituire il numero di processi attualmente in attesa a causa di una chiamata a `delay`. Scrivere `delay`.
 **Spiegazione:** Array dinamico di strutture in `wait()`. Il `tick()` decresce e fa scattare una specifica condition.
 ```c
 int wp = 0;
@@ -651,3 +780,4 @@ void tick() {
 }
 
 int count() { return wp; }
+```

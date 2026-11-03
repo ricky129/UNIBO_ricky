@@ -167,7 +167,9 @@ Quando un processo modifica lo stato e risveglia un processo in attesa su `sem[i
 
 ### wait4 (2023-01-18)
 
-**Testo:** Facendo uso di semafori scrivere una funzione `wait4` che faccia proseguire i processi a blocchi di quattro. Il primo, secondo e terzo si fermano. Il quarto risveglia tutti e quattro. Si chiede di non usare code ma solo contatori e semafori, e di usare il *passaggio del testimone* per garantire l'ordine.
+**Testo:** Usando semafori, scrivere una funzione `wait4` che faccia proseguire i processi a gruppi di quattro. Il primo, il secondo e il terzo processo che chiamano `wait4` devono fermarsi; il quarto deve far proseguire tutti e quattro. Analogamente, l'ottavo processo deve risvegliare anche il quinto, il sesto e il settimo.
+
+L'implementazione non deve usare code o altre strutture dati, ma solo contatori e semafori. Deve inoltre usare il *passaggio del testimone* per garantire che vengano riattivati i processi corretti e non altri.
 **Spiegazione:** Usiamo una variabile contatore protetta da un `mutex`. I primi 3 incrementano e si bloccano su un semaforo di attesa `okToGo`. Il quarto non si blocca, ma innesca una reazione a catena (cascata) sfruttando il passaggio del testimone.
 
 ```c
@@ -195,7 +197,15 @@ void wait4(void) {
 
 ### Sezione Acritica Unificante - SAU (2019-05-18)
 
-**Testo:** Una SAU è una sequenza di istruzioni eseguibile contemporaneamente da più processi, ma essi possono uscirne solo quando tutti coloro che stanno eseguendo la SAU ne completano l'esecuzione. Scrivere `SAU_enter` e `SAU_exit`.
+**Testo:** Una sezione-acritica-unificante (SAU) è una sequenza di istruzioni che può essere eseguita contemporaneamente da più processi, ma i processi possono uscirne solo quando tutti quelli che stanno eseguendo la SAU ne hanno completato l'esecuzione. Ogni processo esegue:
+
+```c
+SAU_enter();
+/* codice della SAU */
+SAU_exit();
+```
+
+Scrivere le funzioni `SAU_enter` e `SAU_exit` usando semafori.
 **Spiegazione:** Servono due contatori: uno per chi è dentro (`es`) e uno per chi è bloccato all'uscita (`we`). L'ultimo processo che termina l'esecuzione (cioè porta `es` a $0$) è responsabile di sbloccare la barriera all'uscita per tutti.
 
 ```c
@@ -227,7 +237,14 @@ void SAU_exit() {
 
 ### Somma e sblocco con sumgo (2022-09-06)
 
-**Testo:** Due funzioni: `sumstop(int v)` mette il chiamante in attesa. `sumgo()` sblocca tutti i processi messi in attesa e restituisce la somma algebrica dei valori passati.
+**Testo:** Usando i semafori, implementare un servizio che preveda le funzioni:
+
+```c
+void sumstop(int v);
+int sumgo(void);
+```
+
+`sumstop` deve mettere in attesa il processo chiamante. `sumgo` deve sbloccare tutti i processi messi in attesa con `sumstop` e restituire la somma algebrica dei valori passati come parametro dai processi sbloccati. Se `sumgo` viene chiamata quando non ci sono processi bloccati, deve restituire zero.
 **Spiegazione:** `sumstop` incrementa in mutua esclusione la somma e si blocca su un semaforo contatore. `sumgo` cattura la somma, la resetta, e poi esegue tante `V()` quanti sono i processi bloccati (noti tramite il contatore `count`).
 
 ```c
@@ -259,7 +276,7 @@ int sumgo(void) {
 
 ### Errata implementazione (wrongsem) (2021-07-21)
 
-**Testo:** Fornita una implementazione errata di semaforo (senza passaggio del testimone). Correggere il codice usandolo.
+**Testo:** La seguente dovrebbe essere un'implementazione di un semaforo *unfair* inizializzato a zero, ma è errata. Mostrare un caso in cui il valore del semaforo (`value`) non venga mantenuto correttamente. Correggere il codice usando il passaggio del testimone (*passing the baton*).
 **Spiegazione:** Se non si usa il passaggio del testimone, un processo sbloccato compete col mutex rischiando che un terzo processo "rubi" la risorsa nel frattempo. Nel passaggio del testimone il processo sbloccato eredita direttamente la mutua esclusione.
 
 ```c
@@ -295,7 +312,14 @@ class wrongsem {
 
 ### Semaforo con priorità - PLP/PLV (2021-06-23)
 
-**Testo:** Usando semafori ordinari, implementare `PLP(prio)` e `PLV()` (semaforo a priorità). `PLV` deve sbloccare il processo in attesa con priorità massima.
+**Testo:** Usando semafori ordinari (*fair*, FIFO), implementare un servizio di semafori a priorità LIFO che fornisca le primitive:
+
+```c
+void PLP(int prio);
+void PLV();
+```
+
+`PLP` e `PLV` devono comportarsi rispettivamente come `P` e `V`. Quando `PLV` deve riattivare un processo, sceglie fra quelli in attesa quello con priorità massima. Se più processi in attesa hanno la priorità massima, sceglie quello in attesa da meno tempo.
 **Spiegazione:** È la classica implementazione di "code custom" viste all'inizio. Per garantire di sbloccare il processo corretto, a ogni `PLP` il processo alloca un semaforo privato che incapsula nella struttura dati di attesa assieme alla sua priorità.
 
 ```c
