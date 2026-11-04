@@ -560,7 +560,7 @@ void V() {
 }
 ```
 
-Per ottenere il semaforo ternario basta impostare `N = 1`.
+Per ottenere il semaforo ternario basta Sapere che si hanno $N$ produttori ed $M$ consumatori anziché un singolo produttore e un singolo consumatoreimpostare `N = 1`.
 
 ### Buffer illimitato LIFO (2018-07-17)
 **Testo:**
