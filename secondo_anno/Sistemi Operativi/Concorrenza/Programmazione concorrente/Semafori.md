@@ -304,7 +304,7 @@ int sumgo(void) {
 **Testo:**
 > *Quella che segue vorrebbe essere l'implementazione di un semaforo unfair inizializzato a zero ma è errata. Mostrare un caso nel quale il valore del semaforo (value) non venga correttamente mantenuto. Correggere il codice usando il passaggio del testimone (passing le baton).*
 
-**Spiegazione:** Se non si usa il passaggio del testimone, un processo sbloccato compete col mutex rischiando che un terzo processo "rubi" la risorsa nel frattempo. Nel passaggio del testimone il processo sbloccato eredita direttamente la mutua esclusione.
+**Spiegazione:** Se non si usa il passaggio del testimone, un processo sbloccato compete col mutex rischiando che un terzo processo rubi la risorsa nel frattempo. Nel passaggio del testimone il processo sbloccato eredita direttamente la mutua esclusione.
 
 ```c
 class wrongsem {
@@ -472,6 +472,129 @@ void V() {
 
 Le due simulazioni mostrano che, nel modello indicato, i semafori ennari e quelli ordinari hanno lo stesso potere espressivo.
 
+### Semaforo ternario (2018-01-22)
+**Testo:** Facendo uso di semafori ordinari implementare semafori ternari che possano assumere valori -1, 0, +1. L'invariante dei semafori ternari di questo esercizio è:
+
+> `nP - 1 <= nV + init <= nP + 1`
+
+> dove nP è il numero di operazioni P completate, nV il numero delle operazioni V completate e init è il valore iniziale del semaforo.
+
+**Spiegazione:** È un semaforo a limite simmetrico con `N = 1`. `P()` si blocca al limite inferiore e `V()` al limite superiore. Quando un'operazione opposta libera il limite, passa il mutex al processo sospeso.
+
+```c
+int value = init, waitingP = 0, waitingV = 0;
+semaphore mutex = 1, okP = 0, okV = 0;
+
+void P() {
+    mutex.P();
+    if (value == -1) {
+        waitingP++;
+        mutex.V();
+        okP.P();
+        waitingP--;
+    }
+    value--;
+    if (waitingV > 0)
+        okV.V();
+    else
+        mutex.V();
+}
+
+void V() {
+    mutex.P();
+    if (value == 1) {
+        waitingV++;
+        mutex.V();
+        okV.P();
+        waitingV--;
+    }
+    value++;
+    if (waitingP > 0)
+        okP.V();
+    else
+        mutex.V();
+}
+```
+
+### Semaforo a limite intero (2018-06-21)
+**Testo:** Facendo uso di semafori ordinari implementare semafori a limite intero N che possano assumere valori -N, -N+1, ..., 1, 0, 1, ..., N-1, N. L'invariante dei semafori a limite intero di questo esercizio è:
+
+> `nP - N <= nV + init <= nP + N`
+
+> dove nP è il numero di operazioni P completate, nV il numero delle operazioni V completate e init è il valore iniziale del semaforo.
+
+**Spiegazione:** Si generalizza il semaforo ternario sostituendo i limiti `-1` e `1` con `-N` e `N`. Una `P()` sospesa viene risvegliata da una `V()` che aumenta il valore; una `V()` sospesa viene risvegliata da una `P()` che lo diminuisce.
+
+```c
+int value = init, waitingP = 0, waitingV = 0;
+semaphore mutex = 1, okP = 0, okV = 0;
+
+void P() {
+    mutex.P();
+    if (value == -N) {
+        waitingP++;
+        mutex.V();
+        okP.P();
+        waitingP--;
+    }
+    value--;
+    if (waitingV > 0)
+        okV.V();
+    else
+        mutex.V();
+}
+
+void V() {
+    mutex.P();
+    if (value == N) {
+        waitingV++;
+        mutex.V();
+        okV.P();
+        waitingV--;
+    }
+    value++;
+    if (waitingP > 0)
+        okP.V();
+    else
+        mutex.V();
+}
+```
+
+Per ottenere il semaforo ternario basta impostare `N = 1`.
+
+### Buffer illimitato LIFO (2018-07-17)
+**Testo:**
+> Facendo uso di semafori, scrivere il codice di un servizio di buffer illimitato LIFO (con molteplici produttori e consumatori)
+
+```text
+producer: process[1,...,N]       consumer: process[1,...,M]
+    while True:                      while True:
+        value = produce()                value = lifobuf.pop()
+        lifobuf.push(value)              process(value)
+```
+
+**Spiegazione:** Il mutex protegge la pila e un semaforo contatore `items` registra quanti elementi sono disponibili. Ogni `pop()` consuma prima un permesso, così non può rimuovere un elemento da una pila vuota.
+
+```c
+Stack<T> values;
+semaphore mutex = 1, items = 0;
+
+void push(T value) {
+    mutex.P();
+    values.push(value);
+    mutex.V();
+    items.V();
+}
+
+T pop() {
+    items.P();
+    mutex.P();
+    T value = values.pop();
+    mutex.V();
+    return value;
+}
+```
+
 ## Pattern 3 – Traduzione Monitor ↔ Semafori (Passing the Baton)
 
 ### 7. Traduzione bohm -> bohs (2019-09-13)
@@ -503,12 +626,11 @@ monitor m:
 ```
 
 ```c
+semaphore mutex = 1, s = 0;
 int state = 0;
-int waiting[3] = {0, 0};
-semaphore mutex = 1;
-semaphore sems[3] = {0, 0};
+queue q<state, sem>;
 
-process bohs[i, i = 0, 1] {
+process bohs[i, i=0,1] {
     for (;;) {
         pre(i);
         print(i);
@@ -519,50 +641,25 @@ process bohs[i, i = 0, 1] {
 void pre(int n) {
     mutex.P();
     if (state != n) {
-        waiting[n]++;
-        mutex.V();
-        sems[n].P();
-        waiting[n]--;
-    }
+	    mutex.V();
+	    semaphore sem = 0;
+	    q.enqueue<n, sem>;
+	    sem.p();
+	}
+	// sezione critica
+	mutex.V();
 }
 
 void post(int n) {
+	mutex.P();
     state = 1 - state;
-    if (waiting[state] > 0)
-        sems[state].V();
-    else
-        mutex.V();
+    if (!q.isEmpty()){
+	    entry e = q.dequeue;
+	    e.sem.V();
+	}
+	else
+		mutex.V();
 }
 ```
 
 Scopo di questo esercizio è di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
-
-**Spiegazione:** La mutua esclusione implicita del monitor viene sostituita da `mutex.P()`. Quando un processo in `post()` modifica lo stato e trova un processo in attesa dello stato corrispondente in `waiting[state]`, esegue `sems[state].V()` **senza eseguire `mutex.V()`**, passando direttamente il testimone.
-
-```c
-int state = 0, waiting[2] = {0, 0};
-semaphore mutex = 1, sems[2] = {0, 0};
-
-void pre(int n) {
-    mutex.P();
-    if (state != n) {
-        waiting[n]++;
-        mutex.V();     // Libera il mutex affinché la post() possa entrare
-        sems[n].P();   // Attende la V() dal testimone
-        waiting[n]--;
-    }
-    // Chi esce da qui o ha bypassato l'if o ha ricevuto il testimone
-}
-
-void post(int n) {
-    // Si assume che il processo possieda già il mutex
-    state = 1 - state;
-    if (waiting[state] > 0)
-        sems[state].V(); // Passaggio del testimone diretto al successore
-    else
-        mutex.V();       // Libera il mutex solo se nessun processo era in attesa
-}
-```
-
-**Punti critici d'esame:**
-* In `post()`, non si invoca mai `mutex.V()` se si fa `sems[state].V()`, altrimenti si violerebbe la proprietà $\sum \text{sem}_i + \text{mutex} \le 1$.

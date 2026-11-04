@@ -177,6 +177,105 @@ Nello sviluppo standard di un monitor, quando si desidera servire i processi in 
 **Punti critici d'esame:**
 - Gestione dinamica delle code di condizione per scavalcare il FIFO imposto dal costrutto base del monitor.
 
+### Semaforo pesato fair (2019-01-15)
+**Testo:**
+> Un semaforo pesato è una struttura di sincronizzazione con due primitive P(w) e V(w) (oltre al costruttore di inizializzazione). I parametri delle operazioni P e V sono i pesi dell'operazione. L'invariante dei semafori pesati richiede che la somma dei pesi delle operazioni P completate sia sempre inferiore o uguale alla somma dei pesi delle operazioni V completate più il valore di inizializzazione. Scrivere il monitor wsem in grado di implementare un semaforo pesato fair: i processi che si bloccano a causa di una P che invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi (FIFO).
+
+**Spiegazione:** Ogni `P(w)` inserisce una richiesta in coda. Può procedere solo se è in testa e il valore disponibile è sufficiente; così una richiesta più leggera non scavalca una richiesta precedente più pesante. Dopo un prelievo, si controlla se la richiesta successiva è diventata soddisfacibile.
+
+```c
+typedef struct {
+    int weight;
+    condition ready;
+} Request;
+
+int value = init;
+Queue<Request *> q;
+
+void P(int w) {
+    Request req = {w};
+    q.enqueue(&req);
+
+    while (q.front() != &req || value < w)
+        req.ready.wait();
+
+    q.dequeue();
+    value -= w;
+    if (!q.empty() && value >= q.front()->weight)
+        q.front()->ready.signal();
+}
+
+void V(int w) {
+    value += w;
+    if (!q.empty() && value >= q.front()->weight)
+        q.front()->ready.signal();
+}
+```
+
+### Semaforo con timeout (2020-01-15)
+**Testo:** Il monitor "semaforo con timeout" `semtimeout` deve fornire tre procedure entry:
+
+```c
+void V(void)
+boolean P(unsigned int timeout)
+void tick(void)
+```
+
+> Vale l'invariante dei semafori generali. La funzione tick viene richiamata ad ogni millisecondo. Un processo messo in attesa a causa di una P attende al massimo il numero di millisecondi indicato nel parametro. Se un processo viene riattivato per timeout la P ritorna valore vero, altrimenti falso. Le operazioni V devono riattivare i processi in attesa in ordine FIFO. Scrivere semtimeout.
+
+**Spiegazione:** Ogni `P()` sospesa crea una richiesta con timeout residuo e condition privata. `V()` rimuove la prima richiesta dalla coda; `tick()` decrementa i timeout e rimuove quelle scadute. Il monitor serializza `V()` e `tick()`, quindi una richiesta viene completata da una sola delle due operazioni.
+
+```c
+typedef struct {
+    unsigned int remaining;
+    bool done = false;
+    bool timedOut = false;
+    condition wake;
+} Request;
+
+int value = init;
+Queue<Request *> waiters;
+
+bool P(unsigned int timeout) {
+    if (value > 0) {
+        value--;
+        return false;
+    }
+    if (timeout == 0)
+        return true;
+
+    Request req = {timeout};
+    waiters.enqueue(&req);
+    while (!req.done)
+        req.wake.wait();
+    return req.timedOut;
+}
+
+void V() {
+    if (waiters.empty()) {
+        value++;
+    } else {
+        Request *req = waiters.dequeue();
+        req->done = true;
+        req->wake.signal();
+    }
+}
+
+void tick() {
+    for (int i = 0; i < waiters.size();) {
+        Request *req = waiters[i];
+        if (--req->remaining == 0) {
+            req->done = true;
+            req->timedOut = true;
+            waiters.remove(i);
+            req->wake.signal();
+        } else {
+            i++;
+        }
+    }
+}
+```
+
 ## Pattern 2 – Buffer limitato / illimitato
 
 ### Buffer ad accoppiamento (2019-07-15)
@@ -351,6 +450,220 @@ monitor Storage {
             q.peek()->c.signal();
         }
     }
+}
+```
+
+### Struttura riempisvuota (2018-05-28)
+**Testo:** La struttura di sincronizzazione `riempisvuota` ha le seguenti caratteristiche:
+
+> -) entrano MAX processi, e fino a che non è piena nessun processo può uscire
+> -) i processi devono uscire in ordine inverso rispetto all'ordine di arrivo.
+>
+> Quando un processo vuole usare la struttura `riempisvuota` chiama la seguente funzione:
+
+```text
+def riempisvuotasynch():
+    riempisvuota.entra(getpid())
+    riempisvuota.esci(getpid())
+```
+
+> Scrivere il monitor `riempisvuota`.
+
+**Spiegazione:** Il monitor raccoglie un gruppo di `MAX` processi e non restituisce da `entra` finché il gruppo non è completo. Poi una pila impone l'ordine LIFO in uscita. Le condition `turn[pid]` permettono di risvegliare proprio il processo che si trova in cima alla pila.
+
+```c
+#define MAX 10
+int count = 0;
+bool draining = false;
+Stack<pid_t> stack;
+condition full, room;
+Map<pid_t, condition> turn;
+
+void entra(pid_t pid) {
+    while (draining || count == MAX)
+        room.wait();
+
+    stack.push(pid);
+    count++;
+    if (count == MAX) {
+        draining = true;
+        full.signal();
+    } else {
+        full.wait();
+        full.signal();
+    }
+}
+
+void esci(pid_t pid) {
+    while (!draining || stack.top() != pid)
+        turn[pid].wait();
+
+    stack.pop();
+    count--;
+    if (count == 0) {
+        draining = false;
+        room.signal();
+    } else {
+        turn[stack.top()].signal();
+    }
+}
+```
+
+### Delirium, spillatura di birra (2018-07-17)
+**Testo:**
+> A Bruxelles c'è un locale chiamato Delirium Café. Alla vigilia del FOSDEM tutti gli anni gli sviluppatori europei di software libero si ritrovano a bere birra (il locale è nel guinness dei primati con più di duemila tipi di birra). Il prossimo appuntamento è fissato per il 1 febbraio 2019 ore 20. Numerosi sono i tipi di birra alla spina. I baristi (tanti) prendono gli ordini (es. mezza pinta, 1 o 2 pinte) e riempiono i bicchieri. Quando un fusto è vuoto avvertono i magazzinieri che prendono un nuovo fusto che contiene più di cento pinte e lo sostituiscono, a questo punto il barista può completare il riempimento del bicchiere.
+>
+> La vita di un barista del Delirium è:
+
+```text
+while True:
+    (type, quantity) = get_order()
+    delirium.pour(type, quantity)
+```
+
+> La vita di un Magazziniere è:
+
+```text
+while True:
+    type = delirium.isempty()
+    capacity = change_keg(type)
+    delirium.loaded(type, capacity)
+```
+
+> Attenzione: se il fusto (keg) è quasi vuoto il barista dovrà riempire parzialmente il bicchiere, occorrerà attivare il magazziniere che cambierà il fusto e poi il barista riempirà il bicchiere fino alla quantità richiesta dal cliente. Mentre un barista sta attendendo il cambiamento di un fusto altri baristi potrebbero ricevere ordini per lo stesso tipo di birra: gestire opportunamente questo caso. Scrivere il monitor Delirium.
+
+**Spiegazione:** Ogni tipo di birra ha una scorta e al massimo una richiesta di sostituzione pendente. Se la quantità richiesta supera la scorta disponibile, il barista consuma ciò che resta, richiede il cambio del fusto e aspetta il caricamento prima di completare l'ordine. La coda dei cambi mantiene ordinati i magazzinieri.
+
+```c
+typedef int Beer;
+int stock[BEER_TYPES];
+bool changing[BEER_TYPES] = {false};
+int waiting[BEER_TYPES] = {0};
+Queue<Beer> changeQueue;
+condition kegReady[BEER_TYPES], changeAvailable;
+
+void requestChange(Beer type) {
+    if (!changing[type]) {
+        changing[type] = true;
+        changeQueue.enqueue(type);
+        changeAvailable.signal();
+    }
+}
+
+void pour(Beer type, int quantity) {
+    while (quantity > 0) {
+        if (stock[type] == 0) {
+            requestChange(type);
+            waiting[type]++;
+            kegReady[type].wait();
+            waiting[type]--;
+            continue;
+        }
+
+        int amount = min(stock[type], quantity);
+        stock[type] -= amount;
+        quantity -= amount;
+        if (stock[type] == 0)
+            requestChange(type);
+        else if (waiting[type] > 0)
+            kegReady[type].signal();
+    }
+}
+
+Beer isempty() {
+    while (changeQueue.empty())
+        changeAvailable.wait();
+    Beer type = changeQueue.dequeue();
+    if (!changeQueue.empty())
+        changeAvailable.signal();
+    return type;
+}
+
+void loaded(Beer type, int capacity) {
+    stock[type] = capacity;
+    changing[type] = false;
+    if (waiting[type] > 0)
+        kegReady[type].signal();
+}
+```
+
+### Smistamento bagagli (2018-09-19)
+**Testo:**
+> Scrivere il monitor di controllo per lo smistamento delle valigie all'aeroporto di Bologna. Un carrello viaggia su un binario circolare. Il carrello si ferma ad una postazione dove vengono caricate le valigie e quindi in corrispondenza a più postazioni dove vengono scaricate le valigie. Esiste una postazione corrispondente ad ogni aeroporto di destinazione.
+>
+> Alla postazione di caricamento un addetto scansiona dal codice a barre l'aeroporto di destinazione e il nome del proprietario della valigia.
+>
+> Il codice dei processi coinvolti nel problema è il seguente:
+
+```text
+int airport_codes = [BLQ, CDG, BRX, LGW, FCO, ....]
+
+## l'elemento 0, BLQ (codice di Bologna) corrisponde alla stazione di caricamento
+cart: process
+    while True:
+        for code in airport_codes:
+            dispatch.cartat(code)  # il carrello è alla postazione code
+
+loadingstation: process
+    while True:
+        dstcode, owner = read_barcode()
+        dispatch.load(dstcode, owner)  # carica la valigia del viaggiatore owner diretto a dstcode
+
+station, for dstcode in airport_codes[1:]: process
+    while True:
+        owner = dispatch.unload(dstcode)  # scarica dal carrello la valigia dell'utente owner
+        process_luggage(owner, dstcode)
+```
+
+> Condizioni da rispettare: il carrello trasporta MAX valigie, alla stazione di caricamento il carrello si ferma fino al riempimento completo del carrello, alle altre stazioni deve sostare fino a quando tutte le valigie per la destinazione sono state scaricate.
+
+**Spiegazione:** Il monitor conserva le valigie caricate e un conteggio per destinazione. Il carrello aspetta che sia pieno a Bologna e che tutte le valigie per la fermata corrente siano state scaricate prima di ripartire.
+
+```c
+typedef struct { Airport dest; Owner owner; } Bag;
+Queue<Bag> bags;
+int byDestination[AIRPORTS] = {0};
+Airport stop;
+bool atStop = false;
+condition loaders, cartFull, unloaders[AIRPORTS], stopEmpty;
+
+void cartat(Airport code) {
+    stop = code;
+    atStop = true;
+    if (code == BLQ) {
+        loaders.signal();
+        while (bags.size() < MAX)
+            cartFull.wait();
+    } else {
+        unloaders[code].signal();
+        while (byDestination[code] > 0)
+            stopEmpty.wait();
+    }
+    atStop = false;
+}
+
+void load(Airport dest, Owner owner) {
+    while (!atStop || stop != BLQ || bags.size() == MAX)
+        loaders.wait();
+    bags.enqueue({dest, owner});
+    byDestination[dest]++;
+    if (bags.size() == MAX)
+        cartFull.signal();
+    else
+        loaders.signal();
+}
+
+Owner unload(Airport dest) {
+    while (!atStop || stop != dest || byDestination[dest] == 0)
+        unloaders[dest].wait();
+
+    Bag bag = bags.extractFirstMatching(dest);
+    byDestination[dest]--;
+    if (byDestination[dest] == 0)
+        stopEmpty.signal();
+    else
+        unloaders[dest].signal();
+    return bag.owner;
 }
 ```
 
@@ -568,6 +881,482 @@ void at_least(int n) {
 }
 ```
 
+### Partita a rubabandiera (2017-05-29)
+**Testo:**
+> Un professore di Sistemi Operativi organizza una partita a rubabandiera ai giardini margherita come evento di fine corso. Partecipano alla gara due squadre da MAX studenti ognuna (gli studenti sono numerati da 0 a MAX-1, le squadre si chiamano A e B). Il professore può chiamare 1 studente (rubabandiera classico), 2 studenti (uno sulle spalle dell'altro), 3 studenti (seggiolino) o quattro studenti (aeroplano).
+>
+> Il processo professore è il seguente:
+
+```text
+A=0
+B=1
+process prof:
+    rb.nuovapartita()
+    while True:
+        punteggio = rb.chiama(listarandom(MAX))  # genera una lista di 1, 2, 3 o 4 elementi
+        print(punteggio[A], ":", punteggio[B])
+        if max(punteggio) == 10:
+            break
+```
+
+> I processi studente/studentessa sono rappresentati dal seguente codice
+
+```text
+process studente(squadra, numero):
+    while True:
+        if rb.pronto(squadra, numero):
+            break
+        rb.allabandiera(squara, numero)
+```
+
+> Regole (del modello): il prof inizia la partita con `nuovapartita` ponendo il risultato iniziale sullo 0 a 0. Durante la partita pensa la lista dei numeri ma sblocca gli studenti solo se tutti sono in `pronto`, altrimenti aspetta. Vince un punto la squadra che per prima arriva alla bandiera (tutti i componenti chiamati dal prof sono `allabandiera`). La procedure entry `chiama` restituisce il punteggio attuale. La procedure entry `pronto` restituisce 0 normalmente, un valore diverso da zero indica il termine della partita.
+
+**Spiegazione:** Il monitor conserva i partecipanti del turno, registra quando ciascuno è pronto e attende che siano pronti tutti quelli selezionati. `allabandiera` conta gli arrivi per squadra; il primo gruppo completo assegna il punto. I partecipanti attendono la chiusura del turno prima di tornare a `pronto`.
+
+```c
+typedef struct {
+    bool ready, released, atFlag;
+    condition turn, roundDone;
+} Student;
+
+Student students[2][MAX];
+int score[2] = {0, 0};
+List<StudentRef> selected;
+int readyCount = 0, exitedCount = 0, winner = -1;
+bool roundFinished = false, gameOver = false;
+condition allReady, roundWon, allExited;
+
+void nuovapartita() {
+    score[0] = score[1] = 0;
+    gameOver = false;
+}
+
+bool pronto(int team, int id) {
+    Student &s = students[team][id];
+    if (gameOver)
+        return true;
+
+    if (!s.ready) {
+        s.ready = true;
+        if (selected.contains({team, id}) && ++readyCount == selected.size())
+            allReady.signal();
+    }
+
+    while (!gameOver &&
+           (!selected.contains({team, id}) || !s.released))
+        s.turn.wait();
+    return gameOver;
+}
+
+Score chiama(List<StudentRef> group) {
+    selected = group;
+    readyCount = count_if(group, ref -> students[ref.team][ref.id].ready);
+    exitedCount = 0;
+    winner = -1;
+    roundFinished = false;
+    for (StudentRef ref : selected)
+        students[ref.team][ref.id].atFlag = false;
+
+    while (readyCount < selected.size())
+        allReady.wait();
+
+    for (StudentRef ref : selected) {
+        students[ref.team][ref.id].released = true;
+        students[ref.team][ref.id].turn.signal();
+    }
+
+    while (winner == -1)
+        roundWon.wait();
+    score[winner]++;
+    roundFinished = true;
+    for (StudentRef ref : selected)
+        students[ref.team][ref.id].roundDone.signal();
+    while (exitedCount < selected.size())
+        allExited.wait();
+
+    if (score[winner] == 10) {
+        gameOver = true;
+        for (int t = 0; t < 2; t++)
+            for (int i = 0; i < MAX; i++)
+                students[t][i].turn.signal();
+    }
+    return score;
+}
+
+void allabandiera(int team, int id) {
+    students[team][id].atFlag = true;
+    if (winner == -1 &&
+        all_of(selected, ref ->
+            ref.team != team || students[ref.team][ref.id].atFlag)) {
+        winner = team;
+        roundWon.signal();
+    }
+
+    while (!roundFinished)
+        students[team][id].roundDone.wait();
+    students[team][id].ready = false;
+    students[team][id].released = false;
+    students[team][id].atFlag = false;
+    if (++exitedCount == selected.size())
+        allExited.signal();
+}
+```
+
+### Gara di lancio del giavellotto (2017-06-19)
+**Testo:**
+> Una gara di lancio del giavellotto prevede che tutti gli atleti in gara facciano tre tiri. Lancia un atleta alla volta seguendo l'ordine numerico.
+
+```text
+Atleta: process i=0..NATLETI-1:
+    while giav.pronto(i)
+        //lancia
+        giav.lanciato(i);
+
+Giudice: process
+    while (i=giav.lanciofatto()) >= 0:
+        m = misuralancio()
+        giav.registraechiama(i, m)
+        v = giav.classifica()
+```
+
+> Il giudice di volta in volta attende in "lanciofatto" fino a quando il giocatore corrente non ha lanciato, misura la distanza del lancio e la registra, solo a quel punto il prossimo giocatore puo' lanciare. Scrivere il monitor giav.
+
+**Spiegazione:** `current` e `round` identificano l'unico lancio autorizzato. L'atleta segnala il lancio e resta sospeso finché il giudice non registra la misura e avanza il turno.
+
+```c
+int current = 0;
+bool thrown = false, finished = false;
+int throws[NATLETI] = {0};
+float results[NATLETI][3];
+condition athleteTurn[NATLETI], judge;
+
+bool pronto(int i) {
+    while (!finished && current != i && throws[i] < 3)
+        athleteTurn[i].wait();
+    return !finished && throws[i] < 3;
+}
+
+void lanciato(int i) {
+    int myThrow = throws[i];
+    thrown = true;
+    judge.signal();
+    while (!finished && throws[i] == myThrow)
+        athleteTurn[i].wait();
+}
+
+int lanciofatto() {
+    while (!thrown && !finished)
+        judge.wait();
+    return finished ? -1 : current;
+}
+
+void registraechiama(int i, float distance) {
+    results[i][throws[i]] = distance;
+    throws[i]++;
+    thrown = false;
+    if (throws[i] == 3) {
+        current++;
+    }
+    if (current == NATLETI) {
+        finished = true;
+        judge.signal();
+    } else {
+        athleteTurn[current].signal();
+    }
+    athleteTurn[i].signal();
+}
+
+Ranking classifica() {
+    return sortByBestDistanceDescending(results);
+}
+```
+
+`classifica()` restituisce la graduatoria calcolata sui risultati registrati.
+
+### Conferenza con oratori chiamati in sequenza (2017-07-17)
+**Testo:**
+> In una conferenza il coordinatore decide l'ordine degli oratori e li chiama uno ad uno per poter fare il proprio intervento. Se l'oratore arriva in ritardo (non sta attendendo al momento della chiamata) perde il diritto di poter parlare.
+
+```text
+Coordinatore: process
+    while True:
+        chiamato = next();  //next è la funzione che restituisce il nome del prossimo oratore
+        print("chiamo ora a parlare ",chiamato);
+        if (conf.chiama(chiamato))
+            print("ringrazio ", chiamato, " per la relazione");
+        else
+            print("mi dispiace che ", chiamato, " non sia presente");
+
+Oratore[nome]: for nome in set_of_speakers
+    if conf.arrivato(nome):
+        //presentazione
+        conf.finepresentazione(nome)
+```
+
+> Scrivere il monitor conf. La funzione chiama aspetta che il relatore chiamato abbia completato l'intervento, se presente, e restituisce vero altrimenti restituisce falso. La funzione arrivato segnala la presenza e pone il relatore in attesa del proprio turno. Se il relatore è già stato chiamato ed era assente restituisce falso.
+
+**Spiegazione:** Per ogni oratore si distingue lo stato non ancora arrivato, presente, chiamato, assente o intervenuto. La condition personale evita che la chiamata risvegli un oratore diverso.
+
+```c
+enum State { NOT_ARRIVED, PRESENT, CALLED, ABSENT, DONE };
+struct Speaker {
+    State state = NOT_ARRIVED;
+    condition turn, finished;
+}
+Map<Name, Speaker> speakers;
+
+bool arrivato(Name name) {
+    Speaker &s = speakers[name];
+    if (s.state == ABSENT)
+        return false;
+    if (s.state == NOT_ARRIVED)
+        s.state = PRESENT;
+    while (s.state == PRESENT)
+        s.turn.wait();
+    return s.state == CALLED;
+}
+
+bool chiama(Name name) {
+    Speaker &s = speakers[name];
+    if (s.state != PRESENT) {
+        s.state = ABSENT;
+        return false;
+    }
+    s.state = CALLED;
+    s.turn.signal();
+    while (s.state != DONE)
+        s.finished.wait();
+    return true;
+}
+
+void finepresentazione(Name name) {
+    speakers[name].state = DONE;
+    speakers[name].finished.signal();
+}
+```
+
+### Ponte mobile per auto e imbarcazioni (2018-01-22, 2018-02-12)
+**Testo del 22 gennaio 2018:**
+> L'incrocio fra una strada e un canale è regolato da un ponte mobile come quello illustrato dall'apposito segnale.
+>
+> Ovviamente le auto possono attraversare il ponte solo se è abbassato e si può alzare il ponte se non ci sono auto che lo stanno attraversando. Il ponte deve essere alzato per far passare le imbarcazioni.
+>
+> Il canale in corrispondenza del ponte ha una larghezza che consente il passaggio di una imbarcazione alla volta (indipendentemente dalla direzione di provenienza) e le imbarcazioni in attesa di attraversare il ponte non possono superarsi a vicenda (l'ordine di accesso al canale sotto al ponte è FIFO).
+>
+> Le auto per attraversare il ponte usano il seguente protocollo:
+
+```text
+bridge.car_enter(direction)
+... attraversa il ponte
+bridge.car_exit(direction)
+```
+
+> Le imbarcazioni usano il protocollo:
+
+```text
+bridge.boat_enter(direction)
+... passa sotto al ponte
+bridge.boat_exit(direction)
+```
+
+> dove direction vale 0 o 1 per riconoscere le due diverse direzioni delle auto o delle imbarcazioni. Occorre scrivere la soluzione in modo da evitare casi di starvation.
+
+**Testo del 12 febbraio 2018:**
+> L'incrocio fra una strada e un canale è regolato da un ponte mobile come quello illustrato dall'apposito segnale.
+>
+> Ovviamente le auto possono attraversare il ponte solo se è abbassato e si può alzare il ponte se non ci sono auto che lo stanno attraversando. Il ponte deve essere alzato per far passare le imbarcazioni.
+>
+> Il canale in corrispondenza del ponte ha la larghezza che consente il passaggio contemporaneo di due imbarcazioni, una per ogni senso di percorrenza, il ponte ha la portata massima di MAXCAR autoveicoli.
+>
+> Le auto per attraversare il ponte usano il seguente protocollo:
+
+```text
+bridge.car_enter(direction)
+... attraversa il ponte
+bridge.car_exit(direction)
+```
+
+> Le imbarcazioni usano il protocollo:
+
+```text
+bridge.boat_enter(direction)
+... passa sotto al ponte
+bridge.boat_exit(direction)
+```
+
+> dove direction vale 0 o 1 per riconoscere le due diverse direzioni delle auto o delle imbarcazioni. Occorre scrivere la soluzione in modo da evitare casi di starvation.
+
+**Spiegazione:** Una coda FIFO contiene richieste con condition private. Quando il ponte è libero, si avvia un gruppo compatibile dalla testa della coda: auto nella stessa direzione fino a `MAXCAR`, oppure imbarcazioni fino a `MAXBOATS` senza duplicare la direzione. Non si aggiungono nuovi richiedenti davanti a una richiesta già accodata, così le fasi non possono essere prolungate indefinitamente. Per la prima traccia si usa `MAXBOATS = 1`, per la seconda `MAXBOATS = 2`.
+
+```c
+enum Kind { CAR, BOAT };
+typedef struct {
+    Kind kind;
+    int direction;
+    bool granted = false;
+    condition ready;
+} Request;
+
+Queue<Request *> q;
+int maxCars = MAXCAR, maxBoats = MAXBOATS;
+int active = 0, carDirection = -1;
+Kind mode;
+bool boatDirection[2] = {false, false};
+
+bool compatible(Request *r) {
+    if (r->kind != mode)
+        return false;
+    if (mode == CAR)
+        return active < maxCars && r->direction == carDirection;
+    return active < maxBoats && !boatDirection[r->direction];
+}
+
+void admit(Request *r) {
+    r->granted = true;
+    active++;
+    if (mode == BOAT)
+        boatDirection[r->direction] = true;
+    r->ready.signal();
+}
+
+void grantBatch() {
+    if (active > 0 || q.empty())
+        return;
+
+    Request *first = q.dequeue();
+    mode = first->kind;
+    carDirection = first->direction;
+    boatDirection[0] = boatDirection[1] = false;
+    admit(first);
+
+    while (!q.empty() && compatible(q.front()))
+        admit(q.dequeue());
+}
+
+void enter(Kind kind, int direction) {
+    Request req = {kind, direction};
+    q.enqueue(&req);
+    if (active == 0)
+        grantBatch();
+    else if (q.size() == 1 && compatible(&req))
+        admit(q.dequeue());
+
+    while (!req.granted)
+        req.ready.wait();
+}
+
+void exit(Kind kind, int direction) {
+    active--;
+    if (active == 0) {
+        carDirection = -1;
+        boatDirection[0] = boatDirection[1] = false;
+        grantBatch();
+    } else if (!q.empty() && compatible(q.front())) {
+        admit(q.dequeue());
+    }
+}
+
+void car_enter(int direction)  { enter(CAR, direction); }
+void car_exit(int direction)   { exit(CAR, direction); }
+void boat_enter(int direction) { enter(BOAT, direction); }
+void boat_exit(int direction)  { exit(BOAT, direction); }
+```
+
+### Traghetto con rampa singola (2018-06-21)
+**Testo:**
+> Per raggiungere un'isola con l'autovettura occorre un traghetto. Il traghetto di questo esercizio ha una sola rampa sulla quale può transitare una automobile alla volta.
+>
+> Il traghetto può imbarcare al massimo MAX automobili. Il traghetto parte solo quando è completamente carico. Occorre disimbarcare tutte le auto prima di imbarcare quelle che desiderano fare la traversata in senso contrario. Le auto possono essere sbarcate in qualsiasi ordine purché una sola alla volta passi sulla rampa.
+>
+> Il processo traghetto è il seguente:
+
+```text
+traghetto: process:
+    while True:
+        tmon.al_porto(TERRAFERMA)
+        ... naviga
+        tmon.al_porto(ISOLA)
+        ... naviga
+```
+
+> Mentre le auto per usare il traghetto chiamano uno dei due segmenti di codice:
+
+```text
+tmon.imbarca(TERRAFERMA)         tmon.imbarca(ISOLA)
+/* sulla rampa */                /* sulla rampa */
+tmon.imbarcato(TERRAFERMA)       tmon.imbarcato(ISOLA)
+/* sulla nave */                 /* sulla nave */
+tmon.sbarca(ISOLA)               tmon.sbarca(TERRAFERMA)
+/* sulla rampa */                /* sulla rampa */
+tmon.sbarcato(ISOLA)             tmon.sbarcato(TERRAFERMA)
+```
+
+> Scrivere il monitor tmon.
+
+**Spiegazione:** Il monitor distingue la fase di sbarco da quella d'imbarco. La rampa è protetta da un flag; l'ultima auto che sbarca abilita l'imbarco, mentre l'ultima auto che sale risveglia il traghetto.
+
+```c
+enum Port { TERRAFERMA, ISOLA };
+enum Phase { UNLOADING, BOARDING };
+Port port;
+Phase phase;
+bool atPort = false, rampFree = true;
+int aboard = 0;
+condition board[2], disembark[2], ferry;
+
+void al_porto(Port p) {
+    port = p;
+    atPort = true;
+    phase = aboard == 0 ? BOARDING : UNLOADING;
+    if (phase == UNLOADING) {
+        disembark[p].signal();
+        while (aboard > 0)
+            ferry.wait();
+        phase = BOARDING;
+        board[p].signal();
+    } else {
+        board[p].signal();
+    }
+    while (aboard < MAX)
+        ferry.wait();
+    atPort = false;
+}
+
+void imbarca(Port p) {
+    while (!atPort || port != p || phase != BOARDING ||
+           !rampFree || aboard == MAX)
+        board[p].wait();
+    rampFree = false;
+}
+
+void imbarcato(Port p) {
+    aboard++;
+    rampFree = true;
+    if (aboard == MAX)
+        ferry.signal();
+    else
+        board[p].signal();
+}
+
+void sbarca(Port p) {
+    while (!atPort || port != p || phase != UNLOADING || !rampFree)
+        disembark[p].wait();
+    rampFree = false;
+}
+
+void sbarcato(Port p) {
+    aboard--;
+    rampFree = true;
+    if (aboard == 0) {
+        phase = BOARDING;
+        ferry.signal();
+        board[p].signal();
+    } else {
+        disembark[p].signal();
+    }
+}
+```
+
 ## Pattern 5 – Alternanza e scheduling
 
 ### Red-Black alternato (2023-02-15)
@@ -641,8 +1430,47 @@ void cercolavoro(char *nome, char *skill);
 char *assumo(char *skill);
 ```
 
-Quando un processo chiama `cercolavoro`, indica il nome e la capacità (`skill`) dell'aspirante lavoratore e resta bloccato nel monitor in attesa di una richiesta di lavoro finché non viene assunto. Un datore di lavoro chiama `assumo` specificando la capacità richiesta. Se è in attesa almeno un aspirante con quella capacità, il datore riceve il nome del nuovo dipendente ed entrambi i processi escono dal monitor. Se non ci sono richieste compatibili, il datore si blocca in attesa di un lavoratore con la capacità cercata. Quando arriva un lavoratore che soddisfa la richiesta, si sbloccano sia il lavoratore sia il datore. `assumo` restituisce in ogni caso il nome del dipendente da assumere.
-**Spiegazione:** Array/Map di strutture condivise (hash in C). Se il datore non trova il lavoratore adatto fa `wait` nella condition della skill specifica, viceversa fa il lavoratore.
+`cercolavoro` riceve il nome e la capacità (`skill`) dell'aspirante, che resta bloccato finché non viene assunto. Il datore di lavoro chiama `assumo` indicando la capacità richiesta. Se esiste un aspirante con quella capacità, il datore ne riceve il nome e entrambi escono dal monitor; altrimenti il datore resta in attesa. Quando arriva un lavoratore compatibile, si sbloccano entrambi.
+
+**Spiegazione:** Si mantiene una coda di aspiranti per ogni capacità. Per ciascuna capacità, due contatori registrano gli aspiranti e i datori in attesa. Chi arriva per primo si sospende sulla condition associata alla capacità; chi arriva dopo lo risveglia. Le chiamate di `assumo` prelevano i nomi dalla coda, mantenendo l'ordine degli aspiranti con la stessa capacità.
+
+```c
+struct SkillEntry {
+    Queue<char *> candidates;
+    int waitingWorkers = 0;
+    int waitingEmployers = 0;
+    condition matched;
+}
+
+Map<String, SkillEntry> skills;
+
+procedure entry void cercolavoro(char *nome, char *skill) {
+    SkillEntry &entry = skills.getOrCreate(skill);
+    entry.candidates.enqueue(nome);
+
+    if (entry.waitingEmployers == 0) {
+        entry.waitingWorkers++;
+        entry.matched.wait();
+        entry.waitingWorkers--;
+    } else {
+        entry.matched.signal();
+    }
+}
+
+procedure entry char *assumo(char *skill) {
+    SkillEntry &entry = skills.getOrCreate(skill);
+
+    if (entry.waitingWorkers == 0) {
+        entry.waitingEmployers++;
+        entry.matched.wait();
+        entry.waitingEmployers--;
+    } else {
+        entry.matched.signal();
+    }
+
+    return entry.candidates.dequeue();
+}
+```
 
 ## Pattern 6 – Conversione monitor ↔ semafori
 
