@@ -477,13 +477,65 @@ Le due simulazioni mostrano che, nel modello indicato, i semafori ennari e quell
 ### 7. Traduzione bohm -> bohs (2019-09-13)
 
 **Testo:**
-> `process bohm[i, i=0,1] { for (;;) { m.pre(i); print(i); m.post(i);`
-> `monitor m: condition ok[2]; state = 0;`
-> `procedure entry pre(int n) { if (state != n) ok[n].wait();`
-> `procedure entry post(int n) { state = 1 - state; ok[state].signal() ..........`
-> `process bohs[i, i=0,1] { for (;;) { pre(i); print(i); post(i);`
-> `void pre(int n) { ........ void post(int n) { ........`
-> Scopo di questo esercizio è di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
+```c
+process bohm[i, i=0,1] {
+    for (;;) {
+        m.pre(i);
+        print(i);
+        m.post(i);
+    }
+}
+
+monitor m:
+    condition ok[2];
+    state = 0;
+
+    procedure entry pre(int n) {
+        if (state != n)
+            ok[n].wait();
+    }
+
+    procedure entry post(int n) {
+        state = 1 - state;
+        ok[state].signal();
+        ...
+    }
+```
+
+```c
+int state = 0;
+int waiting[3] = {0, 0};
+semaphore mutex = 1;
+semaphore sems[3] = {0, 0};
+
+process bohs[i, i = 0, 1] {
+    for (;;) {
+        pre(i);
+        print(i);
+        post(i);
+    }
+}
+
+void pre(int n) {
+    mutex.P();
+    if (state != n) {
+        waiting[n]++;
+        mutex.V();
+        sems[n].P();
+        waiting[n]--;
+    }
+}
+
+void post(int n) {
+    state = 1 - state;
+    if (waiting[state] > 0)
+        sems[state].V();
+    else
+        mutex.V();
+}
+```
+
+Scopo di questo esercizio è di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
 
 **Spiegazione:** La mutua esclusione implicita del monitor viene sostituita da `mutex.P()`. Quando un processo in `post()` modifica lo stato e trova un processo in attesa dello stato corrispondente in `waiting[state]`, esegue `sems[state].V()` **senza eseguire `mutex.V()`**, passando direttamente il testimone.
 
