@@ -94,6 +94,26 @@ flowchart TD
 | **Semaforo** | `P()` (decrementa o blocca se $\le 0$) | `V()` (incrementa o sblocca) | **Ha memoria**: una `V()` incrementa il contatore anche senza processi in attesa |
 | **Monitor (condition variable)** | `wait()` (rilascia il monitor e sospende in coda) | `signal()` (risveglia subito il primo FIFO) | **Non ha memoria**: una `signal()` senza processi sospesi va persa |
 
+## Cosa cambia passando dai semafori ai monitor
+
+### Il passaggio del testimone con Signal-Urgent
+
+Nel modello **Signal-Urgent** usato in questi appunti, il trasferimento della mutua esclusione è gestito dal monitor. Quando un processo chiama `signal()` e c'è un processo in attesa, il segnalante si sospende nello *urgent stack* e il processo risvegliato entra subito nel monitor. Non serve quindi rilasciare manualmente un mutex prima della segnalazione, come si fa nelle implementazioni a semafori.
+
+Con **Signal-and-Continue**, invece, il segnalante continua a eseguire nel monitor e il processo risvegliato dovrà riacquisirlo in seguito. Nel frattempo la condizione potrebbe non essere più vera: per questo si controlla la condizione in un ciclo `while`, anziché assumere che sia ancora soddisfatta dopo `wait()`.
+
+### Stato esplicito e segnali senza memoria
+
+Una variabile di condizione non accumula notifiche. Se `signal()` viene chiamata quando nessun processo è in attesa, il segnale non produce effetti. Per ricordare la disponibilità di risorse o lo stato di una struttura dati, il monitor deve quindi mantenere variabili di stato, per esempio un contatore degli elementi disponibili. La procedura controlla tale stato e chiama `wait()` solo quando la condizione richiesta non è soddisfatta.
+
+### Mutua esclusione e inizializzazione
+
+Il monitor garantisce automaticamente la mutua esclusione all'ingresso delle sue procedure: non occorre acquisire e rilasciare esplicitamente un `mutex` come nelle soluzioni con semafori. Le variabili di stato e le variabili di condizione sono dati interni del monitor. I valori iniziali, compresi quelli dipendenti da parametri come la capacità di un buffer, vengono impostati durante la sua inizializzazione o nel costruttore previsto dal modello.
+
+### Code di attesa e priorità
+
+Una variabile di condizione condivisa risveglia un processo secondo la politica prevista dal modello, spesso in FIFO; non permette da sola di scegliere un'attesa arbitraria. Per applicare priorità o selezionare un processo specifico si può associare una condition a ogni richiesta, oppure conservare le richieste in una struttura dati che includa la relativa condition. Il monitor seleziona la richiesta desiderata e chiama `signal()` sulla condition associata.
+
 ## Punti chiave per l'esame
 - Il monitor garantisce mutua esclusione e sincronizzazione mediante `wait`/`signal`.
 - Le variabili locali sono accessibili solo all'interno del monitor.
