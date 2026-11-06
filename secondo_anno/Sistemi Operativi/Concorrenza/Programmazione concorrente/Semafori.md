@@ -39,7 +39,7 @@ $$
 
 # Implementazione pratica
 
-## Semaforo che conta eventi (init = 0)
+## Semaforo che conta eventi: init = 0
 
 Quando il semaforo è inizializzato a $0$ viene usato per la sincronizzazione su un evento. Il valore indica quanti eventi si sono verificati e non sono ancora stati gestiti, evitando che il numero di eventi consegnati superi quelli prodotti.
 
@@ -69,7 +69,7 @@ process Consumer {
 }
 ```
 
-## Semaforo che conta risorse disponibili (init = K > 0)
+## Semaforo che conta risorse disponibili: init = K > 0
 
 Con un valore iniziale positivo $K$, il semaforo rappresenta il numero corrente di risorse libere.
 
@@ -190,7 +190,7 @@ Quando un processo modifica lo stato e risveglia un processo in attesa su `sem[i
 
 # Casi d'uso dei semafori nelle prove d'esame
 
-## Pattern 1 – Barriere e sincronizzazione a gruppi
+## Pattern 1: Barriere e sincronizzazione a gruppi
 
 ### 1. wait4 (2023-01-18)
 
@@ -297,7 +297,7 @@ int sumgo(void) {
 }
 ```
 
-## Pattern 2 – Emulazione costrutti e semafori personalizzati
+## Pattern 2: Emulazione costrutti e semafori personalizzati
 
 ### 4. Errata implementazione (wrongsem) (2021-07-21)
 
@@ -595,7 +595,7 @@ T pop() {
 }
 ```
 
-## Pattern 3 – Traduzione Monitor ↔ Semafori (Passing the Baton)
+## Pattern 3: Traduzione Monitor ↔ Semafori (Passing the Baton)
 
 ### 7. Traduzione bohm -> bohs (2019-09-13)
 
