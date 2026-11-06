@@ -232,7 +232,7 @@ void wait4(void) {
 > `SAU_enter(); ... codice SAU; SAU_exit();`
 > *Scrivere le funzioni SAU_enter e SAU_exit mediante l'uso di semafori.*
 
-**Spiegazione:** Servono due contatori: uno per chi è dentro (`es`) e uno per chi è bloccato all'uscita (`we`). L'ultimo processo che termina l'esecuzione (cioè porta `es` a $0$) è responsabile di sbloccare la barriera all'uscita per tutti.
+**Spiegazione:** Servono due contatori: uno per chi è dentro (`es`) e uno per chi è bloccato all'uscita (`we`). L'ultimo processo che termina l'esecuzione, cioè porta `es` a $0$, è responsabile di sbloccare la barriera all'uscita per tutti.
 
 ```c
 semaphore mutex = 1, s = 0;
@@ -268,7 +268,7 @@ void SAU_exit() {
 > `void sumstop(int v)`
 > `int sumgo(void)`
 > *La funzione sumstop deve mettere il processo chiamante in attesa.*
-> *La funzione sumgo deve sbloccare tutti i processi messi in attesa con la sumstop e restituire la somma algebrica dei valori passati come parametro alla sumstop dai processi che sono stati sbloccati (zero se la sumgo viene richiamate quando non c'è nessun processo bloccato).*
+> *La funzione sumgo deve sbloccare tutti i processi messi in attesa con la sumstop e restituire la somma algebrica dei valori passati come parametro alla sumstop dai processi che sono stati sbloccati (zero se la sumgo viene richiamata quando non c'è nessun processo bloccato).*
 
 **Spiegazione:** `sumstop` incrementa in mutua esclusione la somma e si blocca su un semaforo contatore. `sumgo` cattura la somma, la resetta, e poi esegue tante `V()` quanti sono i processi bloccati (noti tramite il contatore `count`).
 
