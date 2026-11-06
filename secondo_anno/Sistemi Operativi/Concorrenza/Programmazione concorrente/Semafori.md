@@ -636,6 +636,37 @@ T pop() {
 }
 ```
 
+#### Perché `items` sostituisce un contatore esplicito
+
+`items`, inizializzato a zero, conta gli elementi disponibili nella pila. Dopo aver inserito un elemento, `push` esegue `items.V()`; prima di rimuoverne uno, `pop` esegue `items.P()`. Quest'ultima operazione attende se non ci sono elementi e, quando può proseguire, consuma atomicamente un permesso. Non serve quindi controllare `count > 0` o `q.isEmpty()` e poi gestire a mano l'attesa. Il `mutex` resta necessario per proteggere le operazioni sulla pila. Poiché `items.P()` avviene prima di acquisire il mutex, un consumatore bloccato non impedisce ai produttori di inserire elementi.
+
+Lo stesso schema si applica al buffer limitato: `full` conta gli elementi presenti e `empty` i posti liberi. Entrambi sono semafori contatori; il mutex protegge la coda.
+
+```c
+#define SIZE 10
+Queue<T> q;
+semaphore mutex = 1, empty = SIZE, full = 0 // semaforo ennario;
+
+void produce_item(T value) {
+    empty.P();
+    mutex.P();
+    q.enqueue(value);
+    mutex.V();
+    full.V();
+}
+
+T consume_item() {
+    full.P();
+    mutex.P();
+    T value = q.dequeue();
+    mutex.V();
+    empty.V();
+    return value;
+}
+```
+
+I semafori contatori sono adatti quando si contano permessi o risorse intercambiabili, come elementi, posti liberi o unità di un pool. Non descrivono da soli condizioni più articolate: per esempio, richieste che dipendono da più variabili, gruppi di dimensione precisa o la scelta di un processo secondo una priorità richiedono anche stato condiviso e una politica di risveglio.
+
 ## Pattern 3: Traduzione Monitor ↔ Semafori (Passing the Baton)
 
 ### 7. Traduzione bohm -> bohs (2019-09-13)
