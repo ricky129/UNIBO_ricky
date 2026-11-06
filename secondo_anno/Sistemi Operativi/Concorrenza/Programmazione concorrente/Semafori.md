@@ -270,7 +270,7 @@ void SAU_exit() {
 > *La funzione sumstop deve mettere il processo chiamante in attesa.*
 > *La funzione sumgo deve sbloccare tutti i processi messi in attesa con la sumstop e restituire la somma algebrica dei valori passati come parametro alla sumstop dai processi che sono stati sbloccati (zero se la sumgo viene richiamata quando non c'è nessun processo bloccato).*
 
-**Spiegazione:** `sumstop` incrementa in mutua esclusione la somma e si blocca su un semaforo contatore. `sumgo` cattura la somma, la resetta, e poi esegue tante `V()` quanti sono i processi bloccati (noti tramite il contatore `count`).
+**Spiegazione:** `sumstop` incrementa in mutua esclusione la somma e si blocca su un semaforo contatore. `sumgo` cattura la somma, la resetta, e poi esegue tante `V()` quanti sono i processi bloccati noti tramite il contatore `count`.
 
 ```c
 semaphore mutex = 1, blocked = 0;
@@ -299,45 +299,7 @@ int sumgo(void) {
 
 ## Pattern 2: Emulazione costrutti e semafori personalizzati
 
-### 4. Errata implementazione (wrongsem) (2021-07-21)
-
-**Testo:**
-> *Quella che segue vorrebbe essere l'implementazione di un semaforo unfair inizializzato a zero ma è errata. Mostrare un caso nel quale il valore del semaforo (value) non venga correttamente mantenuto. Correggere il codice usando il passaggio del testimone (passing le baton).*
-
-**Spiegazione:** Se non si usa il passaggio del testimone, un processo sbloccato compete col mutex rischiando che un terzo processo rubi la risorsa nel frattempo. Nel passaggio del testimone il processo sbloccato eredita direttamente la mutua esclusione.
-
-```c
-class wrongsem {
-    int value = 0, count = 0;
-    semaphore mutex = 1, s = 0;
-
-    void wV() {
-        mutex.P();
-        if (count > 0)
-            s.V(); // Sblocco diretto: il ricevente ha GIA' il mutex
-        else {
-            value++; // Nessuno aspetta, incremento e rilascio
-            mutex.V();
-        }
-    }
-
-    void wP() {
-        mutex.P();
-        if (value == 0) {
-            count++;
-            mutex.V(); // Rilascio temporaneo per bloccarmi
-            s.P();
-            // Risvegliato: NON faccio mutex.P(), ho già il testimone!
-            count--; 
-        } else {
-            value--;
-        }
-        mutex.V();
-    }
-}
-```
-
-### 5. Semaforo a priorità LIFO - PLP/PLV (2021-06-23)
+### 4. Semaforo a priorità LIFO - PLP/PLV (2021-06-23)
 
 **Testo:**
 > *Implementare usando semafori ordinari (fair, fifo) un servizio di semafori a priorità lifo che fornisca le seguenti primitive:*
@@ -379,7 +341,7 @@ void PLV() {
 }
 ```
 
-### 6. Semafori Ennari - ensem (2025-02-11)
+### 5. Semafori Ennari - ensem (2025-02-11)
 
 **Testo:**
 > *I semafori ennari possono assumere i valori 0,...,N-1 e hanno la seguente interfaccia:*
