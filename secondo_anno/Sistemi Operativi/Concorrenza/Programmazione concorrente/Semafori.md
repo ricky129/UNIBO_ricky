@@ -360,7 +360,66 @@ void tick(void);
 La funzione `tick` viene chiamata ogni millisecondo. Un processo bloccato a causa di `P` attende al massimo il numero di millisecondi indicato dal parametro `timeout`. Se viene riattivato per timeout, `P` restituisce `true`; altrimenti restituisce `false`. Le operazioni `V` devono riattivare i processi in attesa in ordine FIFO. Scrivere `semtimeout`.
 
 **Spiegazione:** Ogni `P` sospesa deve essere associata al proprio timeout e mantenuta nell'ordine di attesa. `tick` aggiorna le attese e riattiva quelle scadute; `V` risveglia in FIFO un processo ancora in attesa.
+```c
+monitor semtimeout {
+    int value = 0;
 
+    typedef struct {
+        unsigned int timeout;
+        boolean expired;
+        condition c;
+    } waiter_t;
+
+    Queue<waiter_t*> q;
+
+    procedure entry boolean P(unsigned int timeout) {
+        // Caso 1: risorsa subito disponibile
+        if (value > 0) {
+            value--;
+            return false;
+        }
+
+        // Caso 2: risorsa non disponibile, occorre bloccarsi
+        waiter_t w;
+        w.timeout = timeout;
+        w.expired = false;
+        q.enqueue(&w);
+
+        w.c.wait();
+
+        // Al risveglio verifichiamo il flag expired
+        return w.expired;
+    }
+
+    procedure entry void V(void) {
+        if (q.isEmpty()) {
+            value++;
+        } else {
+            // Risveglio in ordine FIFO del primo processo in attesa
+            waiter_t *w = q.dequeue();
+            w->expired = false;
+            w->c.signal();
+        }
+    }
+
+    procedure entry void tick(void) {
+        int n = q.size();
+        for (int i = 0; i < n; i++) {
+            waiter_t *w = q.get(i);
+            if (w->timeout > 0) {
+                w->timeout--;
+                if (w->timeout == 0) {
+                    w->expired = true;
+                    q.remove(i);
+                    i--;
+                    n--;
+                    w->c.signal();
+                }
+            }
+        }
+    }
+}
+```
 ### 5. Semafori Ennari - ensem (2025-02-11)
 
 **Testo:**
