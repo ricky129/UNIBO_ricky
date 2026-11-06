@@ -341,6 +341,26 @@ void PLV() {
 }
 ```
 
+### Semaforo pesato - wsem (2019-01-15)
+
+**Testo:** Un semaforo pesato è una struttura di sincronizzazione con due primitive `P(w)` e `V(w)`, oltre al costruttore di inizializzazione. Il parametro di ciascuna operazione è il suo peso. L'invariante richiede che la somma dei pesi delle operazioni `P` completate sia sempre minore o uguale alla somma dei pesi delle operazioni `V` completate più il valore iniziale. Scrivere il monitor `wsem` che implementi un semaforo pesato *fair*: i processi che si bloccano perché una `P` invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi, cioè FIFO.
+
+**Spiegazione:** Il monitor deve tenere conto del peso di ogni operazione e delle richieste `P` sospese. La politica FIFO impone di rispettare l'ordine di attesa quando una `V` rende nuovamente soddisfacibile una richiesta.
+
+### Semaforo con timeout - semtimeout (2020-01-15)
+
+**Testo:** Il monitor `semtimeout`, che implementa l'invariante dei semafori generali, deve fornire tre procedure d'ingresso:
+
+```c
+void V(void);
+boolean P(unsigned int timeout);
+void tick(void);
+```
+
+La funzione `tick` viene chiamata ogni millisecondo. Un processo bloccato a causa di `P` attende al massimo il numero di millisecondi indicato dal parametro `timeout`. Se viene riattivato per timeout, `P` restituisce `true`; altrimenti restituisce `false`. Le operazioni `V` devono riattivare i processi in attesa in ordine FIFO. Scrivere `semtimeout`.
+
+**Spiegazione:** Ogni `P` sospesa deve essere associata al proprio timeout e mantenuta nell'ordine di attesa. `tick` aggiorna le attese e riattiva quelle scadute; `V` risveglia in FIFO un processo ancora in attesa.
+
 ### 5. Semafori Ennari - ensem (2025-02-11)
 
 **Testo:**
