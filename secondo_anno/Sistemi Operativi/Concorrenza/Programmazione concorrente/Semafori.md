@@ -587,12 +587,14 @@ monitor m:
     }
 ```
 
+Soluzione con i semafori:
 ```c
-semaphore mutex = 1, s = 0;
 int state = 0;
-queue q<state, sem>;
+int waiting[2] = {0, 0};
+semaphore mutex = 1;
+semaphore sems[2] = {0, 0};
 
-process bohs[i, i=0,1] {
+process bohs[i, i = 0, 1] {
     for (;;) {
         pre(i);
         print(i);
@@ -603,24 +605,19 @@ process bohs[i, i=0,1] {
 void pre(int n) {
     mutex.P();
     if (state != n) {
-	    mutex.V();
-	    semaphore sem = 0;
-	    q.enqueue<n, sem>;
-	    sem.p();
-	}
-	// sezione critica
-	mutex.V();
+        waiting[n]++;
+        mutex.V();
+        sems[n].P();
+        waiting[n]--;
+    }
 }
 
 void post(int n) {
-	mutex.P();
     state = 1 - state;
-    if (!q.isEmpty()){
-	    entry e = q.dequeue;
-	    e.sem.V();
-	}
-	else
-		mutex.V();
+    if (waiting[state] > 0)
+        sems[state].V(); // Passa il testimone direttamente al processo in attesa
+    else
+        mutex.V(); // Rilascia il mutex al sistema se nessuno attende
 }
 ```
 
