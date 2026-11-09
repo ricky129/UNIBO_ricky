@@ -339,16 +339,16 @@ T get() {
     return buf.dequeue();
 }
 ```
-
+Una volta raggiunta la parità tra `ng`e `np`, siamo sicuri che nessun processo possa irrompere nella catena di sblocchi perché **finché c'è almeno un processo in attesa urgente dentro una procedure entry, nessun altro può entrare**.  
 ### Buffer con molteplicità (2019-09-13)
-**Testo:** Scrivere un monitor `mbuf` che realizzi un buffer limitato in cui ogni elemento viene inserito con una molteplicità. Il monitor deve fornire le procedure d'ingresso:
+**Testo:** Scrivere un monitor `mbuf` che realizzi un buffer limitato in cui ogni elemento viene inserito con una molteplicità. Il monitor deve fornire le seguenti procedure d'ingresso:
 
 ```c
 void add(type data, int n);
 type get(void);
 ```
 
-`add` inserisce il dato `data` con molteplicità `n`; `get` restituisce il primo dato disponibile. Il buffer deve contenere al più `MAXELEM` elementi, contando ogni operazione `add` come un solo elemento indipendentemente dalla molteplicità `n`. I dati devono essere consegnati in ordine FIFO. Un dato inserito con molteplicità `n` deve essere ricevuto da `n` processi: il monitor deve attendere che `n` processi chiamino, o abbiano chiamato, `get`; a quel punto restituisce il dato a tutti e rimuove l'elemento dal buffer.
+`add` inserisce il dato `data` con molteplicità `n`; `get()` restituisce il primo dato disponibile. Il buffer deve contenere al più `MAXELEM` elementi, contando ogni operazione `add` come un solo elemento indipendentemente dalla molteplicità `n`. I dati devono essere consegnati in ordine FIFO. Un dato inserito con molteplicità `n` deve essere ricevuto da `n` processi: il monitor deve attendere che `n` processi chiamino o abbiano chiamato `get()`; a quel punto restituisce il dato a tutti e rimuove l'elemento dal buffer.
 **Spiegazione:** Serve tenere traccia di chi aspetta (`wg`). L'ultimo lettore della molteplicità fa scattare l'effettiva rimozione dal buffer o concede un posto ai produttori bloccati.
 ```c
 #define MAXELEM 10
