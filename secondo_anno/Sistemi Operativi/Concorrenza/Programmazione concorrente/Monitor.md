@@ -199,33 +199,44 @@ Nello sviluppo standard di un monitor, quando si desidera servire i processi in 
 > Un semaforo pesato è una struttura di sincronizzazione con due primitive P(w) e V(w) (oltre al costruttore di inizializzazione). I parametri delle operazioni P e V sono i pesi dell'operazione. L'invariante dei semafori pesati richiede che la somma dei pesi delle operazioni P completate sia sempre inferiore o uguale alla somma dei pesi delle operazioni V completate più il valore di inizializzazione. Scrivere il monitor wsem in grado di implementare un semaforo pesato fair: i processi che si bloccano a causa di una P che invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi (FIFO).
 
 **Spiegazione:** Ogni `P(w)` inserisce una richiesta in coda. Può procedere solo se è in testa e il valore disponibile è sufficiente; così una richiesta più leggera non scavalca una richiesta precedente più pesante. Dopo un prelievo, si controlla se la richiesta successiva è diventata soddisfacibile.
-
 ```c
-typedef struct {
-    int weight;
-    condition ready;
-} Request;
+monitor wsem {
+    int risorse;
 
-int value = init;
-Queue<Request *> q;
+    typedef struct {
+        int w;
+        condition c;
+    } entry;
 
-void P(int w) {
-    Request req = {w};
-    q.enqueue(&req);
+    Queue<entry*> q;
 
-    while (q.front() != &req || value < w)
-        req.ready.wait();
+    wsem(int init) {
+        risorse = init;
+    }
 
-    q.dequeue();
-    value -= w;
-    if (!q.empty() && value >= q.front()->weight)
-        q.front()->ready.signal();
-}
+    procedure entry void P(int w) {
+        // Se ci sono processi in coda o le risorse non bastano, ci si accoda per garantire FIFO
+        if (!q.isEmpty() || risorse < w) {
+            entry e;
+            e.w = w;
+            q.enqueue(&e);
+            e.c.wait();
+            // Al risveglio con Signal-Urgent le risorse sono già state scalate dalla V
+        } else {
+            risorse -= w;
+        }
+    }
 
-void V(int w) {
-    value += w;
-    if (!q.empty() && value >= q.front()->weight)
-        q.front()->ready.signal();
+    procedure entry void V(int w) {
+        risorse += w;
+
+        // Risveglia in ordine FIFO i processi il cui fabbisogno è coperto dalle risorse disponibili
+        while (!q.isEmpty() && q.peek()->w <= risorse) {
+            entry *e = q.dequeue();
+            risorse -= e->w;
+            e->c.signal(); // Il processo risvegliato trova le sue risorse già scalate
+        }
+    }
 }
 ```
 
