@@ -94,23 +94,21 @@ flowchart TD
 | **Semaforo** | `P()` (decrementa o blocca se $\le 0$) | `V()` (incrementa o sblocca) | **Ha memoria**: una `V()` incrementa il contatore anche senza processi in attesa |
 | **Monitor (condition variable)** | `wait()` (rilascia il monitor e sospende in coda) | `signal()` (risveglia subito il primo FIFO) | **Non ha memoria**: una `signal()` senza processi sospesi va persa |
 
-## Cosa cambia passando dai semafori ai monitor
+# Cosa cambia passando dai semafori ai monitor
 
-### Il passaggio del testimone con Signal-Urgent
+## Il passaggio del testimone con Signal-Urgent
 
 Nel modello **Signal-Urgent** usato in questi appunti, il trasferimento della mutua esclusione è gestito dal monitor. Quando un processo chiama `signal()` e c'è un processo in attesa, il segnalante si sospende nello *urgent stack* e il processo risvegliato entra subito nel monitor. Non serve quindi rilasciare manualmente un mutex prima della segnalazione, come si fa nelle implementazioni a semafori.
 
-Con **Signal-and-Continue**, invece, il segnalante continua a eseguire nel monitor e il processo risvegliato dovrà riacquisirlo in seguito. Nel frattempo la condizione potrebbe non essere più vera: per questo si controlla la condizione in un ciclo `while`, anziché assumere che sia ancora soddisfatta dopo `wait()`.
-
-### Stato esplicito e segnali senza memoria
+## Stato esplicito e segnali senza memoria
 
 Una variabile di condizione non accumula notifiche. Se `signal()` viene chiamata quando nessun processo è in attesa, il segnale non produce effetti. Per ricordare la disponibilità di risorse o lo stato di una struttura dati, il monitor deve quindi mantenere variabili di stato, per esempio un contatore degli elementi disponibili. La procedura controlla tale stato e chiama `wait()` solo quando la condizione richiesta non è soddisfatta.
 
-### Mutua esclusione e inizializzazione
+## Mutua esclusione e inizializzazione
 
 Il monitor garantisce automaticamente la mutua esclusione all'ingresso delle sue procedure: non occorre acquisire e rilasciare esplicitamente un `mutex` come nelle soluzioni con semafori. Le variabili di stato e le variabili di condizione sono dati interni del monitor. I valori iniziali, compresi quelli dipendenti da parametri come la capacità di un buffer, vengono impostati durante la sua inizializzazione o nel costruttore previsto dal modello.
 
-### Code di attesa e priorità
+## Code di attesa e priorità
 
 Una variabile di condizione condivisa risveglia un processo secondo la politica prevista dal modello, spesso in FIFO; non permette da sola di scegliere un'attesa arbitraria. Per applicare priorità o selezionare un processo specifico si può associare una condition a ogni richiesta, oppure conservare le richieste in una struttura dati che includa la relativa condition. Il monitor seleziona la richiesta desiderata e chiama `signal()` sulla condition associata.
 
@@ -120,14 +118,6 @@ Una variabile di condizione condivisa risveglia un processo secondo la politica 
 - L'*urgent stack* trasferisce immediatamente la mutua esclusione al processo risvegliato.
 - `signal` senza processi in attesa è un'operazione senza effetto.
 - Le code di attesa sono FIFO per garantire fairness.
-
-## Domande tipiche d'esame
-**Q:** Qual è la differenza tra `wait` e `signal` in un monitor?
-**A:** `wait` rilascia il monitor e sospende il processo in una coda di condizioni; `signal` risveglia il primo processo in attesa e trasferisce immediatamente la mutua esclusione.
-
-**Q:** Come funziona l'*urgent stack* nel monitor?
-**A:** Il processo che esegue `signal` resta in attesa nell'*urgent stack* finché il processo risvegliato termina o si sospende, garantendo che la notifica non venga persa.
-
 ---
 # Casi d'uso dei monitor nelle prove d'esame
 
@@ -159,7 +149,7 @@ void monoV() {
 ```
 **Punti critici d'esame:** 
 - Tenere traccia del numero di processi bloccati (`wp`) per evitare di perdere la condizione.
-- L'assenza di un ciclo `while` sulla `c.wait()` è giustificata dal passaggio del testimone.
+- L'assenza di un ciclo `while` sulla `c.wait()` e la presenza delle operazioni sui semafori effettuate **all'interno degli else** sono giustificate dal passaggio del testimone.
 
 ### Semaforo con scelta (2024-06-25)
 **Testo:** Scrivere il monitor `choicesem` che implementa un semaforo con scelta e fornisce le procedure d'ingresso:
