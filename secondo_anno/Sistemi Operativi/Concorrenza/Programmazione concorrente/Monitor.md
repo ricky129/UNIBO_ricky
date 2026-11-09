@@ -371,16 +371,20 @@ type get() {
         okToGet.wait();
         wg--;
     }
+	// il fatto che sono uscito dall'if non mi assicura che wg >= q.peek().n ma me lo assicura la condizione di risveglio dentro add()
     type ret = q.peek().data;
     q.peek().n--;
-    if (q.peek().n > 0)
+
+    if (q.peek().n > 0) {
         okToGet.signal();
-    else
+    } else {
+        q.dequeue();
         okToAdd.signal();
+    }
+
     return ret;
 }
 ```
-
 ### Multi-buffer (2022-01-17)
 **Testo:** Scrivere il monitor `multibuf` che implementi un buffer limitato di `MAX` oggetti di tipo `T` e fornisca le procedure d'ingresso:
 
