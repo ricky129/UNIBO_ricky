@@ -160,29 +160,36 @@ void V(int n);
 ```
 
 Il semaforo con scelta soddisfa l'invariante dei semafori, ma i processi non vengono riattivati in ordine FIFO. Se vi sono processi in attesa, `V(n)` riattiva il primo quando il loro numero è al più `n`; altrimenti riattiva il processo in posizione `n + 1` nella sequenza d'attesa. Per esempio, se sono in attesa i processi A, B e C, `V(0)` attiva A, `V(1)` attiva B e `V(2)` attiva C; per tutti i valori del parametro maggiori di 2 viene riattivato A.
-**Spiegazione:** Si aggira la restrizione FIFO delle condition classiche istanziando una condition separata (o array) per permettere alla `V` di decidere esattamente chi sbloccare mediante `signal()` mirati.
+**Spiegazione:** "**Il semaforo con scelta soddisfa l'invariante dei semafori**", ovvero si sta creando un semaforo generale. Si aggira la restrizione FIFO delle condition classiche istanziando una condition separata (o array) per permettere alla `V` di decidere esattamente chi sbloccare mediante `signal()` mirati.
 ```c
 int value = 0;
 condition q[];
 
-void P(void) {
+procedure entry void P(void) {
     if (value == 0) {
         c = new condition();
-        q.append(c); // Pseudo-codice per aggiungere in coda
+        q.append(c);
         c.wait();
+        // Al risveglio il testimone è stato già ricevuto: non si decrementa value
+    } else {
+        value--;
     }
-    value--;
 }
 
-void V(int n) {
-    value++;
-    if (q.count() <= n) {
-        q[0].signal();
+procedure entry void V(int n) {
+    if (q.isEmpty()) {
+        value++;
     } else {
-        q[n + 1].signal();
+        // Passaggio diretto del testimone al processo selezionato
+        if (q.count() <= n) {
+            q[0].signal();
+        } else {
+            q[n + 1].signal();
+        }
     }
 }
 ```
+
 Nello sviluppo standard di un monitor, quando si desidera servire i processi in semplice ordine FIFO, si utilizza un'unica variabile di condizione condivisa. In quel caso, il sistema operativo o il runtime del monitor gestisce la coda e risveglia automaticamente il primo processo in attesa a ogni `signal()`. In questo esercizio si crea una `condition` per ogni processo esclusivamente per via della richiesta dell'esercizio di **risvegliare un processo in una posizione arbitraria** all'interno della sequenza di attesa.
 **Punti critici d'esame:**
 - Gestione dinamica delle code di condizione per scavalcare il FIFO imposto dal costrutto base del monitor.
