@@ -143,6 +143,7 @@ Un semaforo binario assume solo i valori $0$ o $1$; pertanto è necessaria una v
 
 **Codice di riferimento:**
 
+**Codice:**
 ```c
 class Semaphore {
     private BinarySemaphore mutex(1);
@@ -200,8 +201,7 @@ Quando un processo modifica lo stato e risveglia un processo in attesa su `sem[i
 > *\* che l'implementazione non faccia uso di code o di altre strutture dati ma solamente di contatori (e ovviamente semafori)*
 > *\* che la soluzione faccia uso del passaggio del testimone per garantire che vengano riattivati i processi corretti e non altri.*
 
-**Spiegazione:** Usiamo una variabile contatore protetta da un `mutex`. I primi 3 incrementano e si bloccano su un semaforo di attesa `okToGo`. Il quarto non si blocca, ma innesca una reazione a catena (cascata) sfruttando il passaggio del testimone.
-
+**Codice:**
 ```c
 int count = 0;
 semaphore mutex = 1, okToGo = 0;
@@ -232,8 +232,7 @@ void wait4(void) {
 > `SAU_enter(); ... codice SAU; SAU_exit();`
 > *Scrivere le funzioni SAU_enter e SAU_exit mediante l'uso di semafori.*
 
-**Spiegazione:** Servono due contatori: uno per chi è dentro (`es`) e uno per chi è bloccato all'uscita (`we`). L'ultimo processo che termina l'esecuzione, cioè porta `es` a $0$, è responsabile di sbloccare la barriera all'uscita per tutti.
-
+**Codice:**
 ```c
 semaphore mutex = 1, s = 0;
 int es = 0, we = 0; 
@@ -270,8 +269,7 @@ void SAU_exit() {
 > *La funzione sumstop deve mettere il processo chiamante in attesa.*
 > *La funzione sumgo deve sbloccare tutti i processi messi in attesa con la sumstop e restituire la somma algebrica dei valori passati come parametro alla sumstop dai processi che sono stati sbloccati (zero se la sumgo viene richiamata quando non c'è nessun processo bloccato).*
 
-**Spiegazione:** `sumstop` incrementa in mutua esclusione la somma e si blocca su un semaforo contatore. `sumgo` cattura la somma, la resetta, e poi esegue tante `V()` quanti sono i processi bloccati noti tramite il contatore `count`.
-
+**Codice:**
 ```c
 semaphore mutex = 1, blocked = 0;
 int sum = 0, count = 0;
@@ -307,8 +305,7 @@ int sumgo(void) {
 > `void PLV();`
 > *PLP e PLV si devono comportare rispettivamente come P e V. Quando la PLV deve riattivare un processo sceglie fra quelli in attesa quello a priorità massima, nel caso siano presenti più processi a priorità massima sceglie quello in attesa da meno tempo.*
 
-**Spiegazione:** È la classica implementazione di "code custom" viste all'inizio. Per garantire di sbloccare il processo corretto, a ogni `PLP` il processo alloca un semaforo privato che incapsula nella struttura dati di attesa assieme alla sua priorità.
-
+**Codice:**
 ```c
 int value = 0;
 semaphore mutex = 1;
@@ -345,12 +342,11 @@ void PLV() {
 
 **Testo:** Un semaforo pesato è una struttura di sincronizzazione con due primitive `P(w)` e `V(w)`, oltre al costruttore di inizializzazione. Il parametro di ciascuna operazione è il suo peso. L'invariante richiede che la somma dei pesi delle operazioni `P` completate sia sempre minore o uguale alla somma dei pesi delle operazioni `V` completate più il valore iniziale. Scrivere il monitor `wsem` che implementi un semaforo pesato *fair*: i processi che si bloccano perché una `P` invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi, cioè FIFO.
 
-**Spiegazione:** Il monitor deve tenere conto del peso di ogni operazione e delle richieste `P` sospese. La politica FIFO impone di rispettare l'ordine di attesa quando una `V` rende nuovamente soddisfacibile una richiesta.
-
 ### Semaforo con timeout - semtimeout (2020-01-15)
 
 **Testo:** Il monitor `semtimeout`, che implementa l'invariante dei semafori generali, deve fornire tre procedure d'ingresso:
 
+**Codice:**
 ```c
 void V(void);
 boolean P(unsigned int timeout);
@@ -359,7 +355,7 @@ void tick(void);
 
 La funzione `tick` viene chiamata ogni millisecondo. Un processo bloccato a causa di `P` attende al massimo il numero di millisecondi indicato dal parametro `timeout`. Se viene riattivato per timeout, `P` restituisce `true`; altrimenti restituisce `false`. Le operazioni `V` devono riattivare i processi in attesa in ordine FIFO. Scrivere `semtimeout`.
 
-**Spiegazione:** Ogni `P` sospesa deve essere associata al proprio timeout e mantenuta nell'ordine di attesa. `tick` aggiorna le attese e riattiva quelle scadute; `V` risveglia in FIFO un processo ancora in attesa.
+**Codice:**
 ```c
 monitor semtimeout {
     int value = 0;
@@ -437,6 +433,7 @@ Due primitive hanno lo stesso potere espressivo se ciascuna può implementare l'
 
 Per un semaforo ennario con parametri `N` e `init`, si mantiene `valore` nell'intervallo $[0, N-1]$. `wp` e `wv` contano i processi sospesi rispettivamente in `P()` e `V()`. Il mutex protegge lo stato condiviso; `okToP` e `okToV` sospendono i processi in attesa.
 
+**Codice:**
 ```c
 int valore = init;
 int N_max = N - 1;
@@ -480,6 +477,7 @@ Il risveglio passa il mutex al processo sbloccato: per questo, dopo `okToP.P()` 
 
 Un semaforo ordinario può essere implementato usando un semaforo ennario binario, cioè con `N = 2`, come mutex e per sospendere individualmente i processi. Un contatore intero, protetto dal mutex, memorizza il numero di risorse disponibili; una coda conserva i semafori privati dei processi bloccati. Così `V()` non è limitata dalla capacità finita di un singolo semaforo ennario.
 
+**Codice:**
 ```c
 int valore = init;
 ensem mutex(2, 1);
@@ -520,8 +518,7 @@ Le due simulazioni mostrano che, nel modello indicato, i semafori ennari e quell
 
 > dove nP è il numero di operazioni P completate, nV il numero delle operazioni V completate e init è il valore iniziale del semaforo.
 
-**Spiegazione:** È un semaforo a limite simmetrico con `N = 1`. `P()` si blocca al limite inferiore e `V()` al limite superiore. Quando un'operazione opposta libera il limite, passa il mutex al processo sospeso.
-
+**Codice:**
 ```c
 int value = init, waitingP = 0, waitingV = 0;
 semaphore mutex = 1, okP = 0, okV = 0;
@@ -564,8 +561,7 @@ void V() {
 
 > dove nP è il numero di operazioni P completate, nV il numero delle operazioni V completate e init è il valore iniziale del semaforo.
 
-**Spiegazione:** Si generalizza il semaforo ternario sostituendo i limiti `-1` e `1` con `-N` e `N`. Una `P()` sospesa viene risvegliata da una `V()` che aumenta il valore; una `V()` sospesa viene risvegliata da una `P()` che lo diminuisce.
-
+**Codice:**
 ```c
 int value = init, waitingP = 0, waitingV = 0;
 semaphore mutex = 1, okP = 0, okV = 0;
@@ -614,8 +610,7 @@ producer: process[1,...,N]       consumer: process[1,...,M]
         lifobuf.push(value)              process(value)
 ```
 
-**Spiegazione:** Il mutex protegge la pila e un semaforo contatore `items` registra quanti elementi sono disponibili. Ogni `pop()` consuma prima un permesso, così non può rimuovere un elemento da una pila vuota.
-
+**Codice:**
 ```c
 Stack<T> values;
 semaphore mutex = 1, items = 0;
@@ -642,6 +637,7 @@ T pop() {
 
 Lo stesso schema si applica al buffer limitato: `full` conta gli elementi presenti e `empty` i posti liberi. Entrambi sono semafori contatori; il mutex protegge la coda.
 
+**Codice:**
 ```c
 #define SIZE 10
 Queue<T> q;
@@ -672,6 +668,7 @@ I semafori contatori sono adatti quando si contano permessi o risorse intercambi
 ### 7. Traduzione bohm -> bohs (2019-09-13)
 
 **Testo:**
+**Codice:**
 ```c
 process bohm[i, i=0,1] {
     for (;;) {
@@ -698,6 +695,7 @@ monitor m:
 ```
 
 Soluzione con i semafori:
+**Codice:**
 ```c
 int state = 0;
 int waiting[2] = {0, 0};
