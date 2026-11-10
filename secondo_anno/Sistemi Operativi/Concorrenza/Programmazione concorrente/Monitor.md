@@ -393,34 +393,44 @@ void add(int n, T objects[]);
 void get(int n, T objects[]);
 ```
 
-`add` deve inserire nel buffer gli `n` oggetti passati nel parametro `objects`. `get` deve prelevare dal buffer, in modalità FIFO, i primi `n` elementi e copiarli nel vettore `objects`. Entrambe le funzioni devono attendere finché non sono soddisfatte le condizioni necessarie per completarsi: devono esserci `n` posti liberi per `add` e `n` elementi nel buffer per `get`. Non sono ammesse esecuzioni parziali: durante l'attesa nessun elemento può essere aggiunto o rimosso dal buffer. La definizione del problema C.1 presenta casi di possibile deadlock? Quali?
+`add` deve inserire nel buffer gli `n` oggetti passati nel parametro `objects`. `get` deve prelevare dal buffer, in modalità FIFO, i primi `n` elementi e copiarli nel vettore `objects`. Entrambe le funzioni devono attendere finché non sono soddisfatte le condizioni necessarie per completarsi: devono esserci `n` posti lib+eri per `add` e `n` elementi nel buffer per `get`. Non sono ammesse esecuzioni parziali: durante l'attesa nessun elemento può essere aggiunto o rimosso dal buffer. La definizione del problema C.1 presenta casi di possibile deadlock? Quali?
 
 **Spiegazione:** Il risveglio non può far superare i limiti. Verifiche cicliche (`while`) o controllo rigoroso dello spazio/dati disponibili prevengono i deadlock.
 ```c
 #define MAX 10
+
 T buf[MAX];
-condition okToAdd, okToGet;
-int size = 0, len = 0;
+int size = 0;
+condition okToGet, okToAdd;
 
 void add(int n, T objects[]) {
-    while (size - len < n) // Spazio libero non sufficiente
-        okToAdd.wait();
-    // Copia oggetti...
-    size += n;
-    okToGet.signal();
-    okToAdd.signal();
+    for (int i = 0; i < n; i++) {
+        while (size == MAX) {
+            okToAdd.wait();
+        }
+        buf[size] = objects[i];
+        size++;
+        okToGet.signal();
+    }
 }
 
 void get(int n, T objects[]) {
-    while (size < n) // Dati non sufficienti
-        okToGet.wait();
-    // Estrazione oggetti...
-    size -= n;
-    okToGet.signal();
-    okToAdd.signal();
+    for (int i = 0; i < n; i++) {
+        while (size == 0) {
+            okToGet.wait();
+        }
+        objects[i] = buf[0];
+        
+        // Compattazione dell'array verso sinistra
+        for (int j = 0; j < count - 1; j++) {
+            buf[j] = buf[j + 1];
+        }
+        
+        size--;
+        okToAdd.signal();
+    }
 }
 ```
-
 ### Magazzino componenti (2019-05-18)
 **Testo:** Una fabbrica usa 16 tipi di componenti, per esempio ruote, telaio, scocca, sellino e catena. Per costruire un prodotto occorre prelevare dal magazzino le parti necessarie: per esempio, per un go-kart serve una scocca e quattro ruote; per una bicicletta servono un telaio, un sellino, due ruote e una catena. Scrivere un monitor `storage` per gestire il magazzino, rappresentato da un vettore di 16 interi.
 
@@ -428,10 +438,10 @@ Quando un magazziniere riceve un carico di componenti dal fornitore, chiama `sto
 **Spiegazione:** Simile alla `get` di un array di risorse, un `while` loop permette di rimettersi in `wait()` qualora, venendo sbloccati, un altro processo avesse già attinto alle risorse sufficienti.
 ```c
 monitor Storage {
-    int mag[3] = {0};
+    int mag[16] = {0};
 
     struct Request {
-        int components[3];
+        int components[16];
         condition c;
     };
 
@@ -439,7 +449,8 @@ monitor Storage {
 
     bool canSatisfy(int comp[]) {
         for (int i = 0; i < 16; i++) {
-            if (mag[i] < comp[i]) return false;
+            if (mag[i] < comp[i])
+	            return false;
         }
 
         return true;
@@ -493,7 +504,7 @@ monitor Storage {
 >
 > Quando un processo vuole usare la struttura `riempisvuota` chiama la seguente funzione:
 
-```text
+```c
 def riempisvuotasynch():
     riempisvuota.entra(getpid())
     riempisvuota.esci(getpid())
