@@ -8,3 +8,7 @@ Il funzionamento si articola in questi elementi:
 - **Funzione di attivazione a soglia binaria**: il risultato passa attraverso una funzione di attivazione a gradino che restituisce un'uscita pari a $1$ se la somma supera la soglia stabilita, oppure $0$ in caso contrario;
 - **Ruolo del bias**: come evidenziato nella nota finale, il bias sposta la posizione della soglia geometricamente, permettendo di adattare la frontiera di decisione dei dati.
 # Iperpiani
+L'iperpiano è la funzione che divide il piano cartesiano in due (o, nel caso generale, più) parti: a una di loro, ad esempio sopra l'iperpiano, viene assegnata la classe 1, e all'altra 0, in modo da poter classificare i risultati ottenuti dai calcoli del percettrone.
+## Esempio
+$$\sum_i w_ix_i+b=0$$
+Questa funzione divide lo spazio cartesiano in due, in base al risultato del calcolo di una iterazione che sarà > o < di 1.
