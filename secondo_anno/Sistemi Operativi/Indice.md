@@ -25,7 +25,7 @@
   - *Confronto di potere espressivo*: Monitor vs Semafori vs Algoritmi a busy waiting (Dekker, Peterson, Test&Set).
 
 ### Message Passing
-- [[Appunti|Message Passing (Scambio di Messaggi)]]
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Concorrenza/Message passing/Appunti|Message Passing (Scambio di Messaggi)]]
   - *Micro-argomenti*: Modello a memoria privata (senza memoria condivisa) • Primitive di comunicazione `send()` e `recv()` • Comunicazione sincrona vs asincrona • Copia dati ed efficienza/overhead • Emulazione di costrutti sincroni (*pseudo-send*, *timed-send*).
 
 ### Problemi Classici e Pattern d'Esame
