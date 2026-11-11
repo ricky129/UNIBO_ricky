@@ -12,7 +12,7 @@ $$
 
 La funzione esponenziale $\exp(z)=e^z$ garantisce valori sempre strettamente positivi per qualunque esponente reale, è monotona crescente ed è l'inversa del logaritmo naturale.
 
-$\mu_{ik}$ e $\sigma_{ik}^2$ sono la media e la varianza della feature $X_i$ tra gli esempi della classe $y_k$. La formula dà una densità, non la probabilità di un singolo valore. Durante il training media e varianza si stimano separatamente per ogni feature e classe, in forma chiusa. Per la probabilità congiunta si assume **indipendenza condizionale**, come nel [[Naïve Bayes#Assunzione di indipendenza condizionale|Naïve Bayes discreto]].
+$\mu_{ik}$ e $\sigma_{ik}^2$ sono la media e la varianza della feature $X_i$ tra gli esempi della classe $y_k$. La formula dà una densità, non la probabilità di un singolo valore. Durante il training media e varianza si stimano separatamente per ogni feature e classe, in forma chiusa. Per la probabilità congiunta si assume **indipendenza condizionale**, come nel [[3 - Naïve Bayes#Assunzione di indipendenza condizionale|Naïve Bayes discreto]].
 
 ## Caso binario con varianze uguali
 Nel caso binario ($Y \in \{0, 1\}$), se per ogni feature la varianza è identica nelle due classi ($\sigma_{i0}^2 = \sigma_{i1}^2 = \sigma_i^2$), i termini quadratici delle densità gaussiane si cancellano nel rapporto di verosimiglianza:
@@ -26,7 +26,7 @@ Di conseguenza, il log-rapporto a posteriori diventa una combinazione lineare de
   $$
   P(Y=1\mid X=x) = \sigma(w_0 + w^\mathsf{T}x)
   $$
-- La frontiera di decisione risultante è un iperpiano lineare ($w_0 + w^\mathsf{T}x = 0$), la stessa forma funzionale della [[Regressione logistica|regressione logistica]].
+- La frontiera di decisione risultante è un iperpiano lineare ($w_0 + w^\mathsf{T}x = 0$), la stessa forma funzionale della [[7 - Regressione logistica|regressione logistica]].
 - Se invece le varianze differiscono tra le classi ($\sigma_{i0}^2 \ne \sigma_{i1}^2$), i termini quadratici non si cancellano e la superficie di decisione può risultare curva o quadratica.
 
 > [!NOTE] Relazione con la regressione logistica
@@ -34,7 +34,7 @@ Di conseguenza, il log-rapporto a posteriori diventa una combinazione lineare de
 > - Naïve Bayes Gaussiano è un modello **generativo** (stima medie, varianze e prior in forma chiusa).
 > - La regressione logistica è un modello **discriminativo** (apprende direttamente i pesi della frontiera tramite discesa del gradiente).
 > 
-> Per lo studio approfondito del modello discriminativo, vedi [[Regressione logistica]].
+> Per lo studio approfondito del modello discriminativo, vedi [[7 - Regressione logistica]].
 
 # Metriche di valutazione della classificazione
 Per una classe positiva, $TP$ sono i veri positivi, $TN$ i veri negativi, $FP$ i falsi positivi e $FN$ i falsi negativi.
