@@ -14,6 +14,7 @@ When asked to reformat study notes, edit the requested note directly. Preserve i
 - Avoid parentheses used only to introduce a synonym or alternate heading label. Prefer wording such as “L'assunzione *naïve* o indipendenza condizionale” instead of “L'assunzione *naïve* (indipendenza condizionale)”. Keep parentheses when they are needed for mathematical notation, abbreviations, or genuinely useful asides.
 - Replace examples in parentheses with a colon or a comma when that reads more naturally, for example “Riconoscimento di immagini: cifre MNIST”.
 - Remove duplicated explanations, stray transcription artifacts, malformed list numbering, and unclear or overly emphatic prose. Do not add filler or unsupported claims.
+- Do not add blank lines between consecutive prose paragraphs; follow the spacing style already used in the note. Keep blank lines only where needed for Markdown elements to render correctly.
 
 ## Markdown and Obsidian math
 
