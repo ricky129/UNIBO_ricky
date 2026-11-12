@@ -81,3 +81,16 @@ In certi casi non è possibile, con solo un percettrone, creare una funzione che
 - Con **3 ingressi**, la frontiera di separazione è un **piano**.
 - Con $n$ **ingressi**, la frontiera di separazione è un **iperpiano piatto a** $n-1$ **dimensioni**.
 ![[Pasted image 20261112095901.png|362]]
+Inoltre, la funzione a soglia binaria usata nel percettrone classico, che restituisce solo i valori discreti 0 oppure 1, ha una derivata pari a zero quasi ovunque. Se la derivata è zero, l'algoritmo di **backpropagation** e la **discesa del gradiente** non riescono a calcolare le variazioni dei parametri, rendendo impossibile l'addestramento della rete
+Per questo c'è bisogno di una **funzione di attivazione**.
+## Le funzioni di attivazione
+Un neurone calcola prima una combinazione lineare degli input, $z=w^\mathsf{T}x+b$, poi applica una funzione di attivazione $\sigma(z)$ per produrre il proprio output.
+### Perché servono
+Senza funzioni di attivazione non lineari, la composizione di più strati lineari o affini resterebbe una trasformazione lineare o affine. Le attivazioni non lineari permettono alla rete di rappresentare relazioni più complesse.
+### Funzioni principali
+- **Soglia binaria**: restituisce 1 se $z\ge 0$ e 0 altrimenti. La derivata è zero quasi ovunque e non è adatta all'addestramento basato sulla discesa del gradiente.
+- **Sigmoide o funzione logistica**: $\sigma(z)=\frac{1}{1+e^{-z}}$ produce valori tra 0 e 1. La derivata è $\sigma'(z)=\sigma(z)(1-\sigma(z))$ e raggiunge il massimo $0{,}25$ in $z=0$. Nelle reti profonde, nelle regioni di saturazione la derivata diventa molto piccola; moltiplicando questi gradienti lungo molti strati può verificarsi la scomparsa del gradiente.
+- **Tangente iperbolica o tanh**: produce valori tra $-1$ e 1 ed è centrata intorno a zero. Anche questa funzione satura agli estremi, dove la derivata si avvicina a zero.
+- **ReLU**: $f(z)=\max(0,z)$ azzera gli input negativi e lascia invariati quelli positivi. Per $z>0$ la derivata è 1, caratteristica che può mitigare la scomparsa del gradiente per i neuroni attivi; per $z<0$ è 0.
+### Ruolo nella backpropagation
+La backpropagation calcola le derivate dell'errore rispetto ai parametri usando la regola della catena. Le derivate delle attivazioni contribuiscono al gradiente che attraversa ciascuno strato, influenzando l'efficacia degli aggiornamenti dei pesi.
