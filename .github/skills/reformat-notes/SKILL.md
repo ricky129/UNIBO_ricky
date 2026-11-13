@@ -27,6 +27,8 @@ When asked to reformat study notes, edit the requested note directly. Preserve i
 ## Organization and scope
 
 - Read the whole note before editing. Group related material under descriptive headings and use heading levels to show the hierarchy.
+- Reorder and refactor sentences, explanations, and topics when the material is disorganized or disconnected. This can include adding, removing, or rewriting text to improve the flow, eliminate repetition, and preserve the essential context.
+- When two topics clearly belong together but the transition is abrupt or important context is missing, add a brief linking explanation or a small connecting subsection. Include only what is needed to make the relationship and progression clear.
 - Keep material in the current chapter while it explains, applies, or provides relevant context for that chapter's main subject.
 - When the note clearly changes to a distinct subject, make that transition a new top-level chapter (`#`); make its subsections `##` and lower levels as appropriate. Do not split a topic merely because one formula or method is also used elsewhere.
 - Distinguish a method's specific assumptions and formulas from general mathematical tools it uses. For example, in Naïve Bayes, conditional-independence factorization is a model assumption, while taking logarithms to turn products into sums is a general property.
