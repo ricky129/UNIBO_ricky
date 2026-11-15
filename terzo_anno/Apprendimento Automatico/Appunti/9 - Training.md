@@ -54,8 +54,9 @@ Per vedere il passaggio dal livello di output al penultimo, si pone $l=L-1$ in B
 $$
 \delta^{L-1}=(W^L)^\mathsf{T}\delta^L\odot\sigma'(z^{L-1}).
 $$
+**Per ottenere il vettore delta** $\delta^{L-1}$ **del layer corrente** $L-1$**, si moltiplica la matrice dei pesi trasposta del layer successivo** $L$ **per il vettore delta dello stesso layer successivo** $L$**, e si esegue il prodotto di Hadamard con la derivata della funzione di attivazione calcolata sull'ingresso pesato** $z^{L-1}$ **del layer corrente.**
+
 Si ottiene il vettore delle derivate dell'errore rispetto agli input pesati del penultimo livello, $\delta^{L-1}=\frac{\partial E}{\partial z^{L-1}}$. BP2 si riapplica poi ai livelli precedenti fino al primo.
 **BP3 e BP4, gradienti dei parametri.** Una volta calcolato il delta di un livello, BP3 dà il gradiente rispetto al bias di ciascun neurone, mentre BP4 dà quello rispetto ai pesi che arrivano a quel neurone. Questi gradienti indicano come aggiornare i parametri per ridurre la loss.
-**Idea da ricordare per l'esame:** BP1 avvia il calcolo dal livello di output; BP2 propaga le sensibilità all'indietro applicando la regola della catena; BP3 e BP4 ricavano i gradienti di bias e pesi. È importante capire questa sequenza e il significato delle formule, non memorizzare la dimostrazione o svolgere prodotti numerici matrice-vettore.
 ## Backpropagation e scomparsa del gradiente
 La BP2 mostra che il gradiente di un livello dipende da quello del livello successivo, dalla matrice dei pesi e dalla derivata dell'attivazione. Nella sigmoide, $\sigma'(z)=\sigma(z)(1-\sigma(z))$ e quindi $0\le \sigma'(z)\le 0{,}25$. Nei livelli in cui la sigmoide è satura, la derivata è vicina a zero; propagando il gradiente attraverso molti livelli, i fattori piccoli possono contribuire alla **scomparsa del gradiente**, rendendo l'aggiornamento dei primi strati molto debole. Non dipende soltanto dalla sigmoide: anche i pesi influenzano il gradiente. ReLU può attenuare il problema per i neuroni attivi, ma il gradiente è nullo per input negativi.
