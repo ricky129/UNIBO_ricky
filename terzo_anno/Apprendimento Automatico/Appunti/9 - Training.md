@@ -54,9 +54,42 @@ Per vedere il passaggio dal livello di output al penultimo, si pone $l=L-1$ in B
 $$
 \delta^{L-1}=(W^L)^\mathsf{T}\delta^L\odot\sigma'(z^{L-1}).
 $$
-**Per ottenere il vettore delta** $\delta^{L-1}$ **del layer corrente** $L-1$**, si moltiplica la matrice dei pesi trasposta del layer successivo** $L$ **per il vettore delta dello stesso layer successivo** $L$**, e si esegue il prodotto di Hadamard con la derivata della funzione di attivazione calcolata sull'ingresso pesato** $z^{L-1}$ **del layer corrente.**
-
-Si ottiene il vettore delle derivate dell'errore rispetto agli input pesati del penultimo livello, $\delta^{L-1}=\frac{\partial E}{\partial z^{L-1}}$. BP2 si riapplica poi ai livelli precedenti fino al primo.
+Nel caso particolare $l=L-1$, **Per ottenere il vettore delta $\delta^{L-1}$ del livello corrente $L-1$, si moltiplica la matrice dei pesi trasposta del livello successivo $L$ per il vettore delta dello stesso livello, quindi si esegue il prodotto di Hadamard con la derivata della funzione di attivazione calcolata sull'input pesato $z^{L-1}$ del livello corrente.**
+Il risultato è il vettore delle derivate dell'errore rispetto agli input pesati del penultimo livello, $\delta^{L-1}=\frac{\partial E}{\partial z^{L-1}}$. BP2 si riapplica poi ai livelli precedenti fino al primo.
 **BP3 e BP4, gradienti dei parametri.** Una volta calcolato il delta di un livello, BP3 dà il gradiente rispetto al bias di ciascun neurone, mentre BP4 dà quello rispetto ai pesi che arrivano a quel neurone. Questi gradienti indicano come aggiornare i parametri per ridurre la loss.
 ## Backpropagation e scomparsa del gradiente
-La BP2 mostra che il gradiente di un livello dipende da quello del livello successivo, dalla matrice dei pesi e dalla derivata dell'attivazione. Nella sigmoide, $\sigma'(z)=\sigma(z)(1-\sigma(z))$ e quindi $0\le \sigma'(z)\le 0{,}25$. Nei livelli in cui la sigmoide è satura, la derivata è vicina a zero; propagando il gradiente attraverso molti livelli, i fattori piccoli possono contribuire alla **scomparsa del gradiente**, rendendo l'aggiornamento dei primi strati molto debole. Non dipende soltanto dalla sigmoide: anche i pesi influenzano il gradiente. ReLU può attenuare il problema per i neuroni attivi, ma il gradiente è nullo per input negativi.
+La BP2 mostra che, applicandola ripetutamente, il gradiente dei primi livelli diventa una lunga sequenza di prodotti tra matrici dei pesi trasposte e derivate delle funzioni di attivazione. Per capire perché questi prodotti possano diventare molto piccoli, è utile osservare il comportamento della sigmoide quando satura.
+
+> [!NOTE] Quando la sigmoide si dice "satura"
+> La funzione sigmoide, definita da $\sigma(x)=\frac{1}{1+e^{-x}}$, si dice **satura** quando l'input $x$ assume valori molto grandi in modulo, cioè molto positivi oppure molto negativi.
+>
+> In queste regioni la curva si appiattisce e l'uscita tende ai suoi valori limite:
+>
+> - per $x\to+\infty$, l'output tende a $1$;
+> - per $x\to-\infty$, l'output tende a $0$.
+>
+> **Conseguenza sulla derivata.** L'effetto principale della saturazione riguarda la derivata prima:
+> $$\sigma'(x)=\sigma(x)(1-\sigma(x)).$$
+> Quando l'output di $\sigma(x)$ si avvicina a $0$ oppure a $1$, il prodotto $\sigma(x)(1-\sigma(x))$ tende a zero. La derivata assume invece il valore massimo nel punto $x=0$: poiché $\sigma(0)=0{,}5$, si ha $\sigma'(0)=0{,}25$.
+>
+> **Impatto sulla backpropagation.** La BP2 richiede di moltiplicare il gradiente del livello successivo per la derivata della funzione di attivazione del livello corrente, $\sigma'(z^l)$. Se i neuroni sono in saturazione, la derivata locale è quasi nulla e il prodotto di Hadamard riduce fortemente il segnale d'errore durante la retropropagazione. Di conseguenza, l'aggiornamento dei pesi nei livelli precedenti diventa molto debole, generando il fenomeno della **scomparsa del gradiente**, o *vanishing gradient*.
+>
+> La ReLU è definita da:
+> $$
+> \operatorname{ReLU}(z)=\max(0,z).
+> $$
+> La sua derivata è:
+> $$
+> \operatorname{ReLU}'(z)=
+> \begin{cases}
+> 1 & \text{se } z>0,\\
+> 0 & \text{se } z<0.
+> \end{cases}
+> $$
+> Nel punto $z=0$ la funzione non è derivabile; in pratica si sceglie una convenzione. La ReLU può attenuare il problema per i neuroni attivi, perché la derivata vale $1$, ma il gradiente è nullo per input negativi. Il comportamento del gradiente non dipende soltanto dalla funzione di attivazione: anche i valori dei pesi influenzano il prodotto complessivo.
+# Quindi
+La sigmoide può causare la **scomparsa del gradiente nei layer profondi** perché la sua derivata è sempre al massimo 0,25 e diventa quasi zero quando è satura.
+La ReLU è spesso preferita nei layer nascosti perché:
+- per input positivi ha derivata 1, quindi il gradiente si propaga meglio;
+- per input negativi ha derivata 0, causando però il problema dei neuroni morti.
+Quindi la conclusione è: sebbene non elimini tutti i problemi, **la RELU tende a ridurre il vanishing gradient rispetto alla sigmoide nei layer nascosti**. La sigmoide resta utile, ad esempio, nell'ultimo layer di una classificazione binaria, dove produce un valore interpretabile come probabilità.
