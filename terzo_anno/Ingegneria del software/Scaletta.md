@@ -1,79 +1,79 @@
-Ecco una **scaletta dettagliata dei moduli e degli argomenti chiave** da studiare per l'esame di Ingegneria del Software, strutturata sulla base del programma e delle prove d'esame presenti nei materiali del corso.
+# 1. **Fondamenti di Ingegneria del software e ciclo di vita**
+> Lucidi: [[Lucidi/1 La produzione del sw.pdf|1 La produzione del sw]] · [[Lucidi/2_ing_sw.pdf|2_ing_sw]]
+
+- **Definizione e natura della disciplina**: l'Ingegneria del software come disciplina metodologica ed empirica.
+- **Ciclo di vita del software**: le fasi di analisi dei requisiti, progettazione, codifica, testing, deployment e manutenzione.
+- **Vincoli di progetto**: il triangolo di ferro composto da tempo, costo e scopo.
+- **Economia e attributi del software**: differenza tra attributi interni ed esterni del software e gestione dei costi di manutenzione.
 
 ---
 
-### 1. Introduzione all'Ingegneria del Software e Ciclo di Vita (SDLC)
+# 2. **Ingegneria dei requisiti e modellazione UML**
+> Lucidi: [[Lucidi/6_requisiti_2026_v3 - 6_requisiti_2026_v3.pdf|6_requisiti_2026_v3]] · [[Lucidi/A2026.IS.L01.IntroUML.P1.pdf|IntroUML P1]] · [[Lucidi/A2026.IS.L01.IntroUML.P2.pdf|IntroUML P2]]
 
-- **Concetto di Ingegneria del Software**: definizione come disciplina metodologica ed empirica per lo sviluppo, la manutenzione e la misura della qualità del software.
-- **Ciclo di Vita del Software (SDLC)**: le fasi fondamentali di analisi dei requisiti, progettazione architetturale e di dettaglio, codifica e debugging, testing/verifica, deployment e manutenzione.
-- **Aspetti Economici e Produttività**: stima dello sforzo (_effort_, espresso in persone-tempo), misura della produttività (LoC/effort) e costi del software (con focus sulla manutenzione come fase economicamente prevalente).
-- **Sfide e Miti**: il mito del _"Silver Bullet"_, la legge di Brooks e il ruolo dell'Intelligenza Artificiale (LLM) nelle varie fasi del ciclo di vita.
-
----
-
-### 2. Ingegneria dei Requisiti
-
-- **Classificazione dei Requisiti**: distinzione tra requisiti funzionali, non funzionali/di qualità e vincoli (a livello business, utente e sistema).
-- **Qualità e Misurabilità**: utilizzo del modello **ISO/IEC 25010:2023** per trasformare requisiti informali e vaghi in metriche verificabili.
-- **Formati di Specifica**:
-    - **Casi d'Uso (Use Case)**: struttura, attori, scenari e relazioni di estensione (`extend`) e inclusione (`include`).
-    - **User Story**: stesura tramite tecniche agili e criteri di accettazione verificabili (es. formato Gherkin o EARS).
+- **Tipologie di requisiti**: distinzione tra requisiti funzionali, requisiti di qualità e vincoli di sistema.
+- **Standard di qualità**: classificazione delle caratteristiche di qualità secondo il modello ISO/IEC 25010.
+- **Tecniche di specifica**: modellazione dei requisiti mediante Use Case con relazioni di `include` ed `extend`, e User Story con criteri di accettazione formulati in Gherkin o EARS.
+- **Diagrammi UML per l'analisi e la progettazione**: diagrammi delle classi, di attività, di sequenza, di stato e dei pacchetti.
 
 ---
 
-### 3. Processi di Sviluppo, Agilità e Frameworks
+# 3. **Framework Essence e Alpha States**
+> Lucidi: [[Lucidi/02_Alpha_States_and_Project_Health.pptx|Alpha States & Project Health]] · [[Lucidi/03_Essentializing_Practices.pptx|Essentializing Practices]] · [[Lucidi/CF01.GettingStarted.pdf|CF01 Getting Started]] · [[Lucidi/CF03.StudioAndPDSL.pdf|CF03 Studio & PDSL]]
 
-- **Sviluppo Iterativo vs Sequenziale**: motivazioni teoriche e pratiche del modello iterativo basato su cicli di feedback ravvicinati.
-- **Metodologie Agili e Extreme Programming (XP)**: principi del Manifesto Agile, pratiche di Test-Driven Development (TDD), refactoring, integrazione continua (CI) e rilascio continuo.
-- **Framework Scrum**:
-    - **Ruoli**: Product Owner, Scrum Master, Developers.
-    - **Eventi**: Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective.
-    - **Artefatti e Impegni**: Product Backlog, Sprint Backlog, Incremento, Definition of Done (DoD).
-    - **Metriche Agili**: velocità del team e lettura dei grafici _Burndown_.
-- **Framework Essence (OMG)**: il Kernel, i tre domini (Cliente, Soluzione, Endeavor) e il tracciamento dello stato tramite gli _Alpha_ (Requisiti, Sistema Software, Lavoro, Team, Modo di Lavorare).
+- **Architettura dello standard OMG Essence**: framework agnostico per descrivere e migliorare i processi di sviluppo.
+- **Aree di interesse del Kernel**: Cliente, Soluzione e Impresa.
+- **I 7 Alpha del Kernel**: Opportunity e Stakeholders per il Cliente, Requirements e software System per la Soluzione, Work, Team e Way of Working per l'Impresa.
+- **Stati degli Alpha e Checkpoint**: monitoraggio oggettivo dello stato di salute del progetto tramite i criteri di progresso degli stati.
+- **Essentializing Practices**: descrizione delle pratiche in otto parti tramite Alpha di pratica, Work Products, Attività, Competenze e Pattern.
 
 ---
 
-### 4. Modellazione Object-Oriented e UML
+# 4. **Processi Agili e Scrum in Essence**
+> Lucidi: [[Lucidi/3 processi agili (rev) - 3 processi agili.pdf|3 Processi Agili]] · [[Lucidi/4 Scrum_v2.pdf|4 Scrum v2]] · [[Lucidi/04_Scrum_Through_Essence.pptx|Scrum Through Essence]]
 
-- **Fondamenti OO**: classi, oggetti, ereditarietà, polimorfismo, _late binding_, distinzione concettuale e sintattica tra _overloading_ e _overriding_.
-- **Diagrammi UML per l'Esame Pratico**:
-    - **Diagramma delle Classi**: estrazione di classi, attributi, metodi e relazioni (associazione, aggregazione, composizione, ereditarietà) da un testo descrittivo.
-    - **Diagramma dei Casi d'Uso**: modellazione delle funzionalità utente.
-    - **Diagramma di Attività**: rappresentazione di flussi di lavoro o logiche operative.
+- **Principi e pratiche agili**: concetti di Extreme Programming come Test-Driven Development, refactoring, integrazione continua e proprietà collettiva.
+- **Framework Scrum**: ruoli di Product Owner, Scrum Master e Team, eventi di Sprint Planning, Daily Scrum, Review e Retrospective, ed artefatti come Product Backlog, Sprint Backlog ed Incremento con la Definition of Done.
+- **Modellazione di Scrum in Essence**: definizione dello Sprint come sotto-Alpha di Work e del Product Backlog Item come sotto-Alpha di Requirements.
 
 ---
 
-### 5. Progettazione Architetturale e Design Patterns
+# 5. **Design patterns e architettura del software**
+> Lucidi: [[Lucidi/A2025.IS.L02.DesignPatterns.pdf|Design Patterns]] · [[Lucidi/A2025.IS.L03.softwareArchitectures.pdf|software Architectures]] · [[Lucidi/L04.FocusOnJavaStrategyPattern.pdf|Focus: Java Strategy Pattern]]
 
-- **Principi di Architettura**: scomposizione modulare, accoppiamento (_coupling_), coesione (_cohesion_), _information hiding_ e modularità.
-- **Design Patterns (Gang of Four)**:
-    - **Creazionali**: Singleton, Factory Method, Abstract Factory, Builder, Prototype/Clone.
+- **Principi di progettazione modulare**: accoppiamento, coesione e information hiding.
+- **Design Patterns della banda dei quattro**:
+    - **Creazionali**: Singleton, Factory Method, Abstract Factory, Builder, Prototype.
     - **Strutturali**: Decorator, Proxy.
-    - **Comportamentali**: Strategy (con focus applicativo), Visitor, Chain of Responsibility, Mediator.
+    - **Comportamentali**: Strategy, Visitor, Chain of Responsibility, Mediator.
+- **Focus sullo Strategy Pattern**: struttura e applicazione del pattern nei linguaggi ad oggetti.
 
 ---
 
-### 6. Qualità del Software, Testing e Verifica (V&V)
+# 6. **Programmazione e linguaggi: Java, C++ e Python**
+> Lucidi: [[Lucidi/L04.FocusOnJavaStrategyPattern.pdf|Focus: Java Strategy Pattern]] · [[Lucidi/20250922.TemplatesInCpp.pdf|Templates in C++]] · [[Lucidi/20250922.ExtraLectureOnVF.ppt|Extra Lecture: Virtual Functions]] · [[Lucidi/L05.softwareEngineeringInPython.pdf|SW Engineering in Python]] · [[Lucidi/L05.softwareEngineeringInPython.Updated.pdf|SW Engineering in Python (Updated)]]
 
-- **Tassonomia dei Malfunzionamenti**: distinzione formale tra errore (umano), difetto (_fault/bug_ nel codice) e guasto (_failure_ in esecuzione).
-- **Tecniche di Testing**:
-    - **Black-box Testing**: test funzionale basato su specifiche di ingresso/uscita.
-    - **White-box Testing**: test strutturale basato sulla conoscenza del codice sorgente.
-    - **Criteri di Copertura White-box**: copertura dei comandi (_statement_), delle decisioni (_branch_) e dei cammini (_path_).
-- **Misurazione della Qualità e Analisi Statica**:
-    - Metodologia **Goal-Question-Metric (GQM)**.
-    - Metrice di complessità: Complessità Ciclomatica di McCabe e Lines of Code (LOC).
-    - Analisi statica del codice (es. Quality Gate con SonarQube).
-- **Testing del Codice Generato da AI/LLM**: rischi legati ad allucinazioni (es. dipendenze inesistenti o _slopsquatting_), verifica della sicurezza e debito tecnico.
+- **Concetti di orientamento agli oggetti**: late binding, ereditarietà virtuale, distinzione tra overloading ed overriding.
+- **Polimorfismo parametrico**: confronto tra i generici in Java e l'uso dei template con specializzazione in C++.
+- **Python nell'Ingegneria del software**: implementazione dei decorator e gestione del codice modulare.
 
 ---
 
-### 7. Linguaggi di Programmazione e Paradigmi
+# 7. **Qualità del moftware, testing e metriche**
+> Lucidi: [[Lucidi/14_sw_quality_2026.pdf|14 SW Quality 2026]]
 
-- **C++**: ereditarietà virtuale, polimorfismo parametrico tramite Template e specializzazione dei template.
-- **Java**: interfacce e classi astratte, implementazione dei pattern comportamentali (es. Strategy) e caratteristiche del type system (es. assenza di metaclassi).
-- **Python**: supporto alla programmazione OO, utilizzo di decoratori, type hints, riflessione e introspezione.
-- **Cenni sui Paradigmi**: programmazione logica (Prolog) in contrapposizione ai paradigmi imperativo, OO e funzionale.
+- **Concetti base della qualità**: distinzione tra errore, difetto e guasto.
+- **Verifica e Validazione**: differenza tra assicurarsi di costruire il prodotto nel modo giusto e costruire il prodotto giusto.
+- **Piramide dei test**: test di unità, di integrazione, di sistema e di accettazione.
+- **Tecniche di testing**:
+    - **Black-box**: partizione in classi di equivalenza, analisi dei valori limite e test basati su casi d'uso.
+    - **White-box**: criteri di copertura dei comandi, delle decisioni e dei cammini, e calcolo della complessità ciclomatica.
+- **Misurazione della qualità**: approccio Goal-Question-Metric e configurazione dei Quality Gate nelle pipeline di rilascio.
 
 ---
+
+# 8. **Ingegneria del software assistita da IA e LLM**
+> Lucidi: [[Lucidi/05_Essence_Games_and_LLM_Assisted_Development.pptx|Essence Games & LLM-Assisted Development]] · [[Lucidi/Il-Futuro-dellIngegneria-del-software.pptx|Il Futuro dell'Ingegneria del software]]
+
+- **Modalità di utilizzo dei modelli di linguaggio**: utilizzo degli LLM come Assistente, Collaboratore o Agente nel ciclo di vita software.
+- **Sicurezza e qualità del codice generato**: impatto del codice generato sugli Alpha di Essence, verifica indipendente dei test, gestione delle allucinazioni e controllo del debito tecnico.

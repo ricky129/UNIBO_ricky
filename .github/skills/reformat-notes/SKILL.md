@@ -13,6 +13,7 @@ When asked to reformat study notes, edit the requested note directly. Preserve i
 - Remove em dashes and other conspicuous AI-style phrasing. Prefer commas, colons, or separate sentences.
 - Avoid parentheses used only to introduce a synonym or alternate heading label. Prefer wording such as “L'assunzione *naïve* o indipendenza condizionale” instead of “L'assunzione *naïve* (indipendenza condizionale)”. Keep parentheses when they are needed for mathematical notation, abbreviations, or genuinely useful asides.
 - Replace examples in parentheses with a colon or a comma when that reads more naturally, for example “Riconoscimento di immagini: cifre MNIST”.
+- Rimuovi le maiuscole dove non necessarie: converti in minuscolo le maiuscole superflue (title case in stile inglese, iniziali maiuscole arbitrarie in intestazioni o elenchi), mantenendole solo dove obbligatorie per la grammatica (inizio frase o periodo), nomi propri o acronimi/sigle tecniche consolidate (ad es. CPU, RAM, OS, FIFO, LRU).
 - Remove duplicated explanations, stray transcription artifacts, malformed list numbering, and unclear or overly emphatic prose. Do not add filler or unsupported claims.
 - Do not add blank lines between consecutive prose paragraphs; follow the spacing style already used in the note. Keep blank lines only where needed for Markdown elements to render correctly.
 
