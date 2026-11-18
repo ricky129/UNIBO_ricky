@@ -19,7 +19,7 @@ Si può usare un pattern ciclico, dove ogni carattere viene tradotto usando un p
 
 # Data Encryption Standard
 
-USA 1993. Chiave simmetrica di 56 bit, usata per cifrare il testo in chiaro diviso in blocchi da 64 bit. **Catena di blocchi**: concatenarsi della casualità tra tutti i blocchi della sequenza. Viene usata la stessa funzione per tutti i blocchi ma con 16 diverse chiavi da 48 bit (vedi implementazione algebrica in [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Sicurezza#Funzione DES|Funzione DES (Sistemi Operativi)]]). **3DES**: encripta 3 volte con 3 diverse chiavi. Non è noto se esiste una **backdoor**. Decrittazione di forza bruta impiega 1s con DES e 149 trilioni di anni con AES.
+USA 1993. Chiave simmetrica di 56 bit, usata per cifrare il testo in chiaro diviso in blocchi da 64 bit. **Catena di blocchi**: concatenarsi della casualità tra tutti i blocchi della sequenza. Viene usata la stessa funzione per tutti i blocchi ma con 16 diverse chiavi da 48 bit (vedi implementazione algebrica in [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Teoria/Sicurezza#Funzione DES|Funzione DES (Sistemi Operativi)]]). **3DES**: encripta 3 volte con 3 diverse chiavi. Non è noto se esiste una **backdoor**. Decrittazione di forza bruta impiega 1s con DES e 149 trilioni di anni con AES.
 
 # Public key Cryptography
 
