@@ -32,3 +32,29 @@ La CPU viene assegnata al processo ready che ha la minima durata del CPU burst s
 **non-preemeptive**: il processo corrente esegue fino al completamento del suo CPU burst: **Shortest next CPU burst first**.
 **preemptive**: il processo corrente può essere messo nella coda ready, se arriva un processo con un CPU burst più breve di quanto rimane da eseguire al processo corrente: **Shortest remaining time first**.
 ## Round robin
+- time slice, regolato da un timer I/O.
+**Vantaggi**: facile da implementare.
+**Svantaggi**: non tutti i processi sono uguali: un client di posta può aspettare mezzo secondo, ma la riproduzione di un video no.
+![[Pasted image 20261118150001.png]]
+## Scheduling a priorità
+- Ogni processo ha una specifica **priorità** che può essere:
+	- **statica**: definita dal sistema operativo, come SJF o definita a livello utente; rischio di starvation;
+	- **dinamica**: cambia e.g., aging.
+- **A classi di priorità**:
+	- una coda ready per ogni classe di priorità, viene scelto il primo processo della coda di priorità più alta e.g., server -> utente interattivi -> utente normali.
+- **Real-time**:
+	- **hard real-time**: la deadline di esecuzione non deve essere superata, e.g., centrali nucleari;
+	- **soft real-time**: errori occasionali sono tollerabili, e.g., ricostruzione audio-video.
+	- **processi periodici**: vengono attivati a cadenza regolare.
+	- **processi aperiodici**: vengono scatenati da un evento sporadico.
+	- **Rate monotonic**: politica di scheduling:
+		- ogni processo periodico deve completare entro il suo periodo;
+		- tutti i processi sono indipendenti;
+		- la preemption avviene istantaneamente e senza overhead.
+		- priorità statica;
+		- processi con frequenza più alta hanno priorità più alta;
+		- coda prioritaria con preemption.
+	- **Earliest deadline first**: politica di scheduling:
+		- processi periodici;
+		- viene scelto il processo che ha la deadline più prossima;
+		- priorità dinamica perché la priorità relativa di due processi varia in momenti diversi.
