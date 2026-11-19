@@ -57,8 +57,14 @@ Quando tutti i frame fisici sono occupati e si verifica un page fault, il kernel
  - Coppia $(0, 1)$: non usata di recente ma modificata, richiede salvataggio su swap.
  - Coppia $(1, 0)$: usata di recente ma pulita.
  - Coppia $(1, 1)$: usata di recente e modificata, candidata peggiore.
-
-### Dinamica dei processi: working set e thrashing
+# Prestazioni speciali
+## Loading dinamico
+Consente di poter caricare alcune routine di libreria solo quando vengono richiamate.
+**Vantaggi**: risparmio di memoria.
+**Svantaggi**: può causare problemi di versioning.
+## Linking
+**Statico**: le routine di libreria vengono copiate subito in ogni programma che le usa, come `printf` in C. Eseguibili più pesanti.
+## Dinamica dei processi: working set e thrashing
 - **Principio di località**: i processi concentrano gli accessi su un sottoinsieme limitato di pagine durante ciascuna fase di calcolo, secondo località spaziale e temporale.
 - **Working set $W(t, \Delta)$**: insieme delle pagine referenziate dal processo nell'intervallo temporale più recente di ampiezza $\Delta$.
 - **Thrashing**:
