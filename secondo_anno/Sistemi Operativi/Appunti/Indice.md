@@ -64,9 +64,13 @@
 - [[Sicurezza|Sicurezza nei Sistemi Operativi]]
   - *Micro-argomenti*: Autenticazione (utenti, gruppi, UID/GID) • Modelli di autorizzazione: DAC (Discretionary Access Control) vs MAC • Matrice degli accessi, Access Control List (ACL) e Capability • Permessi Unix standard (rwx per owner, group, others) • Bit speciali: SUID (SetUID), SGID, Sticky bit.
 
-### Esercizi e Ragionamento per lo Scritto
-- [[Esercizi|Quesiti ed Esercizi d'Esame di Teoria]]
-  - *Micro-argomenti*: Domande non nozionistiche del Prof. Davoli su tempi di turnaround/scheduling, calcolo overhead di context switch, gestione memoria e paging.
+### Gestione della Memoria e Memoria Virtuale
+- [[Memoria|Gestione della Memoria e Paginazione]]
+  - *Micro-argomenti*: Binding (compilazione, caricamento, esecuzione) • TLB Miss vs Page Fault • Algoritmi di rimpiazzamento (MIN, FIFO, Anomalia di Belàdy, LRU, Second Chance / Orologio) • Località dei riferimenti, Working Set e Thrashing.
+
+### CPU Scheduling e Risorse
+- [[Scheduling|CPU Scheduling]] • [[Threads|Modelli di Thread]] • [[Algoritmo del banchiere|Allocazione Risorse e Deadlock]]
+  - *Micro-argomenti*: Diagrammi di Gantt, algoritmi FCFS, SJF/SRTF, Round Robin, scheduling a priorità e real-time (Rate Monotonic, EDF) • Algoritmo del banchiere (stati safe/unsafe) e grafi di Holt.
 
 ---
 

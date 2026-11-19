@@ -15,7 +15,7 @@ fase 3
 
 Singolo processore, architettura RISC V.
 
-![image.png](../../../../media/PandOSsh_image.png)
+![[PandOSsh_image.png]]
 
 Modello già fatto, da implementare le funzionalità, file di test già fatto. Nel file da scaricare c’è un modulo `list.h` che implementa delle liste generiche.
 

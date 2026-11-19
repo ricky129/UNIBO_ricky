@@ -42,7 +42,7 @@ Con il codice attuale, quando è vera sia la condizione del read che del write, 
 
 # Codice
 
-![image.png](Problema_dei_lettori_scrittori_image.png)
+![[Problema_dei_lettori_scrittori_image.png]]
 
 # Spiegazione del codice
 
@@ -90,6 +90,6 @@ La `SIGNAL();` in fondo fa il passaggio del testimone (la mutua esclusione): con
 
 # Codice no starvation
 
-![image.png](Problema_dei_lettori_scrittori_image_1.png)
+![[Problema_dei_lettori_scrittori_image_1.png]]
 
 Quando nr == 0 viene mandato avanti uno scrittore, quando uno scrittore termina vengono mandati avanti tutti i lettori che si erano accodati. Scrittori e coda di lettori si alternano.

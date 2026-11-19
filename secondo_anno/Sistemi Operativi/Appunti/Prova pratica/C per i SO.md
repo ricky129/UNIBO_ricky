@@ -47,9 +47,30 @@ In sintesi, `wait()` è uno **strumento di sincronizzazione**: il padre lo usa p
 
 Quando eseguo una fork vengono ereditati tutti i registri CPU tranne il valore di ritorno della fork. Non vengono ereditati PID e PPID.
 
-![image.png](../../../../media/C per i SO_image.png)
+![[C per i SO_image.png]]
 
 In UNIX un file deve avere un nome ma può averne più di uno attraverso gli hard links. Il file esiste fino a che ha almeno un nome.
+
+# Comunicazione avanzata con Segnali e sigqueue
+
+> [!example] Caso di Studio d'Esame: Trasferimento Dati con `sigqueue` (Appello 2026-02-09)
+> - La chiamata di sistema `sigqueue(pid_t pid, int sig, const union sigval value)` estende `kill` permettendo di allegare a un segnale POSIX Real-Time un dato contenuto nella `union sigval`:
+>   ```c
+>   union sigval {
+>       int   sival_int;
+>       void *sival_ptr;
+>   };
+>   ```
+> - **Tecnica di trasmissione a 64 bit**:
+>   - In un'architettura a 64 bit, un puntatore `sival_ptr` ha dimensione pari a 8 byte (64 bit).
+>   - Poiché 8 caratteri ASCII (`char`) occupano esattamente $8 \times 1\text{ byte} = 8\text{ byte}$, è possibile trasmettere una stringa di 8 caratteri per volta all'interno di un singolo segnale senza dover allocare buffer condivisi, impiegando una union tra array di 8 caratteri e puntatore:
+>   ```c
+>   union pack8 {
+>       char str[8];
+>       void *ptr;
+>   };
+>   ```
+>   Assegnando gli 8 caratteri a `str` e passando `ptr` a `value.sival_ptr`, il processo ricevente (con handler registrato via `sigaction` con flag `SA_SIGINFO`) legge la stessa sequenza di 8 byte direttamente da `info->si_value.sival_ptr` (vedi soluzione pratica in [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Laboratorio/C/Sciullo/esercizi_virtuale/1.c|esercizi_virtuale/1.c]]).
 
 ## File di codice sorgente collegati
 

@@ -58,3 +58,22 @@ La CPU viene assegnata al processo ready che ha la minima durata del CPU burst s
 		- processi periodici;
 		- viene scelto il processo che ha la deadline più prossima;
 		- priorità dinamica perché la priorità relativa di due processi varia in momenti diversi.
+
+---
+
+# Casi di Studio ed Esercizi d'Esame
+
+> [!example] Esercizio d'Esame: Analisi di Scheduling con Priorità e Periodicità (Appello 2025-02-15)
+> **Contesto dell'esercizio (`g.1`)**:
+> Si ha un insieme di processi periodici o con priorità concorrenti. In particolare, consideriamo una configurazione stabile in cui:
+> - $P_1$ possiede la **priorità massima**: non appena transita nello stato *Ready*, ottiene immediatamente la CPU diventando *Running* (preemption immediata su qualsiasi altro processo a priorità inferiore).
+> - $P_3$ possiede la **priorità minima**: la sua esecuzione è subordinata a tutti i burst dei processi a priorità più alta.
+> 
+> **Analisi del tempo di completamento e del periodo**:
+> - Se $P_3$ partisse all'istante iniziale $t = 0$, a causa delle interruzioni e preemption dei processi prioritari terminerebbe al tempo $t = 34$.
+> - Se $P_3$ fosse posticipato al momento più favorevole (es. partenza a $t = 2$), terminerebbe comunque al tempo $t = 34$.
+> - Ne consegue che la durata utile minima / periodo minimo ammissibile del ciclo del sistema per garantire il rispetto delle scadenze senza interferenze è pari a **$32$** unità di tempo ($34 - 2 = 32$).
+
+> [!example] Domanda d'Esame: Dimensionamento del Quanto di Tempo per Processi Interattivi (Appello 2024-05-29)
+> **D**: *In uno scheduler Round-Robin con code multilivello, perché è fondamentale aumentare progressivamente il time-slice per le code a priorità inferiore o garantire adeguate finestre ai processi interattivi?*
+> **R**: Senza un adeguato bilanciamento del time slice o meccanismi di aging, i processi interattivi o a priorità bassa andrebbero incontro a **starvation**, non riuscendo mai a completare le proprie operazioni I/O-bound a causa del continuo monopolio della CPU da parte di processi con burst computazionali lunghi.
