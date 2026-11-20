@@ -57,7 +57,7 @@
   - *Micro-argomenti*: Interrupt hardware (asincroni, I/O, timer) vs Trap/Eccezioni software (sincrone, page fault, divisione per zero, syscall) • Tabella dei vettori di interruzione (IVT/IDT) • Salvataggio dello stato del processore (PC, PSW, registri) • Mascheramento interrupt e livelli di priorità • Bottom-half e interrupt handling strutturato.
 
 ### File System e Organizzazione Dati
-- [[File System|File System]]
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Teoria/File System|File System]]
   - *Micro-argomenti*: Astrazione di file e directory • Struttura fisica: Superblock, descrittori inode, tabella dei blocchi • Allocazione: contigua, concatenata, indicizzata • File system gerarchico e hard link vs soft/symbolic link • Coerenza del file system, crash consistency e **Journaling** (write-ahead logging).
 
 ### Sicurezza e Controllo Accessi

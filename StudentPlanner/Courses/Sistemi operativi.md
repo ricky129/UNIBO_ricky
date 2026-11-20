@@ -80,7 +80,7 @@ La prova orale è facoltativa. Per accedere all'orale, è necessario conseguire 
 - [[PandOSsh|Specifiche Progetto PandOSsh]]
 
 ### Argomenti Principali
-- [[Architettura OS|Architettura OS]] | [[Interrupt|Interrupt]] | [[File System|File System]]
+- [[Architettura OS|Architettura OS]] | [[Interrupt|Interrupt]] | [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Teoria/File System|File System]]
 - [[Semafori|Semafori]] | [[Monitor|Monitors]] | [[Problema dei 3 processi|3 Processi]] | [[Problema dei lettori scrittori|Lettori/Scrittori]]
 - [[C per i SO|C per i SO]] | [[Shell scripting|Shell Scripting]] | [[Bash|Bash]] | [[Python scripting|Python]]
 - [[Esercitazioni|Esercitazioni]] | [[Esercizi|Esercizi Scritto]]
