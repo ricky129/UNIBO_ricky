@@ -1,7 +1,7 @@
 # Dispositivi a blocchi e a caratteri
 ## Interfaccia di comunicazione a blocchi
 - Lettura e scrittura di dati a blocchi, tipicamente tra 512 e 1024 byte.
-- Raw I/O: operazioni di read, write e seek direttamente sui blocchi. Il driver fornisce solo l'accesso raw.
+- Raw I/O: operazioni di read, write e seek direttamente sui blocchi.
 - Accesso tramite file system: operazioni di read, write e seek su file, gestite da uno strato software superiore.
 - Accesso tramite memory-mapped I/O: il file viene mappato nello spazio di memoria virtuale del processo e manipolato tramite istruzioni di load e store della CPU.
 ## Interfaccia di comunicazione a caratteri
@@ -21,32 +21,37 @@
 - Politica equa (*fair*).
 - Non minimizza il numero di seek.
 - Esente da starvation.
-![[Pasted image 20261120144252.png]]
+![[Pasted image 20261120154851.png|517]]
 ## SSTF: shortest seek time first
 - Seleziona la richiesta con la distanza minore dalla posizione corrente della testina.
 - In caso di parità di distanza, la direzione viene scelta casualmente.
 - Può provocare starvation per le tracce lontane dalla testina.
-![[Pasted image 20261120144335.png]]
+![[Pasted image 20261120154924.png|562]]
 ## LOOK
 - La testina si muove lungo una direzione prestabilita, servendo le richieste incontrate sul percorso.
 - Quando raggiunge l'ultima richiesta nella direzione corrente, inverte il verso di marcia e serve le richieste opposte.
 - Non arriva fino al bordo fisico del disco se non vi sono richieste oltre l'ultima servita.
 - Efficiente, ma il tempo medio di accesso non è omogeneo: le tracce centrali risultano statisticamente privilegiate.
 - Riduce il rischio di starvation rispetto a SSTF, pur non eliminandolo del tutto.
-![[Pasted image 20261120144417.png]]
+![[Pasted image 20261120154941.png|635]]
 ## C-LOOK
 - Funziona come LOOK, ma la scansione utile avviene in una sola direzione prefissata.
 - Raggiunta l'ultima richiesta nella direzione di marcia, la testina salta direttamente alla richiesta con indirizzo più basso senza servire richieste intermedie durante il tragitto di ritorno.
 - Garantisce un tempo di attesa più uniforme rispetto a LOOK.
-![[Pasted image 20261120144446.png]]
+![[Pasted image 20261120144446.png|627]]
 ## Starvation negli algoritmi di posizionamento
+
+> [!NOTE] Starvation != deadlock
+> - **Starvation**: è l'attesa per un **tempo indefinito** di un processo pronto all'esecuzione, causata da una politica di gestione che continua a privilegiare altri processi. Non si tratta di un blocco logico insuperabile: adottando un'opportuna politica di assegnamento delle risorse il processo può riprendere l'esecuzione.
+> - **Deadlock**: è un blocco **definitivo e permanente** dovuto a una dipendenza circolare sulle risorse, che rende impossibile per i processi coinvolti proseguire l'esecuzione.
+
 La testina può rimanere bloccata sullo stesso cilindro per un tempo indefinito se arrivano continue richieste per quel cilindro. Questo fenomeno si verifica per tre motivi:
 1. **Assenza di seek per lo stesso cilindro**: il seek meccanico del braccio costituisce la fase più lenta dell'accesso; se la testina è già posizionata sul cilindro corretto, serve solo la latenza di rotazione.
 2. **Servizio immediato dei nuovi arrivi**: gli scheduler che ottimizzano il percorso tendono a servire subito i blocchi adiacenti o coincidenti con la posizione corrente.
 3. **Starvation degli altri cilindri**: un flusso continuo di richieste sullo stesso cilindro monopolizza il disco, bloccando l'avanzamento del braccio verso cilindri differenti.
 Questo comportamento non riguarda solo LOOK e C-LOOK, ma si presenta in tutti gli algoritmi di scheduling che privilegiano la vicinanza della testina, inclusi SSTF, SCAN e C-SCAN.
 ## Risoluzione della starvation: tecnica a doppia coda
-- La coda delle richieste viene separata in due sottocode distinte.
+- La coda delle richieste viene separata in due sotto-code distinte.
 - Mentre lo scheduler elabora e soddisfa le richieste della prima coda, tutti i nuovi arrivi vengono inseriti nella seconda coda.
 - Al completamento delle richieste della prima coda, i ruoli delle due code vengono invertiti.
 # RAID
