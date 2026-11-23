@@ -8,15 +8,12 @@
 ---
 
 ## 1. Fondamenti e Metodi di Allocazione
-
 Il File System è il sottosistema del SO incaricato di gestire la memorizzazione persistente di file e directory sui dispositivi di memoria secondaria.
-
 ### 1. Allocazione Contigua
 - I file occupano un insieme di blocchi fisici contigui su disco.
 - **Vantaggi**: Prestazioni eccezionali sia in accesso sequenziale che diretto; tempo di seek della testina ridotto al minimo.
 - **Svantaggi**: Grave frammentazione esterna; difficoltà nell'estendere le dimensioni di un file in scrittura dinamica.
 - **Casi d'uso ideali**: Supporti a sola lettura (CD-ROM, DVD, ISO) o streaming continuo di file multimediali immutabili.
-
 ### 2. Allocazione Concatenata e File Allocation Table (FAT)
 - Ciascun blocco di dati contiene un puntatore al blocco successivo della catena.
 - **Problema originario**: L'accesso diretto richiede di scorrere tutti i blocchi su disco (molteplici seek lenti).
