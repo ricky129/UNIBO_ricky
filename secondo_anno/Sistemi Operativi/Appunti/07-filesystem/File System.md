@@ -1,12 +1,13 @@
 [[Indice|← Sistemi Operativi]]
 
-# File System e Organizzazione dei Dati
-
-> [!NOTE] Obiettivo didattico e d'esame
-> Comprendere le strutture fisiche su disco (Superblock, inode, tabelle dei blocchi), i metodi di allocazione (contigua, FAT, indicizzata), il file system Unix/ext2, la gestione dei link fisici e simbolici, le problematiche di coerenza (journaling) e i livelli di affidabilità RAID.
-
----
-
+# Struttura di un disco
+un disco è diviso in una o piu **partizioni**, porzioni indipendenti del disco che possono ospitare file system distinti. il primo settore di ogni partizione è il boot block, che carica il sistema operativo e lo esegue. il primo settore dei dischi il cosiddetto **master boot record** (MBR), il quale carica i boot blocks.
++ & utilizzato per fare il boot del sistema
++ contiene la **partition table** (tabella delle partizioni)
++ contiene l'indicazione della partizione attiva
+al boot, il MBR viene letto ed eseguito.
+![[Pasted image 20261123105625.png]]
+![[Pasted image 20261123105825.png]]
 ## 1. Fondamenti e Metodi di Allocazione
 Il File System è il sottosistema del SO incaricato di gestire la memorizzazione persistente di file e directory sui dispositivi di memoria secondaria.
 ### 1. Allocazione Contigua
