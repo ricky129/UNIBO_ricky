@@ -33,7 +33,7 @@ Al boot, il MBR viene letto ed eseguito per caricare ed eseguire il **boot block
 Nei sistemi UNIX e Linux, ad esempio `ext2`, `ext3` ed `ext4`, ogni file o directory è rappresentato da una struttura dati fissa su disco chiamata **inode**, ossia *index node*.
 ### Architettura dell'inode
 L'inode contiene tutti i metadati del file. Il nome del file risiede invece nella directory genitrice.
-La mappatura dei blocchi dati in un inode ext2 standard è strutturata a più livelli:
+La mappatura dei blocchi dati in un inode ext2 standard è strutturata a più livelli, in base alla dimensione del file:
 1. **12 puntatori diretti**: puntano direttamente ai primi 12 blocchi dati del file, risultando ideali per file piccoli.
 2. **1 puntatore indiretto singolo**: punta a un blocco su disco che contiene un array di puntatori a blocchi dati.
 3. **1 puntatore indiretto doppio**: punta a un blocco di puntatori, ciascuno dei quali punta a un blocco di puntatori dati.
