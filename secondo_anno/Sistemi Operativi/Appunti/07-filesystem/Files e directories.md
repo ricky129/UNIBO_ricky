@@ -2,19 +2,17 @@
 ## Tipi di file
 ### A seconda della struttura interna
 - **Senza formato o stringa di byte**: file di testo, file ASCII e file sorgente.
-- **Con formato**: file di record, file di database e `a.out`.
+- **Con formato**: file di record, file di database e `.out`.
 ## Struttura dei file
 ### Modelli di strutturazione logica
 - **Sequenze di byte**: il file non possiede alcuna struttura imposta dal sistema operativo.
 - **Sequenze di record logici**: il file è visto come un insieme di record a dimensione fissa o variabile.
 - **File indicizzati**: organizzazione complessa con struttura ad albero, tipica dei database.
 ### Scelte implementative dei sistemi operativi
-- **Scelta minimale**: i file sono considerati semplici stringhe di byte, a parte i file eseguibili il cui formato è dettato dal sistema operativo:
+- **Scelta minimale**: i file sono considerati semplici stringhe di byte, a parte i file eseguibili il cui formato è dettato dal sistema operativo;
   - adottata da UNIX e MS-DOS.
-- **Parte strutturata e parte a scelta dell'utente**: presenza di componenti distinte nello stesso file:
-  - implementata nel classico Macintosh con resource fork e data fork.
+- **Parte strutturata e parte a scelta dell'utente**: presenza di componenti distinte nello stesso file;
 - **Diversi tipi di file predefiniti**: il sistema operativo riconosce e supporta nativamente molteplici strutture interne:
-  - adottata da sistemi storici come VMS e MVS.
 ### Trade-off nel supporto alla struttura dei file
 - **Gestione di più formati nel sistema operativo**:
   - *Svantaggi*: codice del sistema operativo più ingombrante e incompatibilità tra programmi nell'accesso a formati differenti.

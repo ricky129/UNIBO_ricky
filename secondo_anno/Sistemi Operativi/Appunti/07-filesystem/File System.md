@@ -1,14 +1,13 @@
 [[Indice|← Sistemi Operativi]]
 # Struttura di un disco
-Un disco è diviso in una o più **partizioni**, porzioni indipendenti del disco che possono ospitare file system distinti. Il primo settore dei dischi è il **Master Boot Record**, o MBR:
+Un disco è diviso in una o più **partizioni**, porzioni indipendenti del disco che possono ospitare file system distinti. Il primo settore dei dischi è il **Master Boot Record** o MBR:
 - è utilizzato per fare il boot del sistema;
-- contiene la **partition table**, o tabella delle partizioni;
+- contiene la **tabella delle partizioni**;
 - contiene l'indicazione della partizione attiva.
 Al boot, il MBR viene letto ed eseguito per caricare ed eseguire il **boot block**, ossia il primo settore di ogni partizione, che a sua volta carica ed esegue il sistema operativo. Il **superblock** contiene informazioni sul tipo di file system e sui parametri fondamentali della sua organizzazione.
 ![[Pasted image 20261123105625.png]]
 ![[Pasted image 20261123105825.png]]
 # Metodi di allocazione
-Il file system è il sottosistema del SO incaricato di gestire la memorizzazione persistente di file e directory sui dispositivi di memoria secondaria.
 ## Allocazione contigua
 - I file occupano un insieme di blocchi fisici contigui su disco.
 - **Vantaggi**: prestazioni eccezionali sia in accesso sequenziale sia in accesso diretto; tempo di seek della testina ridotto al minimo.
@@ -27,13 +26,13 @@ Il file system è il sottosistema del SO incaricato di gestire la memorizzazione
 > - se il **File A** inizia nel blocco `05`: consultando la cella `05`, troviamo il valore `01`; andando alla cella `01`, troviamo `FF` come terminatore. Dunque il file A è composto dai blocchi `[05, 01]`.
 > - se il **File C** ha quattro blocchi prima del terminatore: per ricostruirlo si parte dal puntatore di directory e si segue la catena di indici saltando di cella in cella fino a `FF`.
 > - **Inconsistenze e anomalie**:
->   - una cella con blocco occupato ma non raggiungibile da nessuna directory, ad esempio `0E`, è un **blocco orfano** e causa spazio perso;
+>   - una cella con blocco occupato ma non raggiungibile da nessuna directory è un **blocco orfano** e causa spazio perso;
 >   - un blocco che punta a sé stesso o una catena ciclica rappresenta un grave **errore strutturale** da loop infinito.
 
 ## Allocazione indicizzata e struttura di ext2
 Nei sistemi UNIX e Linux, ad esempio `ext2`, `ext3` ed `ext4`, ogni file o directory è rappresentato da una struttura dati fissa su disco chiamata **inode**, ossia *index node*.
 ### Architettura dell'inode
-L'inode contiene tutti i metadati del file: proprietario UID, gruppo GID, permessi `rwx`, timestamp di accesso e modifica, dimensione in byte e conteggio link `st_nlink`. Il nome del file risiede invece nella directory genitrice.
+L'inode contiene tutti i metadati del file. Il nome del file risiede invece nella directory genitrice.
 La mappatura dei blocchi dati in un inode ext2 standard è strutturata a più livelli:
 1. **12 puntatori diretti**: puntano direttamente ai primi 12 blocchi dati del file, risultando ideali per file piccoli.
 2. **1 puntatore indiretto singolo**: punta a un blocco su disco che contiene un array di puntatori a blocchi dati.
