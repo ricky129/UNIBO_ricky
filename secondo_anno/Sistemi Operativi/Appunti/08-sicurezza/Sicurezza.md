@@ -121,8 +121,16 @@ Nello sviluppo software, la prevenzione passa dall'uso di:
 - **controlli a tempo di compilazione**: aggiungono controlli sulla dimensione del buffer e che controllano l'indirizzo di ritorno;
 - **run-time**: verificano attivamente le dimensioni degli stack frame, anche tramite funzioni di libreria. 
 ## Altri tipi
-- **Errori tempo controllo/tempo utilizzo**: Un'attacco malevolo viene effettuato nel periodo di tempo subito prima del controllo dei permessi per farlo.
-- **Trojan horse**: 
+- **Errori tempo controllo/tempo utilizzo**: Si tratta di una race condition in cui un programma verifica una risorsa, come i permessi di un file, il saldo di un conto o l'accesso di un utente, e poi agisce su di essa in una fase successiva. Se un utente malintenzionato o un altro processo modifica la risorsa in questo intervallo, il programma agisce su qualcosa che non ha mai verificato. Ad esempio, in questo codice, il programma effettua un controllo di scrittura su `file`, il quale ha esito positivo, ma subito dopo `file` viene sostituito con un file come `/etc/passwd`. Su quest'ultimo non verrà mai controllato il permesso di scrittura perché la riga di codice che ne è responsabile è già passata, e andrà a scriverci sopra.
+```c
+if (access("file", W_OK) != 0) {
+	exit(1);
+}
+fd = open("file", O_WRONLY);
+write(fd, buffer, sizeof(buffer));
+```
+- **Trojan horse**: Un tipo di malware che inganna gli utenti riguardo alle sue vere intenzioni mascherandosi da programma normale. I Trojan si diffondono generalmente tramite tecniche di ingegneria sociale. Sebbene il loro payload possa essere qualsiasi cosa, molte forme moderne agiscono come una backdoor, contattando un controller che può quindi ottenere accesso non autorizzato al dispositivo infetto.
+- **Bombe logiche**: Consiste in una porzione di codice inserito in un programma apparentemente innocuo e che resta latente fino al verificarsi di particolari condizioni che attivano la bomba.
 ## 2. Autenticazione e Gestione delle Password: Il Ruolo del "Salt"
 
 Nei moderni sistemi operativi (incluso Unix/Linux con `/etc/shadow`), le credenziali degli utenti non vengono mai memorizzate in chiaro.
