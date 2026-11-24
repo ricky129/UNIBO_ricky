@@ -32,12 +32,41 @@ Poiché l'operazione di XOR gode della proprietà che $A \oplus B \oplus B = A$:
 $$
 L_{i-1} = R_i \oplus \text{OWF}(K_i, L_i) \quad \text{e} \quad R_{i-1} = L_i
 $$
-Questo processo viene ripetuto per **16 round** per ottenere il testo cifrato (o per decifrare il testo cifrato nel messaggio originale).
+Questo processo viene ripetuto per **16 round** per ottenere il testo cifrato $L_{16}$ e $R_{16}$ (o per decifrare il testo cifrato nel messaggio originale).
 
 *(Vedi approfondimento in: [[UNIBO_ricky/secondo_anno/Reti Di Calcolatori/Appunti/Sicurezza#Data Encryption Standard|Data Encryption Standard in Reti di Calcolatori]])*
 
----
+## Funzione RSA
+- vengono scelti due numeri primi molto grandi **p** e **q** (almeno 100 cifre)
+    
+    
+- si chiami **n=pq**.
+    
+    
+- si sceglie un valore **d** in modo tale che sia primo con **(p-1)(q-1)**
+    
+    
+        
+        
+- sia **e** l'inverso moltiplicativo di **d mod (p-1)(q-1)**
+    
+    
+    - cioé: **de mod (p-1)(q-1)=1**
+        
+        
+- allora
+    
+    
+    - **E(m) = C = mᵉ mod n**
+        
+        
+    - **D(C) = m = Cᵈ mod n**
+        
 
+---
+# Vulnerabilità
+## Buffer overflow
+Fornire ad un programma un insieme di dati di dimensioni superiori a quella prevista. Nel migliore dei casi il programma crasha con un segmentation fault. Nei casi peggiori è possibile che l'attaccante prenda il controllo della macchina. 
 ## 2. Autenticazione e Gestione delle Password: Il Ruolo del "Salt"
 
 Nei moderni sistemi operativi (incluso Unix/Linux con `/etc/shadow`), le credenziali degli utenti non vengono mai memorizzate in chiaro.
