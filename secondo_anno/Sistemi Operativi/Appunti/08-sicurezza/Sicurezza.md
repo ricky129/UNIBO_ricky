@@ -67,6 +67,62 @@ Questo processo viene ripetuto per **16 round** per ottenere il testo cifrato $L
 # Vulnerabilità
 ## Buffer overflow
 Fornire ad un programma un insieme di dati di dimensioni superiori a quella prevista. Nel migliore dei casi il programma crasha con un segmentation fault. Nei casi peggiori è possibile che l'attaccante prenda il controllo della macchina. 
+## Report sul buffer overflow
+
+### 1. Cos'è un buffer overflow
+
+Un buffer overflow è una vulnerabilità causata da una scrittura oltre i limiti di memoria allocati per un buffer, dovuta a controlli assenti o insufficienti sulla lunghezza dell'input. Nell'esempio classico con `char buffer[10]` e `gets(buffer)`, la funzione legge caratteri senza verificare la capacità del buffer, permettendo di scrivere oltre i 10 byte assegnati.
+
+  
+
+Questo comportamento non significa uscire dallo spazio utente per entrare nello spazio del kernel: il buffer, lo stack e i dati adiacenti fanno già parte dello spazio di indirizzamento virtuale del processo in user space. L'overflow consiste nello sconfinare oltre i limiti di una struttura dati all'interno della memoria del processo.
+
+  
+
+### 2. Perché il bug offre una capacità di scrittura non prevista
+
+In condizioni normali, un programma consente di scrivere soltanto entro i confini del buffer allocato. Quando si verifica un overflow, la scrittura prosegue sulle celle di memoria contigue, per esempio nello stack frame o nell'heap.
+
+  
+
+Questo consente di alterare dati o strutture adiacenti, come variabili locali, flag o puntatori, modificando il comportamento del programma anche senza iniettare codice eseguibile.
+
+  
+
+### 3. Meccanismo di dirottamento del controllo e esecuzione di codice
+
+Per eseguire codice iniettato non basta scrivere byte in memoria: occorre deviare il program counter verso l'indirizzo in cui si trovano quelle istruzioni.
+
+  
+
+- **Indirizzo di ritorno, non istruzione di ritorno:** l'istruzione di ritorno, come `ret` o `jalr`, è codice macchina nel segmento eseguibile del programma. L'indirizzo di ritorno è invece un valore salvato sullo stack che indica alla CPU a quale indirizzo riprendere l'esecuzione al termine della funzione.
+    
+- **Sovrascrittura dell'indirizzo di ritorno:** superando la fine del buffer sullo stack, l'input può raggiungere e sovrascrivere la cella contenente l'indirizzo di ritorno originale con un nuovo indirizzo.
+    
+- **Posizione del codice maligno:** i byte dello shellcode devono trovarsi in una zona accessibile e raggiungibile in memoria. Possono essere inseriti all'interno dello stesso buffer oppure in un'altra area dello spazio utente, come un altro buffer o l'heap, facendo puntare l'indirizzo di ritorno sovrascritto al punto esatto di inizio.
+    
+- **Salto ed esecuzione:** quando la funzione termina ed esegue l'istruzione di ritorno, la CPU preleva dallo stack il nuovo indirizzo e carica quel valore nel program counter, iniziando a interpretare ed eseguire i byte presenti a quell'indirizzo.
+    
+
+### 4. Permessi di memoria e indirizzi a runtime
+
+Affinché il salto a codice iniettato abbia successo, entrano in gioco vincoli precisi sulla memoria e sull'indirizzamento:
+
+  
+
+- **Permessi di esecuzione:** la cella dove viene sovrascritto l'indirizzo di ritorno deve essere scrivibile, mentre la pagina di memoria di destinazione verso cui salta il program counter deve avere il permesso di esecuzione. Se lo stack è marcato come non eseguibile, tramite meccanismi come NX o DEP, il salto verso istruzioni collocate sullo stack viene bloccato dalla CPU.
+    
+- **Indirizzi a runtime:** se il salto punta a dati iniettati in memoria, l'indirizzo reale a runtime deve essere noto o ricavabile, sia quando il codice si trova dentro il buffer sia quando si trova in un'altra zona dello spazio utente. Con ASLR attivo, gli indirizzi cambiano a ogni esecuzione, rendendo più complesso individuare il punto esatto senza un leak di informazioni.
+    
+
+### 5. Prevenzione e difese
+
+Nello sviluppo software, la prevenzione passa dall'uso di:
+- **controlli a tempo di compilazione**: aggiungono controlli sulla dimensione del buffer e che controllano l'indirizzo di ritorno;
+- **run-time**: verificano attivamente le dimensioni degli stack frame, anche tramite funzioni di libreria. 
+## Altri tipi
+- **Errori tempo controllo/tempo utilizzo**: Un'attacco malevolo viene effettuato nel periodo di tempo subito prima del controllo dei permessi per farlo.
+- **Trojan horse**: 
 ## 2. Autenticazione e Gestione delle Password: Il Ruolo del "Salt"
 
 Nei moderni sistemi operativi (incluso Unix/Linux con `/etc/shadow`), le credenziali degli utenti non vengono mai memorizzate in chiaro.
