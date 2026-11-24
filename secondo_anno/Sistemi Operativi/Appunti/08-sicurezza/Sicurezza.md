@@ -153,9 +153,9 @@ $$
 
 ---
 
-## 3. Matrice degli Accessi: ACL vs Capability
+## 3. Matrice degli accessi: ACL vs Capability
 
-La protezione delle risorse (file, periferiche, aree di memoria) rispetto ai soggetti (utenti o processi) viene modellata formalmente tramite la **Matrice degli Accessi**, in cui le righe rappresentano i soggetti e le colonne gli oggetti.
+La protezione delle risorse (file, periferiche, aree di memoria) rispetto ai soggetti (utenti o processi) viene modellata formalmente tramite la **matrice degli accessi**, in cui le righe rappresentano i soggetti e le colonne gli oggetti.
 
 Poiché la matrice è quasi interamente sparsa, i sistemi operativi reali la implementano per righe o per colonne:
 
@@ -165,21 +165,20 @@ Soggetto 1 (Alice)      Read, Write                 Read
 Soggetto 2 (Bob)            Read                     -
 ```
 
-### Access Control List (ACL) — Orientata agli Oggetti (Colonne)
+### Access Control List (ACL) — Orientata agli oggetti (colonne)
 - Ad ogni risorsa viene associata una lista esplicita di soggetti con i relativi diritti permessi:
   - Es: File A $\to$ `[Alice: RW, Bob: R]`.
 - Modello classico adottato nei file system Unix/POSIX e Windows NTFS.
 
-### Capability List — Orientata ai Soggetti (Righe)
-- A ciascun soggetto o processo viene associato un insieme di "biglietti" o "titoli di credito" infalsificabili (le **Capability**), che concedono al possessore il diritto di accedere a determinati oggetti.
+### Capability List — Orientata ai soggetti (Righe)
+- A ciascun soggetto o processo viene associato un insieme di "biglietti" o "titoli di credito" infalsificabili chiamati **Capability**, che concedono al possessore il diritto di accedere a determinati oggetti.
 - Il processo presenta la capability al sistema per accedere alla risorsa.
 
 ### Confronto Critico: La Revoca dei Diritti (Revocation)
-Uno dei temi d'esame centrali del Prof. Davoli riguarda la complessità comparata nella **revoca di un diritto**:
 
-| Modello | Complessità di Revoca | Meccanismo Operativo |
-| :--- | :--- | :--- |
-| **ACL** | **Immediata e Semplice** | Basta accedere all'oggetto e cancellare o modificare la riga corrispondente all'utente nella sua ACL. Tutti gli accessi successivi saranno istantaneamente revocati. |
+| Modello        | Complessità di Revoca       | Meccanismo Operativo                                                                                                                                                                                                                                                                                                                                         |
+| :------------- | :-------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ACL**        | **Immediata e Semplice**    | Basta accedere all'oggetto e cancellare o modificare la riga corrispondente all'utente nella sua ACL. Tutti gli accessi successivi saranno istantaneamente revocati.                                                                                                                                                                                         |
 | **Capability** | **Complessa e Dispendiosa** | Poiché le capability sono distribuite in possesso ai soggetti (e possono essere state duplicate o trasmesse a processi figli), ritirarle richiede meccanismi complessi: scansione globale della memoria di tutti i processi, tabelle di indirection con puntatori revocabili, timestamp di scadenza obbligatori, o rigenerazione crittografica delle chiavi. |
 
 ---
@@ -192,8 +191,8 @@ Nei sistemi Unix, il controllo accessi standard sui file adotta un modello DAC (
 
 ### Bit Speciali: SUID, SGID e Sticky Bit
 - **SUID (Set User ID - ottale 4000)**:
-  - Quando un file binario eseguibile ha il bit SUID attivo, chiunque lo esegua assume durante l'esecuzione i privilegi del **proprietario del file** (es. `root`) anziché quelli dell'utente chiamante.
-  - Esempio classico: il comando `/usr/bin/passwd`, che consente a un utente normale di modificare temporaneamente il file protetto `/etc/shadow`.
+  - Quando un file binario eseguibile ha il bit SUID attivo, chiunque lo esegua assume durante l'esecuzione i privilegi del **proprietario del file** anziché quelli dell'utente chiamante.
+  - Esempio classico: il comando `/usr/bin/passwd` che consente a un utente normale di modificare temporaneamente il file protetto `/etc/shadow`.
 - **SGID (Set Group ID - ottale 2000)**:
   - Su file binari: esecuzione con i privilegi del gruppo del file.
   - Su directory: qualsiasi nuovo file creato all'interno eredita automaticamente il gruppo della directory anziché il gruppo primario dell'utente creatore.
