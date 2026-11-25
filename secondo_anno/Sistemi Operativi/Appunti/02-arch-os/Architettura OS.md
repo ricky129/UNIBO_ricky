@@ -1,8 +1,4 @@
 [[Indice|← Sistemi Operativi]]
-
-> [!NOTE] Obiettivo didattico e d'esame
-> Comprendere la struttura del kernel, le modalità operative del processore in dual-mode, il meccanismo delle chiamate di sistema con il relativo context switch, le tecniche di virtualizzazione, tra cui emulazione, virtualizzazione hardware e container, e i compromessi tra kernel monolitico, microkernel e architettura modulare.
-
 # Modalità operative e protezione della CPU
 I moderni sistemi operativi si basano sul supporto hardware per garantire protezione e isolamento tra processi utente e kernel.
 ## Funzionamento dual-mode
@@ -26,7 +22,7 @@ Il bit di protezione nel registro di stato del processore, detto PSW o *Program 
 Il passaggio da user mode a kernel mode avviene unicamente attraverso eventi hardware o istruzioni speciali:
 1. **Interrupt hardware**: eventi asincroni generati da periferiche esterne, come il completamento di un'operazione I/O su disco o il timer.
 2. **Trap ed eccezioni software**: eventi sincroni generati dalla CPU durante l'esecuzione del processo, come divisione per zero, page fault o overflow.
-3. **Chiamate di sistema o system call**: istruzione speciale di trap software, come `sysenter`, `syscall` o `int 0x80` su architetture x86, mediante la quale un processo utente richiede un servizio al sistema operativo.
+3. **System call**: istruzione speciale di trap software, come `sysenter`, `syscall` o `int 0x80` su architetture x86, mediante la quale un processo utente richiede un servizio al sistema operativo.
 Il processore salva lo stato di esecuzione del processo: program counter, registri e PSW, imposta la modalità su *kernel mode* e salta alla routine di gestione indicata nella tabella dei vettori di interruzione.
 
 > [!example]- Caso d'esame: perché una system call non è una normale chiamata di funzione, appello 2019-07-15, esercizio g.2a

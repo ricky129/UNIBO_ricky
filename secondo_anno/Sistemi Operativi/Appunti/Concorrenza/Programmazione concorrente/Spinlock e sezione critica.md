@@ -24,10 +24,47 @@ Gli **svantaggi** sono invece tre:
 - **Come funziona**: nei sistemi a singolo processore l'avvicendamento tra processi avviene tramite interrupt; disabilitandoli all'ingresso della sezione critica e riabilitandoli all'uscita si impedisce qualsiasi cambio di contesto.
 - **Quando conviene**: è utile dentro il kernel su **sistemi uniprocessore** per proteggere le brevi operazioni `P` e `V` dei semafori, avendo cura di riabilitare gli interrupt prima di sospendere un processo.
 - **Quando no**: è altamente pericolosa se lasciata ai processi utente, riduce il grado di reattività del processore e **non funziona sui sistemi multiprocessore**.
-## Soluzioni software pure: Dekker e Peterson
+## Algoritmo di Dekker
 - **Come funziona**: garantiscono tutte le proprietà di correttezza usando esclusivamente variabili condivise e le normali operazioni atomiche di lettura e scrittura in memoria.
 - **Quando conviene**: hanno grande valore didattico e possono teoricamente proteggere le sezioni critiche interne dei semafori.
 - **Quando no**: nella pratica non convengono perché sono complesse, soggette a errori e si basano comunque sul busy waiting, sprecando tempo del processore.
+```c
+// Processo P (simmetrico per Q)
+needp = true;
+turn = Q;
+while (needq && turn != P);
+/* critical section */
+needp = false;
+```
+- **needp** **e** **needq** cambiano a ogni richiesta di ingresso e vengono rimesse a `false` appena il processo esce dalla sezione critica.
+- **turn** viene inizializzata a `P` e **non cambia quando un processo chiede di entrare**, ma soltanto **alla fine** della sezione critica, quando chi esce cede il turno all'altro.
+### Funzionamento
+Per il processo **P**, il comportamento è il seguente, mentre per **Q** è perfettamente simmetrico:
+1. **Dichiarazione di intento**: **P** imposta `needp = true` per segnalare che vuole accedere alla sezione critica.
+2. **Controllo dell'altro processo**: **P** verifica il ciclo `while (needq)`. Se `needq` è `false`, **P** entra subito nella sezione critica.
+3. **Gestione del conflitto tramite** **turn**: se anche **Q** vuole entrare, **P** controlla `if (turn == Q)`.
+    - Se il turno è di **Q**, **P** rinuncia temporaneamente ponendo `needp = false`, attende in busy waiting con `while (turn == Q);` finché il turno non torna a **P**, e poi reimposta `needp = true`.
+    - Se il turno è già di **P**, **P** mantiene `needp = true` e continua a controllare `while (needq)` finché **Q** non abbassa il proprio flag.
+4. **Uscita**: terminata la sezione critica, **P** imposta `needp = false` e cede il turno all'altro processo con `turn = Q`.
+## Peterson per due processi
+Proposto da Peterson nel 1981, risolve lo stesso problema dell'algoritmo di Dekker in modo **più semplice e lineare**, risultando anche più facile da estendere a più **processi**.
+Variabili condivise
+- **needp** **e** **needq**: booleani inizializzati a `false`.
+- **turn**: intero condiviso.
+### Funzionamento
+Per il processo **P**, con codice simmetrico per **Q**:
+1. **Protocollo di ingresso**: **P** dichiara di voler entrare impostando `needp = true`, e subito dopo lascia cortesemente la precedenza all'altro processo ponendo `turn = Q`.
+2. **Attesa attiva**: **P** esegue `while (needq && turn != P);`. Resta bloccato solo se **entrambi** i processi vogliono entrare e, allo stesso tempo, il turno appartiene all'altro.
+3. **Protocollo di uscita**: al termine della sezione critica, **P** imposta `needp = false`.
+
+```c
+// Processo P (simmetrico per Q)
+needp = true;
+turn = Q;
+while (needq && turn != P);
+/* critical section */
+needp = false;
+```
 ## Semafori
 - **Come funziona**: sono primitive offerte dal sistema operativo che sospendono il processo richiedente in una coda invece di lasciarlo ciclare a vuoto; con una politica di risveglio FIFO garantiscono anche l'assenza di starvation. Per la trattazione completa vedi [[Semafori]].
 - **Quando conviene**: sono lo strumento di base per sincronizzare processi e proteggere sezioni critiche di qualsiasi durata, poiché confinano il potenziale busy waiting solo alle brevissime operazioni interne di `P` e `V`.
