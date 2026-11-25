@@ -45,7 +45,7 @@ D(C) &= m = C^d \bmod n
 $$
 
 ## Autenticazione e gestione delle password: il ruolo del salt
-Nei moderni sistemi operativi, incluso Unix/Linux con `/etc/shadow`, le credenziali degli utenti non vengono mai memorizzate in chiaro.
+Nei moderni sistemi operativi le credenziali degli utenti non vengono mai memorizzate in chiaro.
 
 ### Funzioni hash one-way
 - La password inserita dall'utente viene passata a una funzione crittografica a una via, come SHA-512, bcrypt o yescrypt: $\text{hash} = H(\text{password})$.
