@@ -22,7 +22,7 @@ Il bit di protezione nel registro di stato del processore, detto PSW o *Program 
 Il passaggio da user mode a kernel mode avviene unicamente attraverso eventi hardware o istruzioni speciali:
 1. **Interrupt hardware**: eventi asincroni generati da periferiche esterne, come il completamento di un'operazione I/O su disco o il timer.
 2. **Trap ed eccezioni software**: eventi sincroni generati dalla CPU durante l'esecuzione del processo, come divisione per zero, page fault o overflow.
-3. **System call**: istruzione speciale di trap software, come `sysenter`, `syscall` o `int 0x80` su architetture x86, mediante la quale un processo utente richiede un servizio al sistema operativo.
+3. **System call**: istruzione speciale di trap software mediante la quale un processo utente richiede un servizio al sistema operativo.
 Il processore salva lo stato di esecuzione del processo: program counter, registri e PSW, imposta la modalità su *kernel mode* e salta alla routine di gestione indicata nella tabella dei vettori di interruzione.
 
 > [!example]- Caso d'esame: perché una system call non è una normale chiamata di funzione, appello 2019-07-15, esercizio g.2a
@@ -43,7 +43,6 @@ I sistemi operativi differiscono profondamente su quali funzionalità risiedono 
 - **Vantaggi**: massime prestazioni, perché le chiamate tra moduli interni avvengono tramite chiamata a funzione diretta (`CALL`), senza commutazione di contesto né overhead IPC.
 - **Svantaggi e rischi**: minore tolleranza ai guasti, perché se un driver o un modulo presenta un bug o solleva un `Segmentation Fault` o un `Kernel Panic`, l'intero sistema operativo collassa.
 - **Moduli dinamici**: i sistemi monolitici moderni come Linux supportano i moduli caricabili a caldo, detti kernel module con estensione `.ko`, che tuttavia vengono caricati direttamente nello spazio di memoria kernel.
-
 > [!example]- Caso d'esame: ricompilazione di un kernel Linux specifico, appello 2019-02-14, esercizio g.2d
 > **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-02-14-testo.pdf|scritto 2019-02-14, g.2d]]
 >
@@ -67,7 +66,6 @@ I sistemi operativi differiscono profondamente su quali funzionalità risiedono 
 > **Soluzione:**
 > Sì, il kernel Linux usa ampiamente gli **spinlock** basati su istruzioni atomiche hardware come `Test&Set` o `Compare&Swap`. Nei sistemi monoprocessore bastava disabilitare gli interrupt per proteggere brevi sezioni critiche del kernel; in un kernel **SMP**, *Symmetric Multiprocessing*, invece, la disabilitazione degli interrupt agisce solo sul core locale e non impedisce ad altre CPU di accedere contemporaneamente alle stesse strutture dati condivise del kernel.
 > Gli spinlock garantiscono la mutua esclusione tra core diversi per attese molto brevi, e sono inoltre indispensabili negli *interrupt handler*, dove in contesto atomico non è possibile sospendere l'esecuzione su un semaforo o mutex bloccante perché non esiste un processo da mettere in coda; se la struttura è condivisa con una ISR, lo spinlock viene combinato con la disabilitazione locale degli interrupt.
-
 ## Microkernel: Minix, Mach e QNX
 - **Struttura**: il kernel viene ridotto al minimo indispensabile per garantire la sicurezza del sistema: gestione dei thread e dei processi a basso livello, gestione minima degli interrupt e meccanismo fondamentale di comunicazione tramite *message passing*.
 - **Separazione tra politica e meccanismo**: i servizi di livello superiore, come file system, stack di rete, gestione delle periferiche e device driver, vengono eseguiti nello spazio utente come processi o task indipendenti; il dialogo tra componenti avviene tramite scambio esplicito di messaggi mediato dal microkernel.
@@ -98,11 +96,6 @@ La virtualizzazione permette di eseguire più sistemi operativi contemporaneamen
 - **Traduzione dinamica a blocchi**, o *dynamic binary translation*: QEMU traduce le istruzioni binarie dell'architettura guest in istruzioni native dell'architettura host raggruppate in blocchi, conservando i blocchi tradotti in cache per velocizzare le esecuzioni successive.
 - **Accelerazione hardware con KVM**: su Linux, tramite il flag `--enable-kvm`, le istruzioni della macchina virtuale vengono eseguite direttamente sulla CPU fisica sfruttando i moduli di virtualizzazione hardware Intel VT-x o AMD-V, garantendo prestazioni quasi native. Senza il flag `--enable-kvm` non si sfrutta l'accelerazione dell'host, consentendo l'emulazione software completa di processori eterogenei, ad esempio per emulare un'architettura RISC-V o ARM su un processore x86_64.
 - **QEMU system mode vs process mode**: in *system mode*, con `qemu-system-x86_64`, QEMU emula l'intero computer ed è molto efficiente se assistito da istruzioni I/O virtuali; in *user/process mode*, con `qemu-x86_64`, traduce al volo solo i binari a livello utente.
-## Sistemi embedded e BusyBox
-Nelle distribuzioni Linux minimali ed embedded lo strumento standard è **BusyBox**:
-- combina versioni compatte e leggere di numerosissime utilità standard Unix, come `ls`, `sh`, `cp` e `cat`, in un **unico eseguibile binario**;
-- tutti i comandi del sistema nel filesystem sono semplici collegamenti simbolici che puntano a questo singolo binario, ad esempio `/bin/ls -> /bin/busybox`;
-- all'avvio, BusyBox legge `argv[0]` per determinare quale comando deve emulare.
 ## Creazione di dischi virtuali
 Per sperimentare con sistemi operativi o file system virtualizzati, è possibile creare immagini disco sparse con il comando `truncate`:
 ```bash
