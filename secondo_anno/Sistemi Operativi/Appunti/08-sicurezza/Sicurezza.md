@@ -48,8 +48,8 @@ $$
 Nei moderni sistemi operativi le credenziali degli utenti non vengono mai memorizzate in chiaro.
 
 ### Funzioni hash one-way
-- La password inserita dall'utente viene passata a una funzione crittografica a una via, come SHA-512, bcrypt o yescrypt: $\text{hash} = H(\text{password})$.
-- All'autenticazione, il SO calcola l'hash della password digitata e lo confronta con il valore memorizzato.
+- La password $x$ inserita dall'utente viene passata a una funzione crittografica (deterministica) a una via, come SHA-512, bcrypt o yescrypt: $\text{hash} = H(\text{password})$. Ovvero, calcola $f(x)$. 
+- All'autenticazione, il SO calcola l'hash $f(y)$ della password digitata $y$ e lo confronta con il valore memorizzato $f(x)$.
 
 ### Necessità del salt contro gli attacchi a dizionario
 Un attacco diretto a una tabella di sole password hash sfrutta dizionari precalcolati e **rainbow table**, cioè tabelle di grandi dimensioni che associano milioni di hash alle rispettive password comuni. Inoltre, due utenti con la stessa password avrebbero lo stesso hash nel database.
@@ -58,7 +58,7 @@ $$
 \text{Memorizzato nel file shadow} = \text{salt} + H(\text{salt} \mathbin{\Vert} \text{password})
 $$
 > [!example] Caso d'esame: dimensione del salt, appello 2024-05-29
-> Un salt di un solo byte può assumere al massimo $2^8 = 256$ valori possibili. Con così poche combinazioni, un attaccante potrebbe precalcolare solo 256 tabelle invece di una, mantenendo molto basso il costo computazionale dell'attacco a dizionario. Un salt robusto di almeno 64 o 128 bit casuali rende invece la precomputazione computazionalmente impossibile.
+> Un salt di un solo byte può assumere al massimo $2^8 = 256$ valori possibili. Con così poche combinazioni, un attaccante potrebbe precalcolare solo 256 tabelle invece di una, mantenendo molto basso il costo computazionale dell'attacco a dizionario. Un salt robusto di almeno 8 o 16 byte casuali rende invece la precomputazione computazionalmente impossibile.
 
 ## Matrice degli accessi: ACL e capability
 La protezione delle risorse, come file, periferiche e aree di memoria, rispetto ai soggetti, cioè utenti o processi, viene modellata formalmente tramite la **matrice degli accessi**, in cui le righe rappresentano i soggetti e le colonne gli oggetti.
