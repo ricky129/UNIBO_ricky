@@ -11,6 +11,10 @@
 ## 📝 Prova Scritta — Parte 1: Programmazione Concorrente (50% dello Scritto)
 *Sincronizzazione di processi cooperanti, mutua esclusione, assenza di busy-waiting, correttezza formale.*
 
+### Sezione Critica e Spinlock
+- [[Spinlock e sezione critica|Spinlock e Sezione Critica]]
+  - *Micro-argomenti*: Problema della sezione critica e proprietà (mutua esclusione, assenza di deadlock e ritardi inutili, eventual entry) • Istruzioni atomiche hardware (`Test&Set`, `Compare&Swap`, `Swap`) e busy waiting • Uso degli spinlock nei kernel SMP vs disabilitazione degli interrupt su monoprocessore • Confronto con soluzioni software (Dekker, Peterson), semafori, monitor e message passing.
+
 ### Semafori
 - [[Semafori|Semafori (Concetti e Invariante)]]
   - *Micro-argomenti*: Definizione formale e atomicità di $P()$ e $V()$ • Invariante fondamentale $n_p \le n_v + \text{init}$ • Valore del semaforo $n_v + \text{init} - n_p \ge 0$ • Semafori per eventi (`init = 0`) vs risorse (`init > 0`) • Implementazione monoprocessore (interrupt off) e multiprocessore (spinlock/primitive kernel).
