@@ -40,8 +40,8 @@
   - *Micro-argomenti*: Monitor `nmeet` (barriera con media valori) • Monitor `minlenbb` (buffer multipli a carico minimo) • Monitor `cbb` (count bounded buffer con rimozione selettiva).
 
 ### Archivio Compiti ed Esercizi d'Esame
-- Cartella: `Appunti/1. Scritto - Concorrenza/prove/`
-  - 35 problemi d'esame risolti in C (2019–2025) suddivisi per appello: `c1_monobin.c`, `c2_pssend.c`, `c1_storage.c`, `c2_SAU.c`, `c1_unocent.c`, `c2_dispatcher.c`, `c1_choicesem.c`, `c2_tsend.c`, `c2_chained.c`, ecc.
+- Cartella: `Prove/` (vedi anche [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Prova pratica/Prova pratica|Archivio Prove Pratiche e Soluzioni C]]) e domande di teoria orale in `Prove/Domande/` ([[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_concorrenza|Concorrenza]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_ristorante|Architettura]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_unix_c|Unix & C]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_unix_syscall|Syscall]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_pensieri|Informatica e Licenze]]).
+  - 37 sorgenti C d'esame (2019–2026) in `Prove/YYYY-MM-DD/` (`c1_monobin.c`, `c2_pssend.c`, `c1_storage.c`, `c2_SAU.c`, `c1_unocent.c`, `c2_dispatcher.c`, `c1_choicesem.c`, `c2_tsend.c`, `c2_chained.c`, `es1.c`, `es2.c`, ecc.) e 18 testi scritti PDF (`2017`–`2021`) collegati direttamente sotto ciascun argomento.
 
 ---
 

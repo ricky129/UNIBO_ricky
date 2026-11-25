@@ -11,6 +11,15 @@
 
 L'**interrupt** è un meccanismo hardware fondamentale che permette l'interruzione del normale ciclo di fetch-decode-execute della CPU per rispondere tempestivamente a eventi asincroni o prioritari, consentendo una gestione efficiente e reattiva delle risorse del calcolatore.
 
+> [!example]- Caso d'esame: efficienza portata dagli interrupt — Appello 2019-09-13 (g.2a)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (g.2a)]]
+>
+> **Testo:**
+> Perché l'invenzione degli interrupt ha reso i sistemi operativi più efficienti?
+>
+> **Soluzione:**
+> Senza interrupt la CPU dovrebbe interrogare continuamente i registri di stato delle periferiche (*polling* / attesa attiva) sprecando cicli di calcolo in attesa di operazioni I/O lente di ordini di grandezza rispetto al processore. Con gli interrupt, invece, la CPU avvia l'operazione sul controller e può eseguire immediatamente codice utile di altri processi: sarà l'hardware a notificarla in modo asincrono solo al completamento dell'I/O o allo scadere di un timer, abilitando così la multiprogrammazione e il time-sharing.
+
 ### Differenza Fondamentale: Interrupt vs Trap
 - **Interrupt Hardware (Asincrono)**:
   - Generato da una sorgente esterna al processore (un controller di periferica, una scheda di rete, il timer hardware di sistema).
@@ -65,6 +74,20 @@ Quando si verifica un interrupt, l'hardware e il sistema operativo cooperano att
 6. **Invisibilità per il Processo Utente**:
    - Dal punto di vista del processo utente, l'interrupt è completamente trasparente ed invisibile: l'unico effetto rilevabile è un eventuale allungamento del tempo di esecuzione complessivo (*wall-clock time*).
    - L'avvicendamento dei processi (*scheduling*) e il passaggio da uno stato all'altro (Running $\to$ Blocked o Waiting $\to$ Ready) sono guidati principalmente dagli interrupt.
+
+> [!example]- Caso d'esame: sospensione dei processi in attesa di I/O — Appello 2021-05-26 (g.2b)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2021-05-26-testo.pdf|scritto-2021-05-26 (g.2b)]]
+>
+> **Testo:**
+> Come fa il sistema operativo a sospendere i processi che sono in attesa del completamento di una richiesta di I/O?
+>
+> **Soluzione:**
+> Quando un processo esegue un'operazione di I/O, invoca una **system call** (trap sincrona verso il kernel). Il gestore del sistema operativo:
+> 1. salva il contesto corrente del processo (PC, PSW e registri) nel suo *Process Control Block* (PCB);
+> 2. invia il comando al device driver/controller della periferica per avviare l'operazione;
+> 3. cambia lo stato del processo da *Running* a *Blocked/Waiting* e accoda il suo PCB nella **coda di attesa (waiting queue)** associata allo specifico dispositivo o evento;
+> 4. invoca lo scheduler/dispatcher per assegnare la CPU a un altro processo presente nella *ready queue*.
+> Al termine dell'operazione hardware, il controller invierà un **interrupt** alla CPU: l'ISR sposterà quindi il PCB dalla coda di attesa del dispositivo alla *ready queue*.
 
 ---
 

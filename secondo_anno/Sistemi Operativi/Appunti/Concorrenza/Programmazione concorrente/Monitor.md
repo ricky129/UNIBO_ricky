@@ -124,6 +124,7 @@ Una variabile di condizione condivisa risveglia un processo secondo la politica 
 ## Pattern 1 – Semaforo personalizzato con monitor
 
 ### Semaforo monobinario (2019-02-14)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-02-14/c1_monobin.c|2019-02-14/c1_monobin.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-02-14-testo.pdf|scritto-2019-02-14 (c.1)]]
 **Testo:** Definiamo semaforo monobinario un semaforo che può assumere solamente i valori zero e uno. Come un semaforo binario ordinario, un'operazione `monoP`, quando il semaforo ha valore zero, deve bloccare il processo chiamante; altrimenti porta il valore del semaforo da 1 a 0. Quando il valore del semaforo è zero, un'operazione `monoV` sblocca il primo processo bloccato, se ve ne sono, altrimenti porta il valore da 0 a 1. Un'operazione `monoV` su un semaforo monobinario che ha valore 1 non produce alcun effetto. Scrivere il monitor `monobinarysem` che implementi i metodi `monoP` e `monoV`.
 
 **Codice:**
@@ -153,6 +154,7 @@ void monoV() {
 - L'assenza di un ciclo `while` sulla `c.wait()` e la presenza delle operazioni sui semafori effettuate **all'interno degli else** sono giustificate dal passaggio del testimone.
 
 ### Semaforo con scelta (2024-06-25)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2024-06-25/c1_choicesem.c|2024-06-25/c1_choicesem.c]]
 **Testo:** Scrivere il monitor `choicesem` che implementa un semaforo con scelta e fornisce le procedure d'ingresso:
 
 **Codice:**
@@ -198,6 +200,7 @@ Nello sviluppo standard di un monitor, quando si desidera servire i processi in 
 - Gestione dinamica delle code di condizione per scavalcare il FIFO imposto dal costrutto base del monitor.
 
 ### Semaforo pesato fair (2019-01-15)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-01-15-testo.pdf|scritto-2019-01-15 (c.1)]]
 **Testo:**
 > Un semaforo pesato è una struttura di sincronizzazione con due primitive P(w) e V(w) (oltre al costruttore di inizializzazione). I parametri delle operazioni P e V sono i pesi dell'operazione. L'invariante dei semafori pesati richiede che la somma dei pesi delle operazioni P completate sia sempre inferiore o uguale alla somma dei pesi delle operazioni V completate più il valore di inizializzazione. Scrivere il monitor wsem in grado di implementare un semaforo pesato fair: i processi che si bloccano a causa di una P che invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi (FIFO).
 
@@ -244,6 +247,7 @@ monitor wsem {
 ```
 
 ### Semaforo con timeout (2020-01-15)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-01-15-testo.pdf|scritto-2020-01-15 (c.1)]]
 **Testo:** Il monitor "semaforo con timeout" `semtimeout` deve fornire tre procedure entry:
 
 **Codice:**
@@ -310,6 +314,7 @@ void tick() {
 ## Pattern 2 – Buffer limitato / illimitato
 
 ### Buffer ad accoppiamento (2019-07-15)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-07-15/c1_pairbuf.c|2019-07-15/c1_pairbuf.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-07-15-testo.pdf|scritto-2019-07-15 (c.1)]]
 **Testo:** Scrivere un monitor `pairbuf` che implementi un buffer illimitato ad accoppiamento, con le procedure d'ingresso:
 
 **Codice:**
@@ -346,6 +351,7 @@ T get() {
 ```
 Una volta raggiunta la parità tra `ng`e `np`, siamo sicuri che nessun processo possa irrompere nella catena di sblocchi perché **finché c'è almeno un processo in attesa urgente dentro una procedure entry, nessun altro può entrare**.  
 ### Buffer con molteplicità (2019-09-13)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-09-13/c1_mbuf.c|2019-09-13/c1_mbuf.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (c.1)]]
 **Testo:** Scrivere un monitor `mbuf` che realizzi un buffer limitato in cui ogni elemento viene inserito con una molteplicità. Il monitor deve fornire le seguenti procedure d'ingresso:
 
 **Codice:**
@@ -393,6 +399,7 @@ type get() {
 }
 ```
 ### Multi-buffer (2022-01-17)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2022-01-17/c1_multibuf.c|2022-01-17/c1_multibuf.c]]
 **Testo:** Scrivere il monitor `multibuf` che implementi un buffer limitato di `MAX` oggetti di tipo `T` e fornisca le procedure d'ingresso:
 
 **Codice:**
@@ -440,6 +447,7 @@ void get(int n, T objects[]) {
 }
 ```
 ### Magazzino componenti (2019-05-18)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-05-18/c1_storage.c|2019-05-18/c1_storage.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-05-18-testo.pdf|scritto-2019-05-18 (c.1)]]
 **Testo:** Una fabbrica usa 16 tipi di componenti, per esempio ruote, telaio, scocca, sellino e catena. Per costruire un prodotto occorre prelevare dal magazzino le parti necessarie: per esempio, per un go-kart serve una scocca e quattro ruote; per una bicicletta servono un telaio, un sellino, due ruote e una catena. Scrivere un monitor `storage` per gestire il magazzino, rappresentato da un vettore di 16 interi.
 
 Quando un magazziniere riceve un carico di componenti dal fornitore, chiama `storage.add(components)`, dove `components` è un vettore di 16 elementi che indica quanti componenti di ciascun tipo vengono aggiunti al magazzino. Quando un operaio deve costruire un prodotto, chiama `storage.get(components)`, dove `components` indica quanti componenti di ciascun tipo sono necessari. Se manca qualche componente, l'operaio deve attendere che i magazzinieri ricevano e aggiungano le parti mancanti. Le richieste degli operai devono essere soddisfatte in ordine FIFO. Ci possono essere casi di deadlock o starvation? Perché?
@@ -506,6 +514,7 @@ monitor Storage {
 ```
 
 ### Struttura riempisvuota (2018-05-28)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-05-28-testo.pdf|scritto-2018-05-28 (c.1)]]
 **Testo:** La struttura di sincronizzazione `riempisvuota` ha le seguenti caratteristiche:
 
 > -) entrano MAX processi, e fino a che non è piena nessun processo può uscire
@@ -562,6 +571,7 @@ void esci(pid_t pid) {
 ```
 
 ### Delirium, spillatura di birra (2018-07-17)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-07-17-testo.pdf|scritto-2018-07-17 (c.1)]]
 **Testo:**
 > A Bruxelles c'è un locale chiamato Delirium Café. Alla vigilia del FOSDEM tutti gli anni gli sviluppatori europei di software libero si ritrovano a bere birra (il locale è nel guinness dei primati con più di duemila tipi di birra). Il prossimo appuntamento è fissato per il 1 febbraio 2019 ore 20. Numerosi sono i tipi di birra alla spina. I baristi (tanti) prendono gli ordini (es. mezza pinta, 1 o 2 pinte) e riempiono i bicchieri. Quando un fusto è vuoto avvertono i magazzinieri che prendono un nuovo fusto che contiene più di cento pinte e lo sostituiscono, a questo punto il barista può completare il riempimento del bicchiere.
 >
@@ -693,6 +703,7 @@ void loaded(String type, int capacity) {
 
 ```
 ### Smistamento bagagli (2018-09-19)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-09-19-testo.pdf|scritto-2018-09-19 (c.1)]]
 **Testo:**
 > Scrivere il monitor di controllo per lo smistamento delle valigie all'aeroporto di Bologna. Un carrello viaggia su un binario circolare. Il carrello si ferma ad una postazione dove vengono caricate le valigie e quindi in corrispondenza a più postazioni dove vengono scaricate le valigie. Esiste una postazione corrispondente ad ogni aeroporto di destinazione.
 >
@@ -774,6 +785,7 @@ Owner unload(Airport dest) {
 ## Pattern 3 – Rendezvous / Scambio sincrono
 
 ### Scambio sincrono di messaggi (2023-01-18)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2023-01-18/c1_synmsg.c|2023-01-18/c1_synmsg.c]]
 **Testo:** Scrivere il monitor `synmsg` per consentire uno scambio sincrono di messaggi fra due processi. Un processo produttore esegue ripetutamente `produce_new_msg()` e invia il messaggio con `synmsg.send(&msg)`; un processo consumatore riceve con `synmsg.recv(&msg)` e poi chiama `consume_msg(&msg)`.
 
 Le procedure d'ingresso hanno come parametro l'indirizzo del messaggio:
@@ -819,6 +831,7 @@ void recv(msg_t *msg) {
 ```
 
 ### Swap bidirezionale (2025-02-11)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2025-02-11/c1_swap.c|2025-02-11/c1_swap.c]]
 **Testo:** I processi di tipo A chiamano `swapa`, quelli di tipo B chiamano `swapb`. In ordine FIFO, i processi che chiamano `swapa` e quelli che chiamano `swapb` si scambiano reciprocamente il valore degli oggetti passati come parametri: il primo processo che chiama `swapa` copia il valore del proprio parametro `out` nel parametro `in` del primo processo che ha chiamato `swapb`, e viceversa. Lo stesso scambio avviene fra il secondo processo che chiama `swapa` e il secondo che chiama `swapb`, e così via.
 
 **Codice:**
@@ -845,6 +858,7 @@ void swapa(obj_t *in, obj_t *out) {
 ```
 
 ### Media red-black con una sola condition (2025-06-13)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2025-06-13/c1_redblack.c|2025-06-13/c1_redblack.c]]
 **Testo:** Esistono due tipi di processo: i processi neri chiamano `meanblack` e quelli rossi chiamano `meanred`. Entrambe le funzioni restituiscono la media dei valori passati come parametro da una chiamata di `meanblack` e una di `meanred`. Ogni chiamata deve sincronizzarsi con una chiamata dell'altro colore. Se la prima chiamata è `meanblack`, il processo chiamante attende; quando successivamente un processo rosso chiama `meanred`, entrambi si sbloccano e restituiscono la stessa media dei valori dei rispettivi parametri. Se non arrivano chiamate `meanred`, i processi neri che chiamano `meanblack` attendono in ordine FIFO; vale lo stesso per i processi rossi in attesa di una chiamata `meanblack`. Il monitor `rb` deve usare una sola variabile di condizione e nessuna coda, lista o array, ma solo valori scalari (`int` o `float`).
 
 **Codice:**
@@ -871,6 +885,7 @@ float meanblack(float f) {
 ## Pattern 4 – Sincronizzazione a gruppi / Barriere
 
 ### Buffer sincrono strampalato (2021-05-26)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2021-05-26/c1_stramp.c|2021-05-26/c1_stramp.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2021-05-26-testo.pdf|scritto-2021-05-26 (c.1)]]
 
 **Testo:** Un buffer sincrono strampalato (`bss`) ha le procedure d'ingresso:
 
@@ -916,6 +931,7 @@ list of T get(void) {
 ```
 
 ### Delay pool a N costanti (2021-06-23)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2021-06-23/c1_delayvalue.c|2021-06-23/c1_delayvalue.c]]
 **Testo:** Scrivere il monitor `delayvalue` con una sola procedura d'ingresso:
 
 **Codice:**
@@ -954,6 +970,7 @@ int delay(int value) {
 ```
 
 ### At-least rendez-vous (2021-09-15)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2021-09-15/c1_alrv.c|2021-09-15/c1_alrv.c]]
 **Testo:** Scrivere il monitor `alrv` (*at least rendez-vous*) con una sola procedura d'ingresso:
 
 **Codice:**
@@ -995,6 +1012,7 @@ void at_least(int n) {
 ```
 
 ### Partita a rubabandiera (2017-05-29)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-05-29-testo.pdf|scritto-2017-05-29 (c.1)]]
 **Testo:**
 > Un professore di Sistemi Operativi organizza una partita a rubabandiera ai giardini margherita come evento di fine corso. Partecipano alla gara due squadre da MAX studenti ognuna (gli studenti sono numerati da 0 a MAX-1, le squadre si chiamano A e B). Il professore può chiamare 1 studente (rubabandiera classico), 2 studenti (uno sulle spalle dell'altro), 3 studenti (seggiolino) o quattro studenti (aeroplano).
 >
@@ -1115,6 +1133,7 @@ void allabandiera(int team, int id) {
 ```
 
 ### Gara di lancio del giavellotto (2017-06-19)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-06-19-testo.pdf|scritto-2017-06-19 (c.1)]]
 **Testo:**
 > Una gara di lancio del giavellotto prevede che tutti gli atleti in gara facciano tre tiri. Lancia un atleta alla volta seguendo l'ordine numerico.
 
@@ -1185,6 +1204,7 @@ Ranking classifica() {
 `classifica()` restituisce la graduatoria calcolata sui risultati registrati.
 
 ### Conferenza con oratori chiamati in sequenza (2017-07-17)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-07-17-testo.pdf|scritto-2017-07-17 (c.1)]]
 **Testo:**
 > In una conferenza il coordinatore decide l'ordine degli oratori e li chiama uno ad uno per poter fare il proprio intervento. Se l'oratore arriva in ritardo (non sta attendendo al momento della chiamata) perde il diritto di poter parlare.
 
@@ -1246,6 +1266,7 @@ void finepresentazione(Name name) {
 ```
 
 ### Ponte mobile per auto e imbarcazioni (2018-01-22, 2018-02-12)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-01-22-testo.pdf|scritto-2018-01-22 (c.1)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-02-12-testo.pdf|scritto-2018-02-12 (c.1)]]
 **Testo del 22 gennaio 2018:**
 > L'incrocio fra una strada e un canale è regolato da un ponte mobile come quello illustrato dall'apposito segnale.
 >
@@ -1372,6 +1393,7 @@ void boat_exit(int direction)  { exit(BOAT, direction); }
 ```
 
 ### Traghetto con rampa singola (2018-06-21)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-06-21-testo.pdf|scritto-2018-06-21 (c.1)]]
 **Testo:**
 > Per raggiungere un'isola con l'autovettura occorre un traghetto. Il traghetto di questo esercizio ha una sola rampa sulla quale può transitare una automobile alla volta.
 >
@@ -1468,6 +1490,7 @@ void sbarcato(Port p) {
 ## Pattern 5 – Alternanza e scheduling
 
 ### Red-Black alternato (2023-02-15)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2023-02-15/c1_rb.c|2023-02-15/c1_rb.c]]
 **Testo:** Scrivere il monitor `redblack` con le procedure d'ingresso:
 
 **Codice:**
@@ -1499,6 +1522,7 @@ double rb(int color, double value) {
 ```
 
 ### Bit-condition FIFO (2022-09-06)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2022-09-06/c1_bitcond.c|2022-09-06/c1_bitcond.c]]
 **Testo:** I bit di un numero intero rappresentano le condizioni di un sistema. Per esempio, se lo stato attuale è 6 (`0110`), sono vere le condizioni 2 (`0010`) e 4 (`0100`). Scrivere un monitor `bitcond` con queste procedure d'ingresso:
 
 **Codice:**
@@ -1534,6 +1558,7 @@ void statuswait(int bit2wait) {
 ```
 
 ### Collocamento lavoratori (2022-06-21)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2022-06-21/c1_assume.c|2022-06-21/c1_assume.c]]
 **Testo:** Scrivere il monitor di collocamento con le procedure:
 
 **Codice:**
@@ -1586,6 +1611,7 @@ procedure entry char *assumo(char *skill) {
 ## Pattern 6 – Conversione monitor ↔ semafori
 
 ### bohm: traduzione da monitor a semafori (2019-09-13)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-09-13/c2_bohm.c|2019-09-13/c2_bohm.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (c.2)]]
 **Testo:** Si considerino i processi `bohm` e il monitor `m` mostrati qui sotto. Completare il programma equivalente, usando semafori al posto del monitor, in modo che abbia lo stesso comportamento e sia minimale nel numero di istruzioni e variabili utilizzate.
 
 **Codice:**
@@ -1643,6 +1669,7 @@ void post(int n) {
 ## Pattern 7 – Dato condiviso "uno o centomila"
 
 ### Passaggio uno-a-molti (2019-06-18)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-06-18/c1_unocent.c|2019-06-18/c1_unocent.c]]
 **Testo:** Scrivere un monitor per il passaggio di dati «uno o centomila, ma non nessuno», con le procedure d'ingresso:
 
 **Codice:**
@@ -1688,6 +1715,7 @@ T get() {
 ```
 
 ### Delay con tick (2020-02-20)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2020-02-20/c1_delay.c|2020-02-20/c1_delay.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-02-20-testo.pdf|scritto-2020-02-20 (c.1)]]
 **Testo:** Il monitor `delay` deve fornire tre procedure d'ingresso:
 
 **Codice:**
@@ -1726,3 +1754,8 @@ void tick() {
 
 int count() { return wp; }
 ```
+
+---
+
+> [!example]- Domande collegate in Prove
+> - [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_concorrenza.md|domande_concorrenza.md]]

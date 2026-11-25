@@ -53,8 +53,12 @@ In UNIX un file deve avere un nome ma può averne più di uno attraverso gli har
 
 # Comunicazione avanzata con Segnali e sigqueue
 
-> [!example] Caso di Studio d'Esame: Trasferimento Dati con `sigqueue` (Appello 2026-02-09)
-> - La chiamata di sistema `sigqueue(pid_t pid, int sig, const union sigval value)` estende `kill` permettendo di allegare a un segnale POSIX Real-Time un dato contenuto nella `union sigval`:
+> [!example]- Caso di Studio d'Esame: Trasferimento Dati con `sigqueue` — Appello 2026-02-09
+> **Testo:**
+> Realizzare una comunicazione client-server tramite segnali POSIX in cui il client invia al server un comando (fino a 8 caratteri) utilizzando un solo segnale `sigqueue` senza buffer o file condivisi.
+>
+> **Soluzione:**
+> - La chiamata di sistema `sigqueue(pid_t pid, int sig, const union sigval value)` estende `kill` permettendo di allegare a un segnale un dato contenuto nella `union sigval`:
 >   ```c
 >   union sigval {
 >       int   sival_int;
@@ -71,6 +75,29 @@ In UNIX un file deve avere un nome ma può averne più di uno attraverso gli har
 >   };
 >   ```
 >   Assegnando gli 8 caratteri a `str` e passando `ptr` a `value.sival_ptr`, il processo ricevente (con handler registrato via `sigaction` con flag `SA_SIGINFO`) legge la stessa sequenza di 8 byte direttamente da `info->si_value.sival_ptr` (vedi soluzione pratica in [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Laboratorio/C/Sciullo/esercizi_virtuale/1.c|esercizi_virtuale/1.c]]).
+
+> [!example]- Caso d'esame: esecuzione remota mono-direzionale via `sigqueue` e `execvp` — Appello 2026-09-17 (es. 1)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2026-09-17/es1.c|2026-09-17/es1.c]]
+>
+> **Testo:**
+> Scrivere un programma C con doppia modalità (`-s` server e `-c <pid_server> <comando>`) in cui il client invia al server il nome di un comando (lungo al più 8 caratteri) tramite un singolo segnale `sigqueue`, e il server lo esegue tramite `fork()` + `execvp()` attendendone il completamento con `waitpid()`.
+>
+> **Soluzione:**
+> - **Client (`-c`)**: verifica `strlen(cmd_name) <= 8`, copia i byte della stringa dentro `(char *)&val.sival_ptr` e invia il segnale `SIGUSR1` al server con `sigqueue(server_pid, SIGUSR1, val)`.
+> - **Server (`-s`)**: installa il gestore `server_handler` con `sigaction(SIGUSR1, &sa, NULL)` e flag `SA_SIGINFO`, poi attende con `while (!done) pause();`.
+> - Nel gestore copia gli 8 byte da `&info->si_value.sival_ptr` nel buffer globale `global_cmd` terminato da `'\0'` e imposta il flag `sig_atomic_t done = 1`.
+> - Ripreso il flusso principale, il server crea un figlio con `fork()`: il figlio lancia `execvp(global_cmd, exec_args)`, mentre il padre attende la terminazione con `waitpid(pid, &status, 0)` e stampa `WEXITSTATUS(status)`.
+
+> [!example]- Caso d'esame: esecuzione remota bidirezionale con risposta dell'exit code — Appello 2026-09-17 (es. 2)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2026-09-17/es2.c|2026-09-17/es2.c]]
+>
+> **Testo:**
+> Estendere l'esercizio 1 in modo che, dopo aver eseguito il comando richiesto dal client, il server invii indietro al client il codice di uscita (o un valore negativo in caso di `execvp` fallita, oppure `128 + WTERMSIG(status)` se terminato da segnale), e il client attenda la risposta stampandone l'esito.
+>
+> **Soluzione:**
+> - **Identificazione del mittente**: nel server, il signal handler legge il PID del client direttamente da `info->si_pid` fornito dal flag `SA_SIGINFO` di `sigaction`.
+> - **Restituzione dell'esito**: il padre sul server esamina `status` con `WIFEXITED(status)` (distinguendo il codice sentinella `255` di `execvp` fallita, tradotto in `-1`) e `WIFSIGNALED(status)` (`128 + WTERMSIG(status)`), inserendo l'intero in `reply_val.sival_int` e inviando `SIGUSR2` al client tramite `sigqueue(client_pid, SIGUSR2, reply_val)`.
+> - **Attesa sul client**: prima di spedire la richiesta con `SIGUSR1`, il client registra il proprio handler per `SIGUSR2` con `SA_SIGINFO` e attende il riscontro in `while (!client_got_reply) pause();`, evitando così race condition sulla risposta.
 
 ## File di codice sorgente collegati
 
@@ -96,3 +123,9 @@ In UNIX un file deve avere un nome ma può averne più di uno attraverso gli har
 > - [[set_env.c|set_env.c]] — Manipolazione variabili d'ambiente in C
 > - [[eccezioni.c|eccezioni.c]] — Gestione errori e condizioni anomale
 > - [[sensore_difensivo.c|sensore_difensivo.c]] — Monitoraggio e controllo difensivo di risorse
+
+---
+
+# Domande di ripasso collegate
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_unix_c.md|Domande su UNIX, linguaggio C e rappresentazione dati]]
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_unix_syscall.md|Domande sulle system call UNIX (processi, file, file system)]]

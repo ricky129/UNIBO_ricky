@@ -1,4 +1,17 @@
 Il banchiere deve essere in grado di soddisfare tutte le richieste dei clienti, immediatamente o facendo aspettare un intervallo finito di tempo.
+
+> [!example]- Caso d'esame: condizioni necessarie per l'algoritmo del banchiere — Appello 2017-06-19 (g.2c)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-06-19-testo.pdf|scritto-2017-06-19 (g.2c)]]
+>
+> **Testo:**
+> Quali sono le condizioni necessarie per poter applicare l'algoritmo del banchiere?
+>
+> **Soluzione:**
+> Per applicare l'algoritmo del banchiere devono valere le seguenti condizioni:
+> 1. il numero totale di istanze per ciascuna classe di risorse è noto e fisso (o comunque non diminuisce inattesamente);
+> 2. il numero massimo di processi/clienti e soprattutto il **credito massimo (`max`)** che ciascun processo potrà richiedere per ogni risorsa sono dichiarati **a priori** prima dell'esecuzione;
+> 3. le risorse concesse sono riutilizzabili e non distruttive: ogni processo, una volta soddisfatto fino al proprio credito massimo, termina in tempo finito rilasciando tutte le risorse detenute;
+> 4. i processi possono attendere le risorse, ma non esistono dipendenze di sincronizzazione incrociata tra processi tali da impedire a un processo che ha ottenuto tutte le risorse richieste di completare e rilasciarle.
 # Dati
 $N$ = n clienti;
 $IC$ = capitale iniziale;
@@ -21,6 +34,18 @@ $$\begin{aligned}
 $$n_{s(j)} \le \text{avail}[j], \quad \text{con } j = 1 \dots N$$
 ## Stato UNSAFE
 È condizione necessaria *ma non sufficiente* per avere deadlock. Ovvero, un sistema in uno stato **UNSAFE** può evolvere senza procurare alcun deadlock.
+
+> [!example]- Caso d'esame: invocazione del banchiere e gestione dello stato unsafe — Appelli 2018-02-12 (g.2a), 2018-05-28 (g.2d), 2019-07-15 (g.2d)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-02-12-testo.pdf|scritto-2018-02-12 (g.2a)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-05-28-testo.pdf|scritto-2018-05-28 (g.2d)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-07-15-testo.pdf|scritto-2019-07-15 (g.2d)]]
+>
+> **Testo:**
+> - *2018-02-12 (g.2a)*: Quando viene richiamato l'algoritmo del Banchiere e cosa succede se lo stato risultante viene valutato unsafe (non safe)?
+> - *2018-05-28 (g.2d)*: Cosa occorre fare per evitare il deadlock quando lo stato calcolato dall'algoritmo del banchiere risulta unsafe?
+> - *2019-07-15 (g.2d)*: Quando viene richiamato l'algoritmo del Banchiere e cosa succede se il risultato dell'algoritmo mostra che lo stato non è safe?
+>
+> **Soluzione:**
+> L'algoritmo del banchiere viene invocato **ogni volta che un processo richiede l'allocazione di nuove risorse** (prima di concederle effettivamente). Il sistema simula temporaneamente la concessione aggiornando `alloc`, `need` e `COH` e verifica se lo stato ipotetico è *safe*.
+> Se lo stato risultante è **unsafe**, non significa che il sistema sia già in deadlock, ma che non è più possibile garantire l'assenza di deadlock nel caso peggiore. Per evitare il deadlock, il sistema operativo **annulla la simulazione** (ripristina lo stato precedente), **nega temporaneamente l'allocazione** e **sospende il processo richiedente**, che verrà risvegliato solo quando altri processi avranno rilasciato abbastanza risorse da rendere *safe* la sua richiesta.
 # Simulazione
 ## Situazione iniziale
 - Capitale iniziale $IC$: $150$
@@ -159,6 +184,86 @@ $$\text{avail}(C'') \le \text{avail}(C)$$
 Di conseguenza:
 $$n_h \le \text{avail}(C'') \le \text{avail}(C) \implies n_h \le \text{avail}(C)$$
 Il processo $h$ risulta quindi soddisfacibile anche al termine della sequenza $C$. Questo contraddice l'ipotesi iniziale che la sequenza $C$ non fosse ulteriormente estendibile. Non può dunque esistere alcuna sequenza valida $C'$, confermando che lo stato non è safe.
+
+> [!example]- Caso d'esame: banchiere a due valute — Appello 2018-02-12 (g.1)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-02-12-testo.pdf|scritto-2018-02-12 (g.1)]]
+>
+> **Testo:**
+> Si consideri lo stato seguente dell'algoritmo del banchiere con due valute:
+> - Valuta A: $\text{COH} = x$
+> - Valuta B: $\text{COH} = y$
+> - `p1`: credito $(6, 8)$, assegnati $(4, 5)$
+> - `p2`: credito $(6, 3)$, assegnati $(3, 3)$
+> - `p3`: credito $(6, 8)$, assegnati $(2, 4)$
+>
+> Denotare l'insieme di tutti i valori $(x, y)$ per i quali lo stato sopra indicato risulta safe.
+>
+> **Soluzione:**
+> I fabbisogni residui $\overline{n}_i = \overline{c}_i - \overline{p}_i$ sono:
+> - `p1`: $\overline{n}_1 = (6-4, 8-5) = (2, 3)$
+> - `p2`: $\overline{n}_2 = (6-3, 3-3) = (3, 0)$
+> - `p3`: $\overline{n}_3 = (6-2, 8-4) = (4, 4)$.
+>
+> Analizziamo quale processo può partire per primo da $\overline{\text{COH}} = (x, y)$:
+> - Se parte **`p1`**, serve $x \ge 2 \land y \ge 3$. Dopo `p1` la cassa diventa $(x+4, y+5) \ge (6, 8)$, sufficiente a soddisfare sia `p2` sia `p3`.
+> - Se parte **`p2`**, serve $x \ge 3 \land y \ge 0$. Dopo `p2` la cassa diventa $(x+3, y+3) \ge (6, 3)$, che soddisfa sempre `p1` ($(2, 3) \le (6, 3)$) qualunque sia $y \ge 0$, e poi `p3` ($(4, 4) \le (x+7, y+8)$).
+> - Se parte **`p3`**, serve $x \ge 4 \land y \ge 4$, già compreso nei casi precedenti.
+>
+> Pertanto lo stato è **safe** per tutti e soli i valori $(x, y) \in \mathbb{N}^2$ tali che:
+> $$\{(x, y) \in \mathbb{N}^2 \mid (x = 2 \land y \ge 3) \lor (x \ge 3 \land y \ge 0)\}$$
+
+> [!example]- Caso d'esame: costruzione di stato unsafe al confine con safe — Appello 2018-06-21 (g.1)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-06-21-testo.pdf|scritto-2018-06-21 (g.1)]]
+>
+> **Testo:**
+> Costruire uno stato di un banchiere a tre valute in modo che sia unsafe. Questo stato deve essere tale che aggiungendo una istanza (una unità di valuta) di ogni valuta lo stato torni safe ma se si aggiungesse una unità a solamente una o due valute rimarrebbe unsafe. Ricordarsi che, per ogni valuta, il fido concesso ad ogni cliente deve essere minore o uguale della dotazione totale del banchiere.
+>
+> **Soluzione:**
+> Consideriamo tre valute $(A, B, C)$ con dotazione iniziale totale $\overline{IC} = (3, 3, 3)$, cassa attuale $\overline{\text{COH}} = (0, 0, 0)$ e 3 processi $P_1, P_2, P_3$ identici:
+> - $\overline{c}_i = (2, 2, 2) \le (3, 3, 3)$ per $i = 1, 2, 3$
+> - $\overline{p}_i = (1, 1, 1)$ per $i = 1, 2, 3$
+> - $\overline{n}_i = (1, 1, 1)$ per $i = 1, 2, 3$.
+>
+> Verifica:
+> - Con $\overline{\text{COH}} = (0, 0, 0)$ o aggiungendo $+1$ a una sola o a due valute, almeno una componente della cassa rimane $0 < 1$, quindi nessun processo soddisfa $\overline{n}_i \le \overline{\text{COH}}$ e lo stato resta **unsafe**.
+> - Aggiungendo $(1, 1, 1)$, si ottiene $\overline{\text{COH}}' = (1, 1, 1) \ge \overline{n}_1$: termina $P_1$ liberando $(1,1,1) \implies (2,2,2)$, poi terminano $P_2$ e $P_3$ $\implies$ stato **safe**.
+
+> [!example]- Caso d'esame: capitale iniziale minimo a tre valute — Appelli 2019-01-15 (g.1), 2020-01-15 (g.1)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-01-15-testo.pdf|scritto-2019-01-15 (g.1)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-01-15-testo.pdf|scritto-2020-01-15 (g.1)]]
+>
+> **Testo:**
+> Si consideri l'algoritmo del banchiere a tre valute. Si prenda in considerazione una situazione nella quale tre processi `p1`, `p2`, `p3` abbiano un massimo credito disponibile rispettivamente di $(3, 2, 3)$, $(3, 3, 2)$, $(2, 3, 3)$, cioè per esempio `p1` può prendere in prestito $3$ unità della prima e della terza valuta ma solo $2$ della seconda. In un certo istante `p1` ha $2$ unità della prima valuta, `p2` ha $2$ unità della seconda, `p3` ha $3$ unità della terza e nessuna altra risorsa è stata assegnata. Qual è il capitale iniziale minimo che consente allo stato di essere safe? (considerare tutti i casi possibili e spiegare bene il procedimento).
+>
+> **Soluzione:**
+> Riepilogo stato corrente:
+> - `p1`: $\overline{c}_1 = (3,2,3)$, $\overline{p}_1 = (2,0,0) \implies \overline{n}_1 = (1,2,3)$
+> - `p2`: $\overline{c}_2 = (3,3,2)$, $\overline{p}_2 = (0,2,0) \implies \overline{n}_2 = (3,1,2)$
+> - `p3`: $\overline{c}_3 = (2,3,3)$, $\overline{p}_3 = (0,0,3) \implies \overline{n}_3 = (2,3,0)$.
+>
+> Totale già allocato: $\sum \overline{p}_i = (2, 2, 3)$, quindi per ogni scelta di capitale iniziale $\overline{IC}$ la cassa è $\overline{\text{COH}} = \overline{IC} - (2, 2, 3)$ (con vincolo $\overline{IC} \ge (3, 3, 3)$ affinché valga $\overline{c}_i \le \overline{IC}$). Esaminiamo tutte le $3! = 6$ permutazioni possibili:
+> 1. **`p1 -> p2 -> p3`** o **`p1 -> p3 -> p2`**: `p1` richiede $\overline{\text{COH}} \ge (1, 2, 3) \implies \overline{IC} \ge (3, 4, 6)$. Dopo `p1`, `avail` $\ge (3, 2, 3)$, sufficiente per `p2` e poi `p3`. Capitale minimale: **$(3, 4, 6)$** (13 unità).
+> 2. **`p2 -> p3 -> p1`**: `p2` richiede $\overline{\text{COH}} \ge (3, 1, 2) \implies \overline{IC} \ge (5, 3, 5)$. Dopo `p2`, `avail` $= (3, 3, 2) \ge \overline{n}_3 = (2, 3, 0)$; dopo `p3`, `avail` $= (3, 3, 5) \ge \overline{n}_1 = (1, 2, 3)$. Capitale minimale: **$(5, 3, 5)$** (13 unità). *(La sequenza `p2 -> p1 -> p3` richiederebbe $(5, 3, 6)$, meno vantaggiosa.)*
+> 3. **`p3 -> p1 -> p2`**: `p3` richiede $\overline{\text{COH}} \ge (2, 3, 0) \implies \overline{IC} \ge (4, 5, 3)$. Dopo `p3`, `avail` $= (2, 3, 3) \ge \overline{n}_1 = (1, 2, 3)$; dopo `p1`, `avail` $= (4, 3, 3) \ge \overline{n}_2 = (3, 1, 2)$. Capitale minimale: **$(4, 5, 3)$** (12 unità). *(La sequenza `p3 -> p2 -> p1` richiederebbe $(5, 5, 3)$, meno vantaggiosa.)*
+>
+> **Conclusione**: i vettori di capitale iniziale minimali (non confrontabili componente per componente) che rendono safe lo stato sono **$(4, 5, 3)$**, **$(3, 4, 6)$** e **$(5, 3, 5)$**; il minimo in assoluto per somma totale di unità di risorse è **$(4, 5, 3)$** (12 unità complessive).
+
+> [!example]- Caso d'esame: analisi di deadlock e grafo di Holt multirisorsa — Appelli 2018-07-17 (g.2d), 2020-02-20 (g.1)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-07-17-testo.pdf|scritto-2018-07-17 (g.2d)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-02-20-testo.pdf|scritto-2020-02-20 (g.1)]]
+>
+> **Testo:**
+> - *2018-07-17 (g.2d)*: Dimostrare che un ciclo in un grafo di Holt multirisorsa non è condizione sufficiente perché ci sia un deadlock.
+> - *2020-02-20 (g.1)*: In un sistema ci sono 3 classi di risorse $A, B, C$ e 4 processi $p, q, r, s$. In un determinato istante le tre risorse della classe $A$ sono assegnate a $p$ (due risorse) e a $s$ (1 risorsa), l'unica risorsa della classe $B$ è assegnata ad $r$ mentre le due risorse della classe $C$ sono assegnate a $q$ ed a $r$. Sono pendenti le seguenti richieste: $p$ ed $s$ richiedono una risorsa della classe $C$ e $q$ chiede una risorsa della classe $A$. Lo stato così determinato è di deadlock? Mostrare il procedimento usato per ottenere la risposta.
+>
+> **Soluzione:**
+> - **Parte teorica (`2018-07-17 g.2d`)**: In presenza di classi di risorse con più istanze, un ciclo può coinvolgere solo una parte delle istanze mentre altre istanze della stessa classe sono detenute da processi privi di richieste pendenti (nodi non bloccati). Controesempio: due classi $R_1, R_2$ con $2$ istanze ciascuna e quattro processi $P_1, P_2, P_3, P_4$: $P_1$ detiene $R_1$ e chiede $R_2$, $P_2$ detiene $R_2$ e chiede $R_1$ (formando il ciclo $P_1 \to R_2 \to P_2 \to R_1 \to P_1$), mentre $P_3$ detiene la seconda istanza di $R_1$ e $P_4$ la seconda di $R_2$ senza ulteriori richieste. $P_3$ e $P_4$ possono terminare e liberare $R_1$ ed $R_2$, sbloccando $P_1$ e $P_2$ (il grafo è riducibile: niente deadlock).
+> - **Parte applicativa (`2020-02-20 g.1`)**:
+>   - Risorse totali: $E = (3, 1, 2)$; assegnate: $p=(2,0,0), q=(0,0,1), r=(0,1,1), s=(1,0,0) \implies \overline{\text{avail}} = (0, 0, 0)$.
+>   - Richieste pendenti: $p=(0,0,1), q=(1,0,0), r=(0,0,0), s=(0,0,1)$.
+>   - **Riduzione del grafo di Holt**:
+>     1. Il processo **$r$** non ha richieste pendenti ($(0,0,0) \le (0,0,0)$): può completare rilasciando $(0, 1, 1) \implies \overline{\text{avail}} = (0, 1, 1)$.
+>     2. Ora la richiesta di **$p$** ($(0,0,1) \le (0,1,1)$) può essere soddisfatta: $p$ completa e rilascia $(2,0,0) \implies \overline{\text{avail}} = (2, 1, 1)$.
+>     3. Ora sia **$q$** ($(1,0,0)$) sia **$s$** ($(0,0,1)$) possono essere soddisfatti e terminare fino a liberare tutto $(3, 1, 2)$.
+>   - **Risposta**: lo stato **non è di deadlock** (notare peraltro che il grafo presenta un ciclo su $p \to C \to q \to A \to p$, confermando il punto precedente!).
 # Algoritmo dello struzzo
 - Definizione: ignorare il problema dei deadlock simulando che non possano verificarsi.
 - Motivazione: nei sistemi generici il costo computazionale e prestazionale necessario a prevenire o evitare sistematicamente i deadlock è spesso ingiustificato rispetto alla loro frequenza reale.

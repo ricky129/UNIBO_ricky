@@ -8,6 +8,23 @@
 - Lettura e scrittura di dati un singolo carattere alla volta.
 - Raw I/O: operazioni di get e put di un singolo carattere.
 - Bufferizzazione: gestione e trasferimento a livello di riga.
+## Bufferizzazione, partizionamento e gestione raw
+- I dischi fisici sono suddivisi in **partizioni** logiche indipendenti per separare sistemi operativi, file system e aree dedicate.
+
+> [!example]- Caso d'esame: partizionamento del disco e partizioni senza file system — Appelli 2018-01-22 (g.2a), 2019-05-18 (g.2b)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-01-22-testo.pdf|scritto-2018-01-22 (g.2a)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-05-18-testo.pdf|scritto-2019-05-18 (g.2b)]]
+>
+> **Testo:**
+> - *2018-01-22 (g.2a)*: A cosa serve partizionare un disco? Fornire esempi pratici di uso di dischi partizionati.
+> - *2019-05-18 (g.2b)*: Esistono partizioni del disco che vengono usate senza creare su di esse strutture di file system? Perché?
+>
+> **Soluzione:**
+> - **Scopo ed esempi pratici (`2018-01-22`)**: partizionare un disco consente di suddividere logicamente un'unica unità fisica in volumi indipendenti per: ospitare più sistemi operativi o file system diversi (*multi-boot*, es. partizione EFI FAT32 + Windows NTFS + Linux ext4), isolare aree del sistema (`/boot`, `/home`, `/var`) così che il riempimento dei dati utente o dei log non blocchi la root `/`, applicare opzioni di mount o criteri di backup differenziati, e allocare una partizione dedicata allo swap.
+> - **Partizioni usate senza file system (`2019-05-18`)**: **sì**. Gli esempi principali sono:
+>   - le **partizioni di swap**, gestite direttamente dal paginatore della memoria virtuale a blocchi/pagine senza l'overhead di directory e inode;
+>   - le **raw partition per DBMS** ad alte prestazioni, in cui il database gestisce direttamente B-tree, caching e journaling sul dispositivo a blocchi evitando il doppio buffering e le semantiche del file system;
+>   - i volumi membri di **RAID software / LVM**, contenitori cifrati o partizioni di **bootloader/BIOS boot**.
+
 # Tecniche di gestione dei dispositivi I/O
 ## Buffering
 - Gestisce la differenza di velocità operativa tra produttore e consumatore.
@@ -56,6 +73,18 @@ Questo comportamento non riguarda solo LOOK e C-LOOK, ma si presenta in tutti gl
 - Al completamento delle richieste della prima coda, i ruoli delle due code vengono invertiti.
 # RAID
 L'obiettivo dell'architettura RAID (Redundant Array of Independent Disks) è incrementare le prestazioni di I/O parallelizzando le operazioni su più dischi indipendenti e offrire tolleranza ai guasti tramite ridondanza e codici di parità.
+
+> [!example]- Caso d'esame: scopo del RAID, backup e programmi errati — Appelli 2018-07-17 (g.2c), 2019-02-14 (g.2b)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-07-17-testo.pdf|scritto-2018-07-17 (g.2c)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-02-14-testo.pdf|scritto-2019-02-14 (g.2b)]]
+>
+> **Testo:**
+> - *2018-07-17 (g.2c)*: A cosa serve gestire batterie di dischi con metodologia RAID? È necessario fare backup dei dati memorizzati in RAID?
+> - *2019-02-14 (g.2b)*: La metodologia RAID protegge dall'esecuzione di programmi errati che rovinano i dati? Perché?
+>
+> **Soluzione:**
+> RAID serve ad aumentare le prestazioni di I/O (mediante striping parallelo) e/o la tolleranza ai **guasti fisici** dei dischi garantendo continuità di servizio alla rottura di un'unità.
+> Tuttavia **non sostituisce il backup e non protegge da bug software, cancellazioni accidentali (`rm -rf`), malware/ransomware o errori del file system**: qualsiasi scrittura errata o distruzione logica comandata da un programma viene immediatamente replicata su tutti i dischi speculari (RAID 1) o incorporata nel ricalcolo della parità (RAID 5), rovinando nello stesso istante anche le copie ridondanti.
+
 ## RAID 0: striping
 - Nessuna ridondanza o tolleranza ai guasti.
 - I dati sono suddivisi in segmenti detti *strip* (blocchi o settori) distribuiti consecutivamente e ciclicamente tra i dischi dell'array.
@@ -99,3 +128,27 @@ L'aggiornamento richiede quindi solo quattro operazioni di I/O indipendentemente
 - Tolleranza ai guasti: resiste alla perdita contemporanea di due dischi; sono necessari tre guasti simultanei per perdere dati.
 - Capacità utile: la capienza utile cala dell'equivalente di due dischi ($N - 2$).
 - Scrittura: calcolo e aggiornamento di due blocchi di parità per ogni scrittura, con ulteriore carico sul controller e overhead di I/O rispetto a RAID 5.
+
+> [!example]- Caso d'esame: prestazioni RAID 0 vs RAID 5 su $N$ dischi — Appello 2017-02-09 (g.2d)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-02-09-testo-generale.pdf|scritto-2017-02-09 (g.2d)]]
+>
+> **Testo:**
+> Dati $N$ dischi aventi le stesse caratteristiche, il tempo medio di accesso è minore se creiamo con essi un cluster RAID0 o uno RAID5? Stimare la perdita di prestazione del più lento rispetto al più veloce.
+>
+> **Soluzione:**
+> Il tempo medio di accesso è minore (quindi è più veloce) con **RAID 0**:
+> - **In scrittura casuale di singoli blocchi** (*small write penalty*): RAID 0 effettua **1 sola operazione** sul disco di destinazione; RAID 5, dovendo aggiornare anche la parità ($P' = P \oplus D_{\text{old}} \oplus D_{\text{new}}$), richiede **4 operazioni di I/O** (2 letture per vecchio dato e vecchia parità + 2 scritture per nuovo dato e nuova parità). RAID 5 subisce quindi un rallentamento fino a un fattore **$4\times$** (perdita di circa il **75%** rispetto a RAID 0, o $2\times$ assumendo letture/scritture rispettivamente parallelizzate su due dischi diversi in un singolo ciclo di rotazione/seek).
+> - **In lettura / scritture sequenziali di intere stripe**: in lettura entrambi distribuiscono i dati su tutti gli $N$ dischi (con piccola differenza solo per il recupero della quota parità); in scrittura sequenziale a stripe intere la parità si calcola al volo sui nuovi dati senza riletture, quindi RAID 5 scrive $N-1$ blocchi utili su $N$ dischi perdendo una frazione **$1/N$** di banda rispetto a RAID 0.
+
+> [!example]- Caso d'esame: confronto tra RAID 1 e RAID 5 — Appelli 2018-02-12 (g.2c), 2019-09-13 (g.2b), 2020-01-15 (g.2c), 2020-02-20 (g.2c), 2021-05-26 (g.2d)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-02-12-testo.pdf|scritto-2018-02-12 (g.2c)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (g.2b)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-01-15-testo.pdf|scritto-2020-01-15 (g.2c)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-02-20-testo.pdf|scritto-2020-02-20 (g.2c)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2021-05-26-testo.pdf|scritto-2021-05-26 (g.2d)]]
+>
+> **Testo:**
+> - *2018-02-12 (g.2c) / 2020-01-15 (g.2c) / 2020-02-20 (g.2c)*: Con lo stesso numero di dischi, RAID1 o RAID5 consente di memorizzare più dati? Perché? Quale è più sicuro? Quando è indicato usare RAID 1 e quando RAID 5?
+> - *2019-09-13 (g.2b) / 2021-05-26 (g.2d)*: Ha senso utilizzare RAID 5 con due dischi? Perché con due dischi si preferisce usare RAID 1 piuttosto che RAID 5?
+>
+> **Soluzione:**
+> - **Capacità utile ($N \ge 3$)**: **RAID 5** memorizza più dati perché destina alla ridondanza l'equivalente di un solo disco di parità distribuita, offrendo capacità utile $(N-1)C$; il mirroring puro di **RAID 1** (o RAID 10 a coppie) usa invece almeno metà dei dischi per le copie esatte, offrendo capacità $C$ (o $(N/2)C$ in striping a coppie).
+> - **Sicurezza e affidabilità**: **RAID 1 è più sicuro**. In caso di rottura di un disco, RAID 1 ricostruisce semplicemente copiando il singolo disco speculare (e in configurazioni a più coppie può tollerare anche più guasti se su coppie distinte). In RAID 5 la ricostruzione costringe a leggere intensivamente tutti gli $N-1$ dischi superstiti: se durante il *rebuild* si verifica un errore di lettura irrecuperabile o un secondo guasto su qualunque disco, l'intero array è perduto.
+> - **Caso con 2 dischi (`2019-09-13`, `2021-05-26`)**: RAID 5 è definito per **$N \ge 3$ dischi**. Con $N=2$ dischi la parità XOR coincide con il blocco stesso ($P = D_1$), quindi si otterrebbe comunque la stessa capacità utile del 50% (1 disco su 2) pagando però l'overhead inutile della gestione/ricalcolo XOR e delle rotazioni di parità rispetto al mirroring diretto di RAID 1.
+> - **Quando scegliere l'uno o l'altro**: usare **RAID 1** (o RAID 10) con 2 dischi oppure per carichi critici con molte scritture casuali piccole (es. database, log transazionali) dove serve massima sicurezza e zero penalità XOR; usare **RAID 5** con $N \ge 3$ dischi quando prevalgono letture/archiviazione e si vuole massimizzare lo spazio utile contenendo i costi.

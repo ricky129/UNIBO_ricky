@@ -32,3 +32,18 @@ Consente di caricare in memoria determinate routine di libreria o moduli solo ne
 ### Collegamento (linking)
 - **Statico**: i moduli e le funzioni di libreria (ad esempio la libreria standard C) vengono incorporati direttamente nel file eseguibile in fase di compilazione e build. Gli eseguibili risultano autonomi ma occupano più spazio su disco e in RAM se più programmi usano le stesse routine.
 - **Dinamico**: il collegamento alle librerie condivise (*shared libraries* o `.so`/`.dll`) è posticipato all'esecuzione. Più processi in esecuzione possono condividere in memoria una singola copia del codice della libreria.
+
+> [!example]- Caso d'esame: vantaggi e svantaggi delle librerie dinamiche — Appello 2019-09-13 (g.2d)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (g.2d)]]
+>
+> **Testo:**
+> Quali sono i vantaggi e quali gli svantaggi dell'utilizzo di librerie dinamiche?
+>
+> **Soluzione:**
+> - **Vantaggi**:
+>   - **risparmio di spazio su disco**: gli eseguibili non inglobano il codice di tutte le librerie standard/esterne;
+>   - **risparmio di RAM**: più processi che usano la stessa libreria condivisa ne mappano in memoria un'unica copia delle pagine di codice *read-only*;
+>   - **manutenibilità e sicurezza**: aggiornando la libreria condivisa (es. fix di una vulnerabilità) tutti i programmi beneficiano subito della correzione senza dover essere ricompilati.
+> - **Svantaggi**:
+>   - **overhead a runtime**: risoluzione dei simboli al caricamento o al primo richiamo (dynamic linker, GOT/PLT, rilocazione);
+>   - **dipendenza dall'ambiente**: il programma non è autonomo e può fallire l'avvio se la libreria manca o ha una versione/ABI incompatibile (*dependency hell*).

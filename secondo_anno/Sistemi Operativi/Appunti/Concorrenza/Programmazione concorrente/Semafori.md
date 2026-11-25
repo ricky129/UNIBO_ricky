@@ -194,6 +194,7 @@ Quando un processo modifica lo stato e risveglia un processo in attesa su `sem[i
 ## Pattern 1: Barriere e sincronizzazione a gruppi
 
 ### 1. wait4 (2023-01-18)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2023-01-18/c2_wait4.c|2023-01-18/c2_wait4.c]]
 
 **Testo:**
 > *Facendo uso di semafori scrivere un funzione wait4 che faccia proseguire i processi a blocchi di quattro: il primo processo che chiama la wait4 si deve fermare, così come il secondo e il terzo. Il quarto processo deve far proseguire tutti e quattro i processi. In uguale modo l'ottavo processo che chiama wait4 risveglierà anche il quinto, il sesto e il settimo.*
@@ -226,6 +227,7 @@ void wait4(void) {
 ```
 
 ### 2. Sezione Acritica Unificante - SAU (2019-05-18)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-05-18/c2_SAU.c|2019-05-18/c2_SAU.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-05-18-testo.pdf|scritto-2019-05-18 (c.2)]]
 
 **Testo:**
 > *Una sezione-acritica-unificante (SAU) è una sequenza di istruzioni che può essere eseguita contemporaneamente da processi, ma i processi possono uscirne solo quando tutti i processi che stanno eseguendo la SAU ne completano l'esecuzione. Ogni processo chiama:*
@@ -261,6 +263,7 @@ void SAU_exit() {
 ```
 
 ### 3. Somma e sblocco con sumgo (2022-09-06)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2022-09-06/c2_sumgo.c|2022-09-06/c2_sumgo.c]]
 
 **Testo:**
 > *Usando i semafori implementare un servizio che preveda due funzioni:*
@@ -298,6 +301,7 @@ int sumgo(void) {
 ## Pattern 2: Emulazione costrutti e semafori personalizzati
 
 ### 4. Semaforo a priorità LIFO - PLP/PLV (2021-06-23)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2021-06-23/c2_PLP.c|2021-06-23/c2_PLP.c]]
 
 **Testo:**
 > *Implementare usando semafori ordinari (fair, fifo) un servizio di semafori a priorità lifo che fornisca le seguenti primitive:*
@@ -339,10 +343,12 @@ void PLV() {
 ```
 
 ### Semaforo pesato - wsem (2019-01-15)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-01-15-testo.pdf|scritto-2019-01-15 (c.1)]]
 
 **Testo:** Un semaforo pesato è una struttura di sincronizzazione con due primitive `P(w)` e `V(w)`, oltre al costruttore di inizializzazione. Il parametro di ciascuna operazione è il suo peso. L'invariante richiede che la somma dei pesi delle operazioni `P` completate sia sempre minore o uguale alla somma dei pesi delle operazioni `V` completate più il valore iniziale. Scrivere il monitor `wsem` che implementi un semaforo pesato *fair*: i processi che si bloccano perché una `P` invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi, cioè FIFO.
 
 ### Semaforo con timeout - semtimeout (2020-01-15)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-01-15-testo.pdf|scritto-2020-01-15 (c.1)]]
 
 **Testo:** Il monitor `semtimeout`, che implementa l'invariante dei semafori generali, deve fornire tre procedure d'ingresso:
 
@@ -417,6 +423,7 @@ monitor semtimeout {
 }
 ```
 ### 5. Semafori Ennari - ensem (2025-02-11)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2025-02-11/c2_potereespress.c|2025-02-11/c2_potereespress.c]]
 
 **Testo:**
 > *I semafori ennari possono assumere i valori 0,...,N-1 e hanno la seguente interfaccia:*
@@ -512,6 +519,7 @@ void V() {
 Le due simulazioni mostrano che, nel modello indicato, i semafori ennari e quelli ordinari hanno lo stesso potere espressivo.
 
 ### Semaforo ternario (2018-01-22)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-01-22-testo.pdf|scritto-2018-01-22 (c.2)]]
 **Testo:** Facendo uso di semafori ordinari implementare semafori ternari che possano assumere valori -1, 0, +1. L'invariante dei semafori ternari di questo esercizio è:
 
 > `nP - 1 <= nV + init <= nP + 1`
@@ -555,6 +563,7 @@ void V() {
 ```
 
 ### Semaforo a limite intero (2018-06-21)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-06-21-testo.pdf|scritto-2018-06-21 (c.2)]]
 **Testo:** Facendo uso di semafori ordinari implementare semafori a limite intero N che possano assumere valori -N, -N+1, ..., 1, 0, 1, ..., N-1, N. L'invariante dei semafori a limite intero di questo esercizio è:
 
 > `nP - N <= nV + init <= nP + N`
@@ -600,6 +609,7 @@ void V() {
 Per ottenere il semaforo ternario basta Sapere che si hanno $N$ produttori ed $M$ consumatori anziché un singolo produttore e un singolo consumatore impostare `N = 1`.
 
 ### Buffer illimitato LIFO (2018-07-17)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-07-17-testo.pdf|scritto-2018-07-17 (c.2)]]
 **Testo:**
 > Facendo uso di semafori, scrivere il codice di un servizio di buffer illimitato LIFO (con molteplici produttori e consumatori)
 
@@ -666,6 +676,7 @@ I semafori contatori sono adatti quando si contano permessi o risorse intercambi
 ## Pattern 3: Traduzione Monitor ↔ Semafori (Passing the Baton)
 
 ### 7. Traduzione bohm -> bohs (2019-09-13)
+**Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-09-13/c2_bohm.c|2019-09-13/c2_bohm.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (c.2)]]
 
 **Testo:**
 **Codice:**
@@ -730,3 +741,10 @@ void post(int n) {
 ```
 
 Scopo di questo esercizio è di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
+
+---
+
+> [!example]- Altre tracce d'esame e domande collegate in Prove
+> - [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2021-07-21/c2_wrongsem.c|2021-07-21/c2_wrongsem.c]]
+> - [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-06-19-testo.pdf|scritto-2017-06-19 (c.2)]]
+> - [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/Domande/domande_concorrenza.md|domande_concorrenza.md]]

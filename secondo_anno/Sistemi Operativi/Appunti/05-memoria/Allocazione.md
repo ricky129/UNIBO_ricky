@@ -59,3 +59,12 @@ La segmentazione supporta la visione logica della memoria da parte del programma
 $$\langle \text{segmento}, \text{offset} \rangle$$
 
 ![[Pasted image 20261119114357.png]]
+
+> [!example]- Caso d'esame: frammentazione interna con paginazione e segmentazione — Appello 2017-07-17 (g.2b)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-07-17-testo.pdf|scritto-2017-07-17 (g.2b)]]
+>
+> **Testo:**
+> Applicando la paginazione con la segmentazione aumenta la frammentazione interna (rispetto alla paginazione senza segmentazione). Questa affermazione è vera o falsa, perché?
+>
+> **Soluzione:**
+> **Vera.** Con la **sola paginazione** lo spazio logico di indirizzamento di un processo è gestito come un blocco unico: la frammentazione interna si presenta al più nell'**ultima pagina** del processo (in media mezza pagina). Applicando invece la **paginazione alla segmentazione**, ogni segmento logico (codice, dati, stack, heap, ecc.) ha una propria tabella delle pagine indipendente e viene allineato a pagine intere separatamente: quindi si può verificare frammentazione interna sull'ultima pagina di **ciascun segmento**, aumentando in media lo spreco di memoria proporzionalmente al numero di segmenti.

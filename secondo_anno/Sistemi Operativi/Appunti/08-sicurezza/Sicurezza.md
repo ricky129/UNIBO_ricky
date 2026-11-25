@@ -57,8 +57,23 @@ Il sistema operativo risolve il problema introducendo una stringa casuale detta 
 $$
 \text{Memorizzato nel file shadow} = \text{salt} + H(\text{salt} \mathbin{\Vert} \text{password})
 $$
-> [!example] Caso d'esame: dimensione del salt, appello 2024-05-29
+> [!example]- Caso d'esame: dimensione del salt — Appello 2024-05-29
+> **Testo:**
+> Spiegare perché l'utilizzo di un *salt* della dimensione di un solo byte (8 bit) nella memorizzazione delle password non offre una protezione adeguata contro gli attacchi a dizionario precalcolato.
+>
+> **Soluzione:**
 > Un salt di un solo byte può assumere al massimo $2^8 = 256$ valori possibili. Con così poche combinazioni, un attaccante potrebbe precalcolare solo 256 tabelle invece di una, mantenendo molto basso il costo computazionale dell'attacco a dizionario. Un salt robusto di almeno 8 o 16 byte casuali rende invece la precomputazione computazionalmente impossibile.
+
+> [!example]- Caso d'esame: ruolo del salt e separazione tra `/etc/passwd` e `/etc/shadow` — Appelli 2017-07-17 (g.2d), 2018-05-28 (g.2c)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-07-17-testo.pdf|scritto-2017-07-17 (g.2d)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-05-28-testo.pdf|scritto-2018-05-28 (g.2c)]]
+>
+> **Testo:**
+> - *2017-07-17 (g.2d)*: Perché il meccanismo del "sale" (`salt`) rende più complesso l'attacco di tipo dizionario alle password?
+> - *2018-05-28 (g.2c)*: A cosa serve il meccanismo del sale (`salt`) nella memorizzazione delle password criptate? E se il salt funziona, perché le password criptate in Linux vengono memorizzate nel file `/etc/shadow` e non in `/etc/passwd`?
+>
+> **Soluzione:**
+> - **Perché il salt complica l'attacco a dizionario**: concatenando un valore casuale unico per ogni utente prima dell'hashing ($H(\text{salt} \Vert \text{password})$), due utenti con la stessa password producono hash differenti e si impedisce di usare una singola *rainbow table* o dizionario precalcolato: per un salt da $b$ bit l'attaccante dovrebbe precalcolare $2^b$ varianti dell'intero dizionario.
+> - **Perché serve comunque `/etc/shadow`**: il file `/etc/passwd` deve rimanere **leggibile da tutti gli utenti** (`644`) perché programmi comuni come `ls -l` o `ps` devono tradurre gli `UID` in nomi utente. Se gli hash (pur con salt) stessero lì dentro, qualunque utente locale o processo non privilegiato potrebbe leggerli ed eseguire un **attacco offline ad altissima velocità** (su GPU/ASIC) mirando a un singolo account specifico (come `root`) di cui il `salt` in chiaro è già noto. Spostando `salt + hash` in `/etc/shadow` (leggibile **solo da `root`**), nessun utente normale può accedere agli hash per tentare attacchi offline.
 
 ## Matrice degli accessi: ACL e capability
 La protezione delle risorse, come file, periferiche e aree di memoria, rispetto ai soggetti, cioè utenti o processi, viene modellata formalmente tramite la **matrice degli accessi**, in cui le righe rappresentano i soggetti e le colonne gli oggetti.
@@ -82,6 +97,38 @@ Bob        Read         -
 | :--- | :--- | :--- |
 | **ACL** | **Immediata e semplice** | Basta accedere all'oggetto e cancellare o modificare la voce corrispondente all'utente nella sua ACL. Tutti gli accessi successivi vengono revocati istantaneamente. |
 | **Capability** | **Complessa e dispendiosa** | Poiché le capability sono distribuite presso i soggetti e possono essere duplicate o trasmesse a processi figli, ritirarle richiede meccanismi complessi: scansione globale della memoria di tutti i processi, tabelle di indirection con puntatori revocabili, timestamp di scadenza obbligatori o rigenerazione crittografica delle chiavi. |
+
+> [!example]- Caso d'esame: quando è sconsigliato usare le ACL — Appello 2017-02-09 (g.2b)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-02-09-testo-generale.pdf|scritto-2017-02-09 (g.2b)]]
+>
+> **Testo:**
+> Quando è sconsigliato usare un meccanismo di protezione di accesso di tipo Access Control List?
+>
+> **Soluzione:**
+> L'uso delle ACL è sconsigliato quando:
+> - **serve delega dinamica e principio del minimo privilegio per singolo processo**: nelle ACL i diritti sono legati all'identità globale dell'utente, quindi qualsiasi programma eseguito dall'utente eredita tutti i suoi permessi (esponendo al problema del *confused deputy*), mentre le capability permettono di delegare a un sottoprocesso solo lo stretto diritto su uno specifico oggetto;
+> - **il numero di soggetti è enorme, distribuito o molto dinamico**, rendendo le ACL per oggetto lunghe e costose da mantenere e verificare a ogni accesso;
+> - **occorre conoscere o revocare tutti i diritti di un singolo soggetto** in modo efficiente (con ACL bisognerebbe scandire le liste di tutti gli oggetti del sistema).
+
+> [!example]- Caso d'esame: difficoltà di revoca delle capability — Appelli 2017-05-29 (g.2d), 2020-01-15 (g.2d), 2020-02-20 (g.2d)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-05-29-testo.pdf|scritto-2017-05-29 (g.2d)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-01-15-testo.pdf|scritto-2020-01-15 (g.2d)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-02-20-testo.pdf|scritto-2020-02-20 (g.2d)]]
+>
+> **Testo:**
+> Perché revocare un'autorizzazione espressa come *capability* è più difficile che revocare lo stesso diritto quando espresso come *access control list*?
+>
+> **Soluzione:**
+> Con una **ACL** le informazioni sui permessi sono centralizzate presso l'oggetto: per revocare un accesso è sufficiente rimuovere o modificare la riga corrispondente nella lista dell'oggetto stesso. Al contrario, le **capability** sono titoli distribuiti e conservati dai soggetti (e possono essere copiate o passate ad altri processi/nodi), mentre l'oggetto non tiene traccia di chi le detiene: per revocarle occorrono strategie onerose come scansioni globali delle liste di tutti i processi, tabelle di indirezione revocabili, scadenze temporali brevi o rotazione delle chiavi di validazione.
+
+> [!example]- Caso d'esame: crittografia necessaria per implementare le capability — Appello 2021-05-26 (g.2c)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2021-05-26-testo.pdf|scritto-2021-05-26 (g.2c)]]
+>
+> **Testo:**
+> Quale tipo di crittografia è necessaria per implementare un servizio di autorizzazione basato su capability? Perché? (NB la domanda non fa riferimento alle POSIX capability).
+>
+> **Soluzione:**
+> In un sistema distribuito o in user space (dove non è il kernel locale a custodire in modo protetto i descrittori), una capability risiede presso il soggetto e deve risultare **non falsificabile** (*unforgeable*). Non occorre necessariamente cifrare il contenuto per segretezza, bensì garantirne **integrità e autenticità**:
+> - **Crittografia simmetrica / MAC (HMAC)**: sufficiente quando è il **server/gestore della risorsa stessa** (che detiene in segreto la propria chiave $K$) sia a emettere sia a verificare la capability, allegando al payload `(oggetto, diritti, scadenza)` un codice di autenticazione $\text{MAC}_K(\text{payload})$ oppure cifrando il token con chiave simmetrica nota solo al gestore.
+> - **Crittografia asimmetrica (firma digitale)**: necessaria quando chi **verifica** la capability è un nodo distinto dall'autorità che l'**emette** (verifica distribuita tramite chiave pubblica dell'emittente, mentre solo l'emittente con la chiave privata può firmare nuovi titoli).
 
 ## Modello di protezione Unix standard e bit speciali
 Nei sistemi Unix, il controllo accessi standard sui file adotta un modello DAC, o *Discretionary Access Control*, compatto:
@@ -131,3 +178,14 @@ write(fd, buffer, sizeof(buffer));
 ```
 - **Trojan horse**: tipo di malware che inganna gli utenti sulle proprie intenzioni mascherandosi da programma normale. I trojan si diffondono generalmente tramite tecniche di ingegneria sociale; molte varianti moderne agiscono come backdoor, contattando un controller per ottenere accesso non autorizzato al dispositivo infetto.
 - **Bombe logiche**: porzioni di codice inserite in un programma apparentemente innocuo che restano latenti fino al verificarsi di particolari condizioni di attivazione.
+
+> [!example]- Caso d'esame: differenze tra virus e worm e difese — Appello 2018-06-21 (g.2c)
+> **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-06-21-testo.pdf|scritto-2018-06-21 (g.2c)]]
+>
+> **Testo:**
+> Quali sono le differenze fra un virus e un worm? Come ci si difende da questi tipi di malware?
+>
+> **Soluzione:**
+> - **Virus**: è un frammento di codice parassita che non può esistere né eseguirsi autonomamente; si inserisce in un **programma o file ospite** e si replica infettando altri file solo quando un utente o il sistema avvia il file ospite.
+> - **Worm**: è un programma **indipendente e autonomo** che non necessita di un file ospite né dell'intervento umano: si propaga attivamente da una macchina all'altra attraverso la rete sfruttando vulnerabilità dei servizi esposti (es. buffer overflow su demoni di rete) o credenziali deboli.
+> - **Difese principali**: mantenere aggiornati SO e servizi di rete (patch di sicurezza), applicare firewall e segmentazione di rete per limitare i servizi raggiungibili, operare secondo il principio del minimo privilegio, abilitare protezioni hardware/SO della memoria (NX/DEP, ASLR), verificare firme digitali dei pacchetti/binari ed evitare l'esecuzione di file di origine non attendibile (supportati da antivirus/EDR).
