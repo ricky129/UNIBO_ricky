@@ -30,17 +30,15 @@ Il Kernel organizza i sette Alpha in tre aree di interesse distinte, ciascuna id
 
 Ogni Alpha evolve attraverso una sequenza ordinata di stati. La tabella seguente riepiloga tutti i sette Alpha con la rispettiva area, la definizione ufficiale e la sequenza completa degli stati prevista dal Kernel.
 
-|   |   |   |   |
-|---|---|---|---|
-|Alpha|Area|Definizione|Sequenza degli stati|
-|Opportunity|Customer|Insieme di circostanze che rendono appropriato sviluppare o modificare un sistema software|Identified, Solution Needed, Value Established, Viable, Addressed, Benefit Accrued|
-|Stakeholders|Customer|Persone, gruppi o organizzazioni che influenzano o sono influenzati da un sistema software|Recognized, Represented, Involved, In Agreement, Satisfied for Deployment, Satisfied in Use|
-|Requirements|Solution|Ciò che il sistema software deve fare per cogliere l'opportunità e soddisfare gli stakeholder|Conceived, Bounded, Coherent, Acceptable, Addressed, Fulfilled|
-|Software System|Solution|Sistema composto da software, hardware e dati il cui valore primario deriva dall'esecuzione del software|Architecture Selected, Demonstrable, Usable, Ready, Operational, Retired|
-|Work|Endeavor|Attività che comporta sforzo mentale o fisico svolta per raggiungere un risultato|Initiated, Prepared, Started, Under Control, Concluded, Closed|
-|Team|Endeavor|Gruppo di persone attivamente impegnate nello sviluppo, manutenzione, consegna o supporto di un sistema|Seeded, Formed, Collaborating, Performing, Adjourned|
-|Way of Working|Endeavor|Insieme su misura di pratiche e strumenti usati da un team per guidare e supportare il proprio lavoro|Principles Established, Foundation Established, In Use, In Place, Working Well, Retired|
-
+| Alpha           | Area     | Definizione                                                                                              | Sequenza degli stati                                                                        |
+| --------------- | -------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Opportunity     | Customer | Insieme di circostanze che rendono appropriato sviluppare o modificare un sistema software               | Identified, Solution Needed, Value Established, Viable, Addressed, Benefit Accrued          |
+| Stakeholders    | Customer | Persone, gruppi o organizzazioni che influenzano o sono influenzati da un sistema software               | Recognized, Represented, Involved, In Agreement, Satisfied for Deployment, Satisfied in Use |
+| Requirements    | Solution | Ciò che il sistema software deve fare per cogliere l'opportunità e soddisfare gli stakeholder            | Conceived, Bounded, Coherent, Acceptable, Addressed, Fulfilled                              |
+| Software System | Solution | Sistema composto da software, hardware e dati il cui valore primario deriva dall'esecuzione del software | Architecture Selected, Demonstrable, Usable, Ready, Operational, Retired                    |
+| Work            | Endeavor | Attività che comporta sforzo mentale o fisico svolta per raggiungere un risultato                        | Initiated, Prepared, Started, Under Control, Concluded, Closed                              |
+| Team            | Endeavor | Gruppo di persone attivamente impegnate nello sviluppo, manutenzione, consegna o supporto di un sistema  | Seeded, Formed, Collaborating, Performing, Adjourned                                        |
+| Way of Working  | Endeavor | Insieme su misura di pratiche e strumenti usati da un team per guidare e supportare il proprio lavoro    | Principles Established, Foundation Established, In Use, In Place, Working Well, Retired     |
 ## Come funziona l'avanzamento per checkpoint
 
 Ogni stato di un Alpha è definito da una checklist di condizioni osservabili chiamate checkpoint. Un Alpha avanza a un nuovo stato soltanto quando tutte le voci della checklist di quello stato sono soddisfatte sulla base di evidenze verificabili o di un accordo informato del team, mai per una semplice aspirazione o perché è stato compilato un artefatto. Per esempio, nell'Alpha Requirements, la sola aggiunta di una nuova user story nel backlog non fa avanzare lo stato: è necessario soddisfare i checkpoint della comprensione condivisa, da Conceived ad Acceptable, prima di passare alla realizzazione, Addressed, e alla piena verifica, Fulfilled. Analogamente, più artefatti diversi possono concorrere insieme a soddisfare un singolo checkpoint, ma il completamento di un documento non sostituisce mai la valutazione dell'Alpha corrispondente.
