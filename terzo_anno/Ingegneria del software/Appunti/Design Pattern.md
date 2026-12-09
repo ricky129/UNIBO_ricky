@@ -91,7 +91,7 @@ class Client {
 ```
 # Pattern strutturali
 ## Adapter e Bridge
-Entrambi introducono un livello di indirezione tra il client e uno o più oggetti tramite delega e composizione, ma con intenzioni diverse: **Adapter** collega interfacce incompatibili, spesso per integrare componenti già esistenti, mentre **Bridge** separa astrazione e implementazione affinché due dimensioni possano evolvere indipendentemente.
+Entrambi introducono un livello di indirezione tra il client e uno o più oggetti tramite delega e composizione, ma con intenzioni diverse: **Adapter** collega interfacce incompatibili, spesso per integrare componenti già esistenti, mentre **Bridge** separa astrazione e implementazione affinché le due dimensioni possano evolvere indipendentemente.
 ### Adapter
 Converte l'interfaccia di una classe in un'interfaccia attesa dal client, permettendo a classi altrimenti incompatibili di collaborare. L'adapter non cambia necessariamente il comportamento dell'oggetto adattato: traduce le chiamate e, se necessario, i dati scambiati. Si usa soprattutto per integrare codice legacy o librerie di terze parti senza modificare né il client né la classe adattata.
 
