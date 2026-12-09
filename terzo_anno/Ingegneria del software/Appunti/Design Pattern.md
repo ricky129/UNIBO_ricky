@@ -49,7 +49,6 @@ class Singleton {
 }
 
 Singleton s = Singleton.getInstance();
-// Singleton wrong = new Singleton(); errore: costruttore privato
 ```
 ## Factory method
 Permette di creare oggetti senza specificarne la classe concreta quando non è possibile anticiparla. Incapsula la creazione offrendo configurazioni predefinite anziché lasciare al programmatore la scelta diretta. È particolarmente utile quando le informazioni necessarie per istanziare l'oggetto sono disponibili solo a runtime.
