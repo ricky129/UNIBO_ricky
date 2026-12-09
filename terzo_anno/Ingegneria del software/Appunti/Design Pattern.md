@@ -1,12 +1,100 @@
-# Factory Method
-Creare oggetti senza specificare la classe perché in una certa situazione non la si può anticipare. Nascondere e non dare al programmatore la possibilità di scegliere cosa deve fare ma dare delle configurazioni predefinite. Serve soprattutto quando l'informazione di cui ho necessità per creare l'oggetto è un'informazione di cui ho disposizione solo a runtime.
-# Prototype
-permette di creare un oggetto identico a quello che stiamo per creare, una specie di fork. Creo l'oggetto copiandolo, evitando la dipendenza da classi, aggiungendo attributi a runtime.
-Il clone aumenta il rischio di bug perché creo oggetti che non appartengono a nessuna classe scritta, ma solo a una creata a runtime, quindi non posso fare debug e altre cose.
-# Adapter e Bridge
-Sono pattern strutturali che introducono un livello di indirezione tra il client e uno o più oggetti. Risolvono però problemi diversi: **Adapter** rende compatibili interfacce già esistenti; **Bridge** separa due dimensioni che devono poter evolvere indipendentemente.
-## Adapter
-Converte l'interfaccia di una classe in un'interfaccia attesa dal client, permettendo di collaborare a classi che altrimenti sarebbero incompatibili. L'adapter non cambia necessariamente il comportamento dell'oggetto adattato: traduce le chiamate e, se necessario, i dati scambiati.
+# Pattern creazionali
+## Builder
+Serve a creare un oggetto complesso separando il processo di costruzione dalla sua rappresentazione, consentendo di avere diverse implementazioni delle parti e un controllo più preciso sulla creazione.
+```java
+abstract class ComponentBuilder {
+    abstract Component build();
+}
+
+class ComponentBuilder1 extends ComponentBuilder {
+    Component build() { return new Component1(); }
+}
+
+class Director {
+    private List<ComponentBuilder> builders;
+
+    Product build() {
+        Product p = new Product();
+        for (ComponentBuilder b : builders)
+            p.add(b.build());
+        return p;
+    }
+}
+```
+## Abstract factory
+Fornisce un'interfaccia per creare famiglie di oggetti imparentati o dipendenti senza specificarne le classi concrete, supportando la coerenza tra i prodotti e rendendo semplice cambiare famiglia.
+```java
+AbstractFactory f;
+AbstractComponent1 c1;
+AbstractComponent2 c2;
+// Component 1 from Family A
+f = new FamilyAFactory();
+c1 = f.createComponent1();
+// Component 2 from Family C
+f = new FamilyCFactory();
+c2 = f.createComponent2();
+```
+## Singleton
+Serve a garantire che di una determinata classe esista una sola istanza condivisa in tutto il sistema.
+```java
+class Singleton {
+    private Singleton() {}
+    static Singleton theInstance = null;
+
+    static Singleton getInstance() {
+        if (theInstance == null)
+            theInstance = new Singleton();
+        return theInstance;
+    }
+}
+
+Singleton s = Singleton.getInstance();
+// Singleton wrong = new Singleton(); errore: costruttore privato
+```
+## Factory method
+Permette di creare oggetti senza specificarne la classe concreta quando non è possibile anticiparla. Incapsula la creazione offrendo configurazioni predefinite anziché lasciare al programmatore la scelta diretta. È particolarmente utile quando le informazioni necessarie per istanziare l'oggetto sono disponibili solo a runtime.
+```java
+abstract class AbstractCreator {
+    abstract Product FactoryMethod();
+}
+
+class ConcreteCreator1 extends AbstractCreator {
+    Product FactoryMethod() { return new ConcreteProduct1(); }
+}
+
+class ConcreteCreator2 extends AbstractCreator {
+    Product FactoryMethod() { return new ConcreteProduct2(); }
+}
+
+Product x = new ConcreteCreator1().FactoryMethod();
+Product y = new ConcreteCreator2().FactoryMethod();
+```
+## Prototype
+Specifica i tipi di oggetti da creare tramite un'istanza prototipica e genera nuovi oggetti **clonando il prototipo**, in modo simile a una *fork*. Risulta utile quando la creazione da zero è costosa o complessa: consente di ottenere nuovi oggetti copiandone uno esistente, evitando la dipendenza diretta dalle classi concrete e permettendo di aggiungere attributi a runtime.
+
+La clonazione aumenta però il rischio di bug: si creano oggetti che non appartengono a una classe scritta esplicitamente nel codice, ma vengono definiti a runtime, rendendo più difficile il debug.
+```java
+abstract class Prototype {
+    abstract Prototype Clone();
+}
+
+class ConcretePrototype1 extends Prototype {
+    Prototype Clone() {
+        return new ConcretePrototype1(this); // copia di sé stesso
+    }
+}
+
+class Client {
+    void operation(Prototype prototype) {
+        Prototype p = prototype.Clone();
+    }
+}
+```
+# Pattern strutturali
+## Adapter e Bridge
+Entrambi introducono un livello di indirezione tra il client e uno o più oggetti tramite delega e composizione, ma con intenzioni diverse: **Adapter** collega interfacce incompatibili, spesso per integrare componenti già esistenti, mentre **Bridge** separa astrazione e implementazione affinché due dimensioni possano evolvere indipendentemente.
+### Adapter
+Converte l'interfaccia di una classe in un'interfaccia attesa dal client, permettendo a classi altrimenti incompatibili di collaborare. L'adapter non cambia necessariamente il comportamento dell'oggetto adattato: traduce le chiamate e, se necessario, i dati scambiati. Si usa soprattutto per integrare codice legacy o librerie di terze parti senza modificare né il client né la classe adattata.
 
 Ruoli tipici:
 - **Client**: usa l'interfaccia che conosce.
@@ -14,38 +102,146 @@ Ruoli tipici:
 - **Adaptee**: classe esistente con un'interfaccia incompatibile.
 - **Adapter**: implementa `Target` e inoltra le richieste ad `Adaptee`, convertendole.
 
-### Adapter a oggetti (aggregazione/composizione)
-L'adapter contiene un riferimento all'`Adaptee` e delega a esso il lavoro. È l'approccio più flessibile: funziona anche senza ereditarietà multipla e può adattare un oggetto scelto a runtime. In pratica, l'adapter espone l'interfaccia `Target`, mentre al suo interno invoca i metodi dell'oggetto aggregato e converte eventuali parametri o risultati.
+**Esempio**: il client si aspetta un metodo `paga(importo)`, mentre una libreria esistente espone `eseguiPagamento(valore, valuta)`. Un `Adapter` implementa `paga`, aggiunge la valuta richiesta e inoltra la chiamata alla libreria.
+#### Adapter a oggetti: aggregazione e composizione
+L'adapter contiene un riferimento all'`Adaptee` e delega a esso il lavoro. È l'approccio più flessibile: funziona anche senza ereditarietà multipla e può adattare un oggetto scelto a runtime. Espone l'interfaccia `Target`, mentre al suo interno invoca i metodi dell'oggetto aggregato e converte eventuali parametri o risultati.
+```cpp
+class Target {
+public:
+    virtual void Request() = 0;
+};
 
-### Adapter a classi (ereditarietà)
-L'adapter eredita da `Target` e da `Adaptee` (o implementa `Target` ed estende `Adaptee`, a seconda del linguaggio). Può riutilizzare direttamente l'implementazione dell'`Adaptee`, ma dipende dalle classi concrete e richiede il supporto all'ereditarietà multipla, oppure una combinazione equivalente di estensione e implementazione di interfacce. In genere non permette di scegliere e sostituire liberamente l'`Adaptee` a runtime.
+class Adaptee {
+public:
+    void SpecificRequest();
+};
 
-**Esempio:** il client si aspetta un metodo `paga(importo)`, mentre una libreria esistente espone `eseguiPagamento(valore, valuta)`. Un `Adapter` implementa `paga`, aggiunge la valuta richiesta e inoltra la chiamata alla libreria.
-
-Si usa soprattutto per integrare codice legacy o librerie di terze parti senza modificare né il client né la classe adattata.
-## Bridge
+class Adapter : public Target {
+    Adaptee* adaptee;
+public:
+    void Request() override {
+        adaptee->SpecificRequest();
+    }
+};
+```
+#### Adapter a classi: ereditarietà
+L'adapter eredita da `Target` e da `Adaptee`, oppure implementa `Target` ed estende `Adaptee` a seconda del linguaggio. Può riutilizzare direttamente l'implementazione dell'`Adaptee`, ma dipende dalle classi concrete e richiede il supporto all'ereditarietà multipla, o una combinazione equivalente di estensione e implementazione di interfacce. In genere non permette di scegliere e sostituire liberamente l'`Adaptee` a runtime.
+```cpp
+class Adapter : public Target, private Adaptee {
+public:
+    void Request() override {
+        SpecificRequest();
+    }
+};
+```
+### Bridge
 ![[Pasted image 20261019144235.png]]
-Separa l'**astrazione** dalla sua **implementazione**, consentendo di svilupparle e variare indipendentemente. L'astrazione definisce le operazioni offerte al client e mantiene un riferimento a un oggetto implementatore; quest'ultimo fornisce le operazioni di basso livello. L'astrazione delega all'implementatore invece di dipendere da una sua sottoclasse specifica.
+Separa l'**astrazione** dalla sua **implementazione**, consentendo di svilupparle e farle variare indipendentemente. L'astrazione definisce le operazioni offerte al client e mantiene un riferimento a un oggetto implementatore, che fornisce le operazioni di basso livello. L'astrazione delega all'implementatore invece di dipendere da una sua sottoclasse specifica.
 
 Ruoli tipici:
 - **Abstraction**: interfaccia usata dal client; contiene un riferimento a `Implementor`.
-- **Refined Abstraction**: estende l'astrazione con varianti o comportamenti più specifici.
+- **Refined abstraction**: estende l'astrazione con varianti o comportamenti più specifici.
 - **Implementor**: interfaccia comune alle implementazioni concrete, non necessariamente identica a quella dell'astrazione.
-- **Concrete Implementor**: realizza le operazioni di basso livello.
+- **Concrete implementor**: realizza le operazioni di basso livello.
 
-**Esempio:** `Forma` può avere sottoclassi `Cerchio` e `Rettangolo`; la parte di rendering può avere implementazioni `RendererVettoriale` e `RendererRaster`. Con un Bridge, ogni forma delega il disegno a un `Renderer`: si possono combinare forme e renderer senza creare tutte le sottoclassi della combinazione (come `CerchioVettoriale`, `CerchioRaster`, `RettangoloVettoriale` e `RettangoloRaster`).
+**Esempio**: `Forma` può avere sottoclassi `Cerchio` e `Rettangolo`, mentre la parte di rendering può avere implementazioni `RendererVettoriale` e `RendererRaster`. Con il bridge, ogni forma delega il disegno a un `Renderer`: si possono combinare forme e renderer senza creare tutte le sottoclassi della combinazione, come `CerchioVettoriale`, `CerchioRaster`, `RettangoloVettoriale` e `RettangoloRaster`.
 
-Il Bridge si usa quando ci sono due o più assi di variazione indipendenti e la gerarchia di ereditarietà rischia di esplodere. L'implementazione può essere scelta o sostituita tramite composizione, anche a runtime.
+Il bridge si usa quando ci sono due o più assi di variazione indipendenti e la gerarchia di ereditarietà rischia di esplodere. L'implementazione può essere scelta o sostituita tramite composizione, anche a runtime.
+```cpp
+class Implementor {
+public:
+    virtual void OperationImp() = 0;
+};
 
-**Differenza chiave:** Adapter collega interfacce incompatibili, spesso per integrare componenti già esistenti; Bridge progetta una separazione tra astrazione e implementazione per permettere a entrambe di evolvere. Entrambi usano delega/composizione, ma con intenzioni diverse.
+class ConcreteImplementationA : public Implementor {
+public:
+    void OperationImp() override { /* ... */ }
+};
 
-# Proxy Pattern
-Simile all'implementazione dell'adapter ma l'oggetto/classe proxy è usato per la presentazione. Possono essere usati per accesso remoto, accesso virtuale e per sicurezza. Il proxy sta vicino alla risorsa che deve accedere, mentre il codice utente no e parla al proxy.
-## Pattern comportamentali
+class Abstraction {
+protected:
+    Implementor* imp;
+public:
+    virtual void Operation() {
+        imp->OperationImp();
+    }
+};
+
+class RefinedAbstraction : public Abstraction {
+    // estende Abstraction con comportamenti specifici
+};
+```
+## Proxy
+Simile per implementazione all'adapter, ma l'oggetto o la classe proxy viene usato per la presentazione. Può essere impiegato per accesso remoto, accesso virtuale e sicurezza. Il proxy si trova vicino alla risorsa a cui deve accedere, mentre il codice utente interagisce solo con il proxy.
+```java
+abstract class Entity {
+    abstract void operation();
+}
+
+class RealEntity extends Entity {
+    void operation() { /* implementazione reale */ }
+}
+
+class Proxy extends Entity {
+    private RealEntity refEntity;
+
+    void operation() {
+        refEntity.operation();
+    }
+}
+```
+# Pattern comportamentali
 Riguardano algoritmi e assegnazioni di responsabilità.
-## Visitor Pattern
-Permette di definire operazioni, come un nuovo metodo, che devono essere applicate ad ogni elemento di una struttura dati senza doverla modificare. L'oggetto visitato decide esattamente che cosa fare. Leaf 1 e 2 accettano il visitor e decidono come e se utilizzarlo.
+## Visitor
+Permette di definire nuove operazioni, come un nuovo metodo, da applicare a ogni elemento di una struttura dati senza doverla modificare. È l'oggetto visitato a decidere esattamente cosa fare: `Leaf 1` e `Leaf 2` accettano il visitor e decidono se e come utilizzarlo.
 ![[Pasted image 20261019152428.png]]
-Nel visitor ho una funzione esterna che si applica alla mia struttura dati, come un filter, mentre la strategy definisce che azione devo andare a fare.
+Nel pattern Visitor una funzione esterna viene applicata alla struttura dati, come un `filter`, mentre nel pattern Strategy si definisce direttamente quale azione eseguire.
+```java
+abstract class Visitor {
+    abstract void visitX(Leaf1 l);
+    abstract void visitY(Leaf2 l);
+}
+
+abstract class Element {
+    abstract void accept(Visitor v);
+}
+
+class Leaf1 extends Element {
+    void accept(Visitor v) { v.visitX(this); }
+}
+
+class Leaf2 extends Element {
+    void accept(Visitor v) { v.visitY(this); }
+}
+
+class Composite extends Element {
+    private List<Element> children;
+
+    void accept(Visitor v) {
+        for (Element o : children)
+            o.accept(v);
+    }
+}
+```
 ## Catena di responsabilità
-Quando ho una serie di oggetti che rispondono a una richiesta, quest'ultima viene passata su per la catena finché un oggetto non la gestisce. Se nessuno risponde viene data una gestione di default. In questo modo vengono gestiti gli intent di Android.
+Quando una richiesta può essere gestita da una serie di oggetti, viene inoltrata lungo la catena finché uno di essi non la prende in carico. Se nessuno la gestisce, interviene una gestione di default. Questo è il meccanismo con cui vengono gestiti gli intent in Android.
+```java
+abstract class Handler {
+    protected Handler successor;
+    abstract void handleRequest(Request r);
+}
+
+class Handler1 extends Handler {
+    void handleRequest(Request r) {
+        if (canServe(r))
+            serve(r);
+        else if (successor != null)
+            successor.handleRequest(r);
+        else
+            throw new RequestNotSatisfiedException();
+    }
+}
+
+// Client:
+myHandler.handleRequest(r);
+```
