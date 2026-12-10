@@ -143,7 +143,7 @@ Ogni attività di Scrum ha uno scopo operativo preciso e fa avanzare in modo mir
 - **Sprint Planning**: definisce lo Sprint Goal, seleziona Product Backlog Item coerenti verificando capacità, dipendenze e prontezza e costruisce un piano iniziale credibile; porta Work verso Under Control e Requirements verso Coherent.
 - **Daily Scrum**: breve ispezione del progresso verso lo Sprint Goal e adattamento del piano sulla base delle evidenze correnti, utile a far emergere gli impedimenti senza trasformarsi in un semplice resoconto individuale; mantiene Work in Under Control e sostiene Team in Collaborating.
 - **Sprint Review**: ispezione dell'Increment reale con gli stakeholder rilevanti per discutere valore ottenuto e mancante e aggiornare decisioni e priorità del backlog, usando evidenze del sistema anziché una presentazione cerimoniale; fornisce evidenze per Software System in Demonstrable e Usable e porta Stakeholders verso In Agreement.
-- **Sprint Retrospective**: ispezione di Team e Way of Working per scegliere un piccolo esperimento di miglioramento con responsabile e criteri di successo, verificandone l'effetto in uno Sprint successivo; agisce su Way of Working verso In Place e Working Well e consolida Team verso Performing.
+- **Sprint Retrospective**: ispezione di Team e Way of Working per scegliere un piccolo esperimento di miglioramentop con responsabile e criteri di successo, verificandone l'effetto in uno Sprint successivo; agisce su Way of Working verso In Place e Working Well e consolida Team verso Performing.
 - **Refinement**: attività continua di rifinitura dei Product Backlog Item che aumenta il livello di dettaglio quando diventa utile a renderli pronti per gli Sprint futuri, supportando Requirements e Work.
 
 ## Prodotti di lavoro
