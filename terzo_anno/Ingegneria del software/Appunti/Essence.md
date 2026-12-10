@@ -133,8 +133,25 @@ La tabella seguente mostra la mappatura completa degli elementi di Scrum nel lin
 ## Pattern di ruolo
 
 - **Product Owner**: responsabile delle decisioni sul valore del prodotto e dell'ordinamento del backlog; rappresenta una funzione decisionale unitaria e non un comitato, richiede rappresentanza degli stakeholder e competenza analitica e sostiene gli Alpha Opportunity, Stakeholders e Requirements.
-- **Scrum Master**: supporta l'adozione efficace e il miglioramento di Scrum, aiuta a rimuovere gli impedimenti e rafforza l'autonomia del team, senza sostituire la proprietà del prodotto né la leadership tecnica; sostiene principalmente Team e Way of Working.
+- **Scrum Master**: supporta l'adozione efficace e il miglioramento di Scrum, aiuta a rimuovere gli impedimenti e rafforza l'autonomia del team; sostiene principalmente Team e Way of Working.
 - **Scrum Team**: riunisce le competenze necessarie per creare un Increment utilizzabile, pianifica e adatta collettivamente il lavoro, condivide la responsabilità della qualità e fornisce evidenze sull'avanzamento di Team e Work.
+
+## Attività
+
+Ogni attività di Scrum ha uno scopo operativo preciso e fa avanzare in modo mirato gli Alpha universali:
+
+- **Sprint Planning**: definisce lo Sprint Goal, seleziona Product Backlog Item coerenti verificando capacità, dipendenze e prontezza e costruisce un piano iniziale credibile; porta Work verso Under Control e Requirements verso Coherent.
+- **Daily Scrum**: breve ispezione del progresso verso lo Sprint Goal e adattamento del piano sulla base delle evidenze correnti, utile a far emergere gli impedimenti senza trasformarsi in un semplice resoconto individuale; mantiene Work in Under Control e sostiene Team in Collaborating.
+- **Sprint Review**: ispezione dell'Increment reale con gli stakeholder rilevanti per discutere valore ottenuto e mancante e aggiornare decisioni e priorità del backlog, usando evidenze del sistema anziché una presentazione cerimoniale; fornisce evidenze per Software System in Demonstrable e Usable e porta Stakeholders verso In Agreement.
+- **Sprint Retrospective**: ispezione di Team e Way of Working per scegliere un piccolo esperimento di miglioramento con responsabile e criteri di successo, verificandone l'effetto in uno Sprint successivo; agisce su Way of Working verso In Place e Working Well e consolida Team verso Performing.
+- **Refinement**: attività continua di rifinitura dei Product Backlog Item che aumenta il livello di dettaglio quando diventa utile a renderli pronti per gli Sprint futuri, supportando Requirements e Work.
+
+## Prodotti di lavoro
+
+- **Product Backlog**: elenco ordinato del lavoro pianificato sul prodotto, il cui ordine esprime le decisioni correnti sul valore; supporta gli Alpha Requirements e Work ma non li sostituisce.
+- **Sprint Backlog**: insieme dei Product Backlog Item selezionati per lo Sprint e piano operativo per raggiungere lo Sprint Goal, aggiornato dal team man mano che emergono nuove informazioni; la sua sola esistenza non dimostra che Work sia sotto controllo.
+- **Increment**: risultato integrato del lavoro completato in forma coerente che fornisce evidenze sull'evoluzione di Software System; deve soddisfare la Definition of Done, pur potendo ancora rivelare requisiti insoddisfatti tramite il feedback degli stakeholder.
+- **Definition of Done**: insieme condiviso delle condizioni di qualità richieste per considerare completo un Increment; fornisce evidenze oggettive per i checkpoint di Software System e Work ed evolve al cambiare dei rischi, dell'architettura o delle aspettative operative.
 
 ## Alpha di pratica
 
@@ -144,23 +161,6 @@ La tabella seguente mostra la mappatura completa degli elementi di Scrum nel lin
   - **Reviewed**: gli stakeholder ispezionano l'Increment e i risultati raggiunti.
   - **Closed**: le decisioni di follow-up e le azioni di miglioramento sono registrate.
 - **Product Backlog Item**: singola voce di lavoro che evolve dall'idea iniziale al contributo completato attraverso comprensione, prontezza, implementazione e accettazione, collegando gli Alpha Requirements, Work e Software System.
-
-## Prodotti di lavoro
-
-- **Product Backlog**: elenco ordinato del lavoro pianificato sul prodotto, il cui ordine esprime le decisioni correnti sul valore; supporta gli Alpha Requirements e Work ma non li sostituisce.
-- **Sprint Backlog**: insieme dei Product Backlog Item selezionati per lo Sprint e piano operativo per raggiungere lo Sprint Goal, aggiornato dal team man mano che emergono nuove informazioni; la sua sola esistenza non dimostra che Work sia sotto controllo.
-- **Increment**: risultato integrato del lavoro completato in forma coerente che fornisce evidenze sull'evoluzione di Software System; deve soddisfare la Definition of Done, pur potendo ancora rivelare requisiti insoddisfatti tramite il feedback degli stakeholder.
-- **Definition of Done**: insieme condiviso delle condizioni di qualità richieste per considerare completo un Increment; fornisce evidenze oggettive per i checkpoint di Software System e Work ed evolve al cambiare dei rischi, dell'architettura o delle aspettative operative.
-
-## Attività ed eventi Scrum
-
-Ogni attività di Scrum ha uno scopo operativo preciso e fa avanzare in modo mirato gli Alpha universali:
-
-- **Sprint Planning**: definisce lo Sprint Goal, seleziona Product Backlog Item coerenti verificando capacità, dipendenze e prontezza e costruisce un piano iniziale credibile; porta Work verso Under Control e Requirements verso Coherent.
-- **Daily Scrum**: breve ispezione del progresso verso lo Sprint Goal e adattamento del piano sulla base delle evidenze correnti, utile a far emergere gli impedimenti senza trasformarsi in un semplice resoconto individuale; mantiene Work in Under Control e sostiene Team in Collaborating.
-- **Sprint Review**: ispezione dell'Increment reale con gli stakeholder rilevanti per discutere valore ottenuto e mancante e aggiornare decisioni e priorità del backlog, usando evidenze del sistema anziché una presentazione cerimoniale; fornisce evidenze per Software System in Demonstrable e Usable e porta Stakeholders verso In Agreement.
-- **Sprint Retrospective**: ispezione di Team e Way of Working per scegliere un piccolo esperimento di miglioramento con responsabile e criteri di successo, verificandone l'effetto in uno Sprint successivo; agisce su Way of Working verso In Place e Working Well e consolida Team verso Performing.
-- **Refinement**: attività continua di rifinitura dei Product Backlog Item che aumenta il livello di dettaglio quando diventa utile a renderli pronti per gli Sprint futuri, supportando Requirements e Work.
 
 ## Caso svolto: the troubled Sprint su UniMagic
 
