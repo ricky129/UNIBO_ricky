@@ -146,29 +146,37 @@ Ruoli tipici:
 **Esempio**: `Forma` può avere sottoclassi `Cerchio` e `Rettangolo`, mentre la parte di rendering può avere implementazioni `RendererVettoriale` e `RendererRaster`. Con il bridge, ogni forma delega il disegno a un `Renderer`: si possono combinare forme e renderer senza creare tutte le sottoclassi della combinazione, come `CerchioVettoriale`, `CerchioRaster`, `RettangoloVettoriale` e `RettangoloRaster`.
 
 Il bridge si usa quando ci sono due o più assi di variazione indipendenti e la gerarchia di ereditarietà rischia di esplodere. L'implementazione può essere scelta o sostituita tramite composizione, anche a runtime.
-```cpp
-class Implementor {
-public:
-    virtual void OperationImp() = 0;
-};
+```java
+interface Implementor {
+    void operationImp();
+}
 
-class ConcreteImplementationA : public Implementor {
-public:
-    void OperationImp() override { /* ... */ }
-};
-
-class Abstraction {
-protected:
-    Implementor* imp;
-public:
-    virtual void Operation() {
-        imp->OperationImp();
+class ConcreteImplementationA implements Implementor {
+    @Override
+    public void operationImp() {
+        // ...
     }
-};
+}
 
-class RefinedAbstraction : public Abstraction {
+abstract class Abstraction {
+    protected Implementor imp;
+
+    public Abstraction(Implementor imp) {
+        this.imp = imp;
+    }
+
+    public void operation() {
+        imp.operationImp();
+    }
+}
+
+class RefinedAbstraction extends Abstraction {
+    public RefinedAbstraction(Implementor imp) {
+        super(imp);
+    }
+
     // estende Abstraction con comportamenti specifici
-};
+}
 ```
 ## Proxy
 Simile per implementazione all'adapter, ma l'oggetto o la classe proxy viene usato per la presentazione. Può essere impiegato per accesso remoto, accesso virtuale e sicurezza. Il proxy si trova vicino alla risorsa a cui deve accedere, mentre il codice utente interagisce solo con il proxy.
