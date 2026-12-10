@@ -123,24 +123,44 @@ Scrum è il caso di studio principale con cui nel corso si mostra come Essence r
 
 La tabella seguente mostra la mappatura completa degli elementi di Scrum nel linguaggio Essence.
 
-|   |   |   |
-|---|---|---|
-|Categoria Essence|Elementi di Scrum|Collegamento con il Kernel|
-|Pattern di ruolo|Product Owner, Scrum Master, Scrum Team|Sostengono Opportunity, Stakeholders, Requirements, Team, Work e Way of Working|
-|Attività|Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective, Refinement|Fanno avanzare gli Alpha nelle aree Solution ed Endeavor|
-|Prodotti di lavoro|Product Backlog, Sprint Backlog, Increment, Definition of Done|Forniscono evidenze per Requirements, Work e Software System|
-|Alpha di pratica|Sprint, Product Backlog Item|Sprint è sotto-Alpha di Work; Product Backlog Item è sotto-Alpha di Requirements|
+| Categoria Essence  | Elementi di Scrum                                                             | Collegamento con il Kernel                                                       |
+| ------------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Pattern di ruolo   | Product Owner, Scrum Master, Scrum Team                                       | Sostengono Opportunity, Stakeholders, Requirements, Team, Work e Way of Working  |
+| Attività           | Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective, Refinement | Fanno avanzare gli Alpha nelle aree Solution ed Endeavor                         |
+| Prodotti di lavoro | Product Backlog, Sprint Backlog, Increment, Definition of Done                | Forniscono evidenze per Requirements, Work e Software System                     |
+| Alpha di pratica   | Sprint, Product Backlog Item                                                  | Sprint è sotto-Alpha di Work; Product Backlog Item è sotto-Alpha di Requirements |
 
-Sul piano dei ruoli, il pattern **Product Owner** rappresenta una funzione decisionale unitaria sul valore del prodotto e sull'ordinamento del backlog, non un comitato, mentre lo **Scrum Master** facilita l'adozione di Scrum e rimuove gli impedimenti senza sostituire la proprietà del prodotto né la leadership tecnica. Lo **Sprint** possiede un proprio ciclo di vita monitorabile attraverso stati quali Prepared, In Progress, Reviewed e Closed, mentre il **Product Backlog Item** evolve dall'identificazione fino al completamento, collegando requisiti, lavoro e sistema software. È fondamentale ricordare che l'esistenza di un Product Backlog o di uno Sprint Backlog non dimostra di per sé che il lavoro sia sotto controllo: i backlog e gli incrementi forniscono evidenze, ma non sostituiscono la verifica degli Alpha. Un ruolo centrale spetta alla **Definition of Done**, che definisce le condizioni di qualità richieste per un Increment e fornisce evidenze oggettive per i checkpoint di Software System e Work.
+## Pattern di ruolo
 
-## Come gli eventi Scrum fanno avanzare gli Alpha del Kernel
+- **Product Owner**: responsabile delle decisioni sul valore del prodotto e dell'ordinamento del backlog; rappresenta una funzione decisionale unitaria e non un comitato, richiede rappresentanza degli stakeholder e competenza analitica e sostiene gli Alpha Opportunity, Stakeholders e Requirements.
+- **Scrum Master**: supporta l'adozione efficace e il miglioramento di Scrum, aiuta a rimuovere gli impedimenti e rafforza l'autonomia del team, senza sostituire la proprietà del prodotto né la leadership tecnica; sostiene principalmente Team e Way of Working.
+- **Scrum Team**: riunisce le competenze necessarie per creare un Increment utilizzabile, pianifica e adatta collettivamente il lavoro, condivide la responsabilità della qualità e fornisce evidenze sull'avanzamento di Team e Work.
 
-Ogni evento di Scrum contribuisce in modo mirato alla progressione degli Alpha universali:
+## Alpha di pratica
 
-- **Sprint Planning**: porta Work verso Under Control e Requirements verso Coherent, definendo lo Sprint Goal e un piano credibile.
-- **Daily Scrum**: mantiene Work nello stato Under Control e sostiene Team nello stato Collaborating, evitando di trasformarsi in un semplice resoconto individuale.
-- **Sprint Review**: fornisce evidenze per Software System negli stati Demonstrable e Usable e porta Stakeholders verso In Agreement grazie all'ispezione reale dell'Increment.
-- **Sprint Retrospective**: agisce su Way of Working verso gli stati In Place e Working Well e consolida Team verso Performing attraverso esperimenti di miglioramento.
+- **Sprint**: iterazione a durata fissa che organizza una porzione delimitata di Work attorno a un obiettivo condiviso, lo Sprint Goal; il solo timebox non dimostra di per sé il successo. Il suo ciclo di vita evolve attraverso quattro stati monitorabili:
+  - **Prepared**: obiettivo, ambito, partecipanti e condizioni supportano l'avvio dello Sprint.
+  - **In Progress**: il team coordina il lavoro e gestisce le informazioni emergenti.
+  - **Reviewed**: gli stakeholder ispezionano l'Increment e i risultati raggiunti.
+  - **Closed**: le decisioni di follow-up e le azioni di miglioramento sono registrate.
+- **Product Backlog Item**: singola voce di lavoro che evolve dall'idea iniziale al contributo completato attraverso comprensione, prontezza, implementazione e accettazione, collegando gli Alpha Requirements, Work e Software System.
+
+## Prodotti di lavoro
+
+- **Product Backlog**: elenco ordinato del lavoro pianificato sul prodotto, il cui ordine esprime le decisioni correnti sul valore; supporta gli Alpha Requirements e Work ma non li sostituisce.
+- **Sprint Backlog**: insieme dei Product Backlog Item selezionati per lo Sprint e piano operativo per raggiungere lo Sprint Goal, aggiornato dal team man mano che emergono nuove informazioni; la sua sola esistenza non dimostra che Work sia sotto controllo.
+- **Increment**: risultato integrato del lavoro completato in forma coerente che fornisce evidenze sull'evoluzione di Software System; deve soddisfare la Definition of Done, pur potendo ancora rivelare requisiti insoddisfatti tramite il feedback degli stakeholder.
+- **Definition of Done**: insieme condiviso delle condizioni di qualità richieste per considerare completo un Increment; fornisce evidenze oggettive per i checkpoint di Software System e Work ed evolve al cambiare dei rischi, dell'architettura o delle aspettative operative.
+
+## Attività ed eventi Scrum
+
+Ogni attività di Scrum ha uno scopo operativo preciso e fa avanzare in modo mirato gli Alpha universali:
+
+- **Sprint Planning**: definisce lo Sprint Goal, seleziona Product Backlog Item coerenti verificando capacità, dipendenze e prontezza e costruisce un piano iniziale credibile; porta Work verso Under Control e Requirements verso Coherent.
+- **Daily Scrum**: breve ispezione del progresso verso lo Sprint Goal e adattamento del piano sulla base delle evidenze correnti, utile a far emergere gli impedimenti senza trasformarsi in un semplice resoconto individuale; mantiene Work in Under Control e sostiene Team in Collaborating.
+- **Sprint Review**: ispezione dell'Increment reale con gli stakeholder rilevanti per discutere valore ottenuto e mancante e aggiornare decisioni e priorità del backlog, usando evidenze del sistema anziché una presentazione cerimoniale; fornisce evidenze per Software System in Demonstrable e Usable e porta Stakeholders verso In Agreement.
+- **Sprint Retrospective**: ispezione di Team e Way of Working per scegliere un piccolo esperimento di miglioramento con responsabile e criteri di successo, verificandone l'effetto in uno Sprint successivo; agisce su Way of Working verso In Place e Working Well e consolida Team verso Performing.
+- **Refinement**: attività continua di rifinitura dei Product Backlog Item che aumenta il livello di dettaglio quando diventa utile a renderli pronti per gli Sprint futuri, supportando Requirements e Work.
 
 ## Caso svolto: the troubled Sprint su UniMagic
 
@@ -161,17 +181,17 @@ Uno degli aspetti più distintivi di Essence è la traduzione del Kernel in **ca
 
 La tabella seguente sintetizza i principali giochi collaborativi presentati nel corso e il loro obiettivo operativo.
 
-|   |   |   |
-|---|---|---|
-|Gioco o tecnica|Meccanismo operativo|Scopo principale|
-|Progress Poker|Ogni partecipante sceglie in segreto lo stato supportato dalle evidenze, poi tutti rivelano insieme e si discutono le divergenze maggiori|Allineare la percezione sullo stato corrente ed esporre incertezze|
-|Team Status Game|Si selezionano gli Alpha rilevanti, si posizionano le carte dello stato corrente discutendo e si registrano evidenze mancanti|Definire la fotografia attuale del progetto e le azioni successive|
-|Alpha State Cards Game|Si confrontano le valutazioni individuali chiedendo a ciascuno di giustificare le proprie affermazioni con prove concrete|Verificare la solidità delle evidenze dopo cambiamenti significativi|
-|Milestone Mapping|Il team stabilisce insieme quali stati degli Alpha costituiscono le milestone del progetto|Costruire una roadmap condivisa e trasparente|
-|Checkpoint|Sessioni periodiche di verifica della salute del progetto basate sugli stati degli Alpha|Monitorare il progresso oggettivo nel tempo|
-|Chasing the State|Si sceglie un Alpha obiettivo e lo stato successivo, si esaminano i checkpoint non ancora soddisfatti e si pianificano azioni mirate|Progettare l'iterazione per produrre le evidenze mancanti|
-|Objective Go|Si fissa un obiettivo concreto e si identificano gli stati di tutti gli Alpha necessari a supportarlo|Esporre le dipendenze tra Customer, Solution ed Endeavor|
-|Mad, Sad, Glad|Si raccolgono segnali emotivi sull'iterazione collegandoli a Team e Way of Working|Tradurre i problemi ricorrenti in esperimenti di miglioramento|
+
+| Gioco o tecnica        | Meccanismo operativo                                                                                                                      | Scopo principale                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Progress Poker         | Ogni partecipante sceglie in segreto lo stato supportato dalle evidenze, poi tutti rivelano insieme e si discutono le divergenze maggiori | Allineare la percezione sullo stato corrente ed esporre incertezze   |
+| Team Status Game       | Si selezionano gli Alpha rilevanti, si posizionano le carte dello stato corrente discutendo e si registrano evidenze mancanti             | Definire la fotografia attuale del progetto e le azioni successive   |
+| Alpha State Cards Game | Si confrontano le valutazioni individuali chiedendo a ciascuno di giustificare le proprie affermazioni con prove concrete                 | Verificare la solidità delle evidenze dopo cambiamenti significativi |
+| Milestone Mapping      | Il team stabilisce insieme quali stati degli Alpha costituiscono le milestone del progetto                                                | Costruire una roadmap condivisa e trasparente                        |
+| Checkpoint             | Sessioni periodiche di verifica della salute del progetto basate sugli stati degli Alpha                                                  | Monitorare il progresso oggettivo nel tempo                          |
+| Chasing the State      | Si sceglie un Alpha obiettivo e lo stato successivo, si esaminano i checkpoint non ancora soddisfatti e si pianificano azioni mirate      | Progettare l'iterazione per produrre le evidenze mancanti            |
+| Objective Go           | Si fissa un obiettivo concreto e si identificano gli stati di tutti gli Alpha necessari a supportarlo                                     | Esporre le dipendenze tra Customer, Solution ed Endeavor             |
+| Mad, Sad, Glad         | Si raccolgono segnali emotivi sull'iterazione collegandoli a Team e Way of Working                                                        | Tradurre i problemi ricorrenti in esperimenti di miglioramento       |
 
 ## Sviluppo assistito da LLM attraverso la lente di Essence
 
