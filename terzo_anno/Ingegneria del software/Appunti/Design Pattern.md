@@ -104,24 +104,29 @@ Ruoli tipici:
 **Esempio**: il client si aspetta un metodo `paga(importo)`, mentre una libreria esistente espone `eseguiPagamento(valore, valuta)`. Un `Adapter` implementa `paga`, aggiunge la valuta richiesta e inoltra la chiamata alla libreria.
 #### Adapter a oggetti: aggregazione e composizione
 L'adapter contiene un riferimento all'`Adaptee` e delega a esso il lavoro. È l'approccio più flessibile: funziona anche senza ereditarietà multipla e può adattare un oggetto scelto a runtime. Espone l'interfaccia `Target`, mentre al suo interno invoca i metodi dell'oggetto aggregato e converte eventuali parametri o risultati.
-```cpp
-class Target {
-public:
-    virtual void Request() = 0;
-};
+```java
+public interface Target {
+    void request();
+}
 
-class Adaptee {
-public:
-    void SpecificRequest();
-};
-
-class Adapter : public Target {
-    Adaptee* adaptee;
-public:
-    void Request() override {
-        adaptee->SpecificRequest();
+public class Adaptee {
+    public void specificRequest() {
+        // implementazione
     }
-};
+}
+
+public class Adapter implements Target {
+    private final Adaptee adaptee;
+
+    public Adapter(Adaptee adaptee) {
+        this.adaptee = adaptee;
+    }
+
+    @Override
+    public void request() {
+        adaptee.specificRequest();
+    }
+}
 ```
 #### Adapter a classi: ereditarietà
 L'adapter eredita da `Target` e da `Adaptee`, oppure implementa `Target` ed estende `Adaptee` a seconda del linguaggio. Può riutilizzare direttamente l'implementazione dell'`Adaptee`, ma dipende dalle classi concrete e richiede il supporto all'ereditarietà multipla, o una combinazione equivalente di estensione e implementazione di interfacce. In genere non permette di scegliere e sostituire liberamente l'`Adaptee` a runtime.
