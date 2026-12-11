@@ -205,7 +205,7 @@ class Proxy extends Entity {
 # Pattern comportamentali
 Riguardano algoritmi e assegnazioni di responsabilità.
 ## Visitor
-Permette di definire nuove operazioni, come un nuovo metodo, da applicare a ogni elemento di una struttura dati senza doverla modificare. È l'oggetto visitato a decidere esattamente cosa fare: `Leaf 1` e `Leaf 2` accettano il visitor e decidono se e come utilizzarlo.1
+Permette di definire nuove operazioni, come un nuovo metodo, da applicare a ogni elemento di una struttura dati senza doverla modificare. È l'oggetto visitato a decidere esattamente cosa fare: `Leaf 1` e `Leaf 2` accettano il visitor e decidono se e come utilizzarlo.
 ![[Pasted image 20261019152428.png]]
 Nel pattern Visitor una funzione esterna viene applicata alla struttura dati, come un `filter`, mentre nel pattern Strategy si definisce direttamente quale azione eseguire.
 ```java
