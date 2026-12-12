@@ -149,7 +149,7 @@ Ogni attività di Scrum ha uno scopo operativo preciso e fa avanzare in modo mir
 ## Prodotti di lavoro
 
 - **Product Backlog**: elenco ordinato del lavoro pianificato sul prodotto, il cui ordine esprime le decisioni correnti sul valore; supporta gli Alpha Requirements e Work ma non li sostituisce.
-- **Sprint Backlog**: insieme dei Product Backlog Item selezionati per lo Sprint e piano operativo per raggiungere lo Sprint Goal, aggiornato dal team man mano che emergono nuove informazioni; la sua sola esistenza non dimostra che Work sia sotto controllo.
+- **Sprint Backlog**: insieme dei Product Backlog Item selezionati per lo Sprint e piano operativo per raggiungere lo Sprint Goal, aggiornato dal team man mano che emergono nuove informazioni.
 - **Increment**: risultato integrato del lavoro completato in forma coerente che fornisce evidenze sull'evoluzione di Software System; deve soddisfare la Definition of Done, pur potendo ancora rivelare requisiti insoddisfatti tramite il feedback degli stakeholder.
 - **Definition of Done**: insieme condiviso delle condizioni di qualità richieste per considerare completo un Increment; fornisce evidenze oggettive per i checkpoint di Software System e Work ed evolve al cambiare dei rischi, dell'architettura o delle aspettative operative.
 
