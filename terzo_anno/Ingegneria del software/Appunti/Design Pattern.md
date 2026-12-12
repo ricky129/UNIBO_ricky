@@ -1,24 +1,95 @@
 # Pattern creazionali
 ## Builder
-Serve a creare un oggetto complesso separando il processo di costruzione dalla sua rappresentazione, consentendo di avere diverse implementazioni delle parti e un controllo più preciso sulla creazione.
+Il **Builder** è un pattern creazionale che separa la costruzione di un oggetto complesso dalla sua rappresentazione finale. Nello schema classico di Gamma affianca al prodotto un **Builder** e un eventuale **Director**, mentre in Java si usa spesso una variante fluida con una classe statica interna.
+
+Ecco come funziona e quali precisazioni lo chiariscono:
+
+- **Isolamento**: la classe finale, come `Car` o `HttpRequest`, rende `private` il proprio costruttore per impedire l'istanziazione diretta. L'assemblaggio avviene dentro `Car.Builder`, che raccoglie i parametri e chiama il costruttore privato solo nel metodo finale `build()`.
+- **Nessuna ricorsione**: in firme come `public Builder setWheels(int wheels)`, `Builder` indica solo il tipo restituito. Il metodo salva il valore e fa `return this`, restituendo cioè il riferimento alla stessa istanza di `Builder` su cui è stato chiamato.
+- **Chiamate fluide e opzionali**: proprio perché ogni setter restituisce `this`, puoi concatenare con il punto solo i metodi che ti servono, lasciando eventuali valori predefiniti come `timeoutMs = 3000` in `HttpRequest.Builder`.
+- **Costruzione differita e riuso**: finché non invochi `build()`, l'oggetto finale non esiste. Puoi salvare il builder in una variabile con `Car.Builder b = new Car.Builder().setWheels(4);`, completarlo più avanti e chiamare `b.build()` anche più volte per ottenere nuove istanze.
 ```java
-abstract class ComponentBuilder {
-    abstract Component build();
-}
+class Car {
+    private int wheels;
+    private String color;
 
-class ComponentBuilder1 extends ComponentBuilder {
-    Component build() { return new Component1(); }
-}
-
-class Director {
-    private List<ComponentBuilder> builders;
-
-    Product build() {
-        Product p = new Product();
-        for (ComponentBuilder b : builders)
-            p.add(b.build());
-        return p;
+    // Costruttore privato per evitare l'uso diretto
+    private Car(Builder builder) {
+        this.wheels = builder.wheels;
+        this.color = builder.color;
     }
+
+    // Classe Builder statica
+    public static class Builder {
+        private int wheels;
+        private String color;
+
+        public Builder setWheels(int wheels) { ... }
+
+        public Builder setColor(String color) { ... }
+
+        public Car build() {
+            return new Car(this); // Costruisce l'oggetto Car
+        }
+    }
+}
+
+public static void main(String[] args) {
+    Car car = new Car.Builder()
+        .setWheels(4)
+        .setColor("Red")
+        .build();
+}
+```
+## Factory method
+Permette di creare oggetti senza specificarne la classe concreta quando non è possibile anticiparla. Incapsula la creazione offrendo configurazioni predefinite anziché lasciare al programmatore la scelta diretta. È particolarmente utile quando le informazioni necessarie per istanziare l'oggetto sono disponibili solo a runtime.
+```java
+// Interfaccia Product: definisce il tipo di oggetti che il factory method creerà
+interface Product {
+    void use();
+}
+
+// Concrete Product: implementano Product
+class ConcreteProductA implements Product {
+    @Override
+    public void use() { ... }
+}
+
+class ConcreteProductB implements Product {
+    @Override
+    public void use() { ... }
+}
+
+// Creator: classe astratta che dichiara il factory method
+abstract class Creator {
+    abstract Product factoryMethod();
+
+    public void someOperation() {
+        Product product = factoryMethod();
+        product.use();
+    }
+}
+
+// Concrete Creator: sovrascrivono il factory method per creare i Concrete Product
+class ConcreteCreatorA extends Creator {
+    @Override
+    Product factoryMethod() {
+        return new ConcreteProductA();
+    }
+}
+
+class ConcreteCreatorB extends Creator {
+    @Override
+    Product factoryMethod() {
+        return new ConcreteProductB();
+    }
+}
+
+public static void main(String[] args) {
+    Creator creatorA = new ConcreteCreatorA();
+    creatorA.someOperation();
+    Creator creatorB = new ConcreteCreatorB();
+    creatorB.someOperation();
 }
 ```
 ## Abstract factory
@@ -49,24 +120,6 @@ class Singleton {
 }
 
 Singleton s = Singleton.getInstance();
-```
-## Factory method
-Permette di creare oggetti senza specificarne la classe concreta quando non è possibile anticiparla. Incapsula la creazione offrendo configurazioni predefinite anziché lasciare al programmatore la scelta diretta. È particolarmente utile quando le informazioni necessarie per istanziare l'oggetto sono disponibili solo a runtime.
-```java
-abstract class AbstractCreator {
-    abstract Product FactoryMethod();
-}
-
-class ConcreteCreator1 extends AbstractCreator {
-    Product FactoryMethod() { return new ConcreteProduct1(); }
-}
-
-class ConcreteCreator2 extends AbstractCreator {
-    Product FactoryMethod() { return new ConcreteProduct2(); }
-}
-
-Product x = new ConcreteCreator1().FactoryMethod();
-Product y = new ConcreteCreator2().FactoryMethod();
 ```
 ## Prototype
 Specifica i tipi di oggetti da creare tramite un'istanza prototipica e genera nuovi oggetti **clonando il prototipo**, in modo simile a una *fork*. Risulta utile quando la creazione da zero è costosa o complessa: consente di ottenere nuovi oggetti copiandone uno esistente, evitando la dipendenza diretta dalle classi concrete e permettendo di aggiungere attributi a runtime.
