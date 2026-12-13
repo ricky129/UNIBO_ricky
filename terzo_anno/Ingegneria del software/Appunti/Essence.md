@@ -8,13 +8,12 @@ Per comprendere Essence è essenziale evitare un equivoco frequente: Essence non
 
 La tabella seguente mette a confronto le caratteristiche di una metodologia tradizionale con quelle del metamodello Essence, chiarendo perché lo standard risulti agnostico e universale.
 
-|   |   |   |
-|---|---|---|
-|Dimensione|Metodologia tradizionale|Standard OMG Essence|
-|Natura|Processo o framework prescrittivo da adottare|Metamodello standardizzato per descrivere processi|
-|Rapporto con altri metodi|Spesso alternativo o rigido|Integrativo, potenzia e compone pratiche diverse|
-|Focus della valutazione|Completamento di documenti o rispetto di cerimonie|Raggiungimento di esiti osservabili e stato di salute|
-|Adattabilità|Richiede adattamenti esterni al metodo|Permette di comporre pratiche modulari attorno al Kernel|
+| Dimensione                | Metodologia tradizionale                           | Standard OMG Essence                                     |
+| ------------------------- | -------------------------------------------------- | -------------------------------------------------------- |
+| Natura                    | Processo o framework prescrittivo da adottare      | Metamodello standardizzato per descrivere processi       |
+| Rapporto con altri metodi | Spesso alternativo o rigido                        | Integrativo, potenzia e compone pratiche diverse         |
+| Focus della valutazione   | Completamento di documenti o rispetto di cerimonie | Raggiungimento di esiti osservabili e stato di salute    |
+| Adattabilità              | Richiede adattamenti esterni al metodo             | Permette di comporre pratiche modulari attorno al Kernel |
 
 Questa impostazione sposta l'attenzione dallo studio meccanico di un singolo processo al pensiero critico sui processi, permettendo di diagnosticare i problemi di un progetto e di adattare il metodo di lavoro in base al contesto.
 
