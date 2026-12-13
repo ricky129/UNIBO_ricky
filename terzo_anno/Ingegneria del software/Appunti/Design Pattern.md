@@ -49,6 +49,7 @@ interface Product {
     void use();
 }
 
+// ConcreteProductX verranno scritti dopo e collegati col late binding
 // Concrete Product: implementano Product
 class ConcreteProductA implements Product {
     @Override
@@ -84,6 +85,8 @@ class ConcreteCreatorB extends Creator {
         return new ConcreteProductB();
     }
 }
+
+// Creator e l'implementazione ConcreteCreatorX vengono scritti subito e lavorano con il tipo Product ma non sanno ancora che tipo di implementazione sarà. e.g., scrivo corri() ma non so se (il mio ConcreteProductX) sarà un uomo o una macchina.
 
 public static void main(String[] args) {
     Creator creatorA = new ConcreteCreatorA();
