@@ -5,6 +5,7 @@ tags:
 ---
 Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, organizzati secondo la progressione dei capitoli dal 1 al 13.
 # [[1. Regressione lineare]]
+**Notebook**: nessun notebook dedicato alla regressione lineare; per un esempio di regressione continua con loss MSE vedi [[myfirstNN.pdf]].
 - **Regressione lineare**: modello che quantifica una relazione continua tra una o più feature di input $x = (x_1, \dots, x_n)$ e una variabile target continua $y \in \mathbb{R}$, tramite la combinazione lineare $\hat{y} = w_0 + w^\mathsf{T}x = w_0 + \sum_{i=1}^n w_i x_i$. Non cerca un iperpiano di separazione tra classi.
 - **Variabile target**, o output continuo: grandezza reale $y \in \mathbb{R}$ che il modello di regressione deve approssimare e predire.
 - **Feature** di input: proprietà o caratteristiche $x = (x_1, \dots, x_n)$ utilizzate come ingresso per descrivere gli esempi.
@@ -16,6 +17,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **RMSE**, *root mean squared error* o radice dell'errore quadratico medio: radice quadrata dell'MSE; riporta l'errore alla scala originale dei dati mantenendo una forte penalizzazione per gli errori grandi.
 - **$R^2$**, o coefficiente di determinazione: metrica di regressione che misura la proporzione di varianza dei dati spiegata dal modello; varia tipicamente tra $0$ e $1$, dove $1$ indica predizione perfetta.
 # [[2 . Modelli e alberi di decisione]]
+**Notebook**: [[decision_tree_sample.pdf]], albero di decisione con criterio entropia, guadagno informativo e importanza delle feature.
 - **Apprendimento supervisionato**: paradigma in cui il modello impara una funzione a partire da esempi di training costituiti da coppie input-output etichettate, senza necessità di supervisione continua di un esperto durante l'addestramento.
 - **Deep features**: rappresentazioni astratte ricavate automaticamente dai dati o da feature di livello precedente.
 - **Entropia** $H(P)$: misura matematica dell'incertezza o imprevedibilità di una distribuzione discreta, definita come $H(P) = -\sum_i p_i \log_2 p_i$. Con $n$ esiti varia tra $0$, quando la probabilità è concentrata su un solo esito, e $\log_2 n$, quando gli esiti sono equiprobabili.
@@ -27,6 +29,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Ensemble**: approccio che combina più modelli per ottenere predizioni più stabili e accurate rispetto ai singoli componenti.
 - **Bagging**: tecnica che addestra più modelli su campioni differenti estratti dal dataset di training.
 # [[3 . Naïve Bayes]]
+**Notebook**: [[naive_bayes_mnist_discrete.pdf]], classificatore Naïve Bayes discreto su MNIST con stima a massima verosimiglianza.
 - **Distribuzione congiunta**: distribuzione che assegna una probabilità a ogni combinazione di valori delle variabili; il numero di parametri cresce esponenzialmente con il numero di feature, raggiungendo $2^n - 1$ parametri liberi per classe con $n$ feature booleane.
 - **Probabilità condizionata**: probabilità di un evento $A$ dato che si è verificato $B$, pari a $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ per $P(B) > 0$.
 - **Regola della catena**: regola probabilistica di fattorizzazione di una distribuzione congiunta in prodotto di probabilità condizionate, per esempio $P(X_1, X_2 \mid Y) = P(X_1 \mid X_2, Y) P(X_2 \mid Y)$.
@@ -37,11 +40,14 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Probabilità a posteriori** $P(Y \mid X)$: probabilità che un esempio appartenga alla classe $Y$ date le feature osservate $X$.
 - **Massima verosimiglianza**, o *maximum likelihood*: metodo di stima dei parametri che, nel Naïve Bayes discreto, fornisce le frequenze relative delle classi e delle feature condizionate alla classe.
 # [[4. Classificazione di documenti]]
+**Notebook**: nessun notebook con Naïve Bayes su testo; per la classificazione di recensioni testuali IMDB con codifica multi-hot analoga al bag-of-words vedi la parte 2 di [[lab1_dense_overfitting.pdf]] e [[overfitting_fashion_imdb_bucato.pdf]].
 - **Classificazione di documenti**: compito di assegnare una categoria a un testo rappresentandolo tramite le parole del vocabolario e scegliendo la classe che massimizza lo score $\log P(Y = y_k) + \sum_j n_j \log P(w_j \mid Y = y_k)$.
 - **Bag-of-words**: rappresentazione di un documento come vettore dei conteggi $n_j$ delle occorrenze delle parole del vocabolario, ignorando l'ordine e la posizione delle parole nel testo.
 # [[5. Da prodotti a log]]
+**Notebook**: [[naive_bayes_mnist_discrete.pdf]], passaggio dalle probabilità alle log-probabilità sommate nella funzione di classificazione.
 - **Trasformazione logaritmica**, da prodotti a somme e prevenzione dell'underflow: proprietà matematica generale $\log\left(\prod_{i=1}^n p_i\right) = \sum_{i=1}^n \log(p_i)$. Poiché il logaritmo è strettamente crescente, conserva l'ordinamento dei punteggi e quindi la classe ottima, garantendo maggiore stabilità numerica ed evitando l'*underflow* causato dal prodotto di molte probabilità piccole.
 # [[6. Naïve Bayes Gaussiano]]
+**Notebook**: nessun notebook dedicato a Naïve Bayes gaussiano; per matrice di confusione e valutazione della classificazione vedi la parte 1 di [[lab1_dense_overfitting.pdf]] e [[overfitting_fashion_imdb_bucato.pdf]].
 - **Naïve Bayes gaussiano**: variante generativa di Naïve Bayes per feature continue che assume una distribuzione normale $\mathcal{N}(x_i \mid \mu_{ik}, \sigma_{ik}^2)$ per ciascuna feature data la classe, stimando media e varianza in forma chiusa. Nel caso binario con varianze uguali tra le classi produce una frontiera lineare con forma sigmoidea; con varianze diverse può produrre superfici curve o quadratiche.
 - **Densità di probabilità gaussiana**, o normale: funzione $f(x_i \mid Y = y_k) = \frac{1}{\sigma_{ik}\sqrt{2\pi}} \exp\left(-\frac{(x_i - \mu_{ik})^2}{2\sigma_{ik}^2}\right)$ parametrizzata da media $\mu_{ik}$ e varianza $\sigma_{ik}^2$ che descrive la distribuzione di una feature continua; fornisce una densità e non la probabilità puntuale di un singolo valore.
 - **Rapporto di verosimiglianza**: rapporto $\frac{P(X = x \mid Y = 1)}{P(X = x \mid Y = 0)}$ tra le verosimiglianze delle due classi in un problema binario.
@@ -51,6 +57,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Recall**, o richiamo: quota di esempi positivi reali correttamente individuati, $\frac{TP}{TP + FN}$.
 - **F1-score**: media armonica tra precisione e recall, $F_1 = 2\frac{\text{Precisione} \cdot \text{Recall}}{\text{Precisione} + \text{Recall}}$.
 # [[7. Regressione logistica]]
+**Notebook**: nessun notebook dedicato alla regressione logistica pura; per sigmoide, softmax, cross-entropy, mini-batch e regolarizzazione L2 vedi [[lab1_dense_overfitting.pdf]] e [[overfitting_fashion_imdb_bucato.pdf]].
 - **Modello discriminativo**: classificatore che apprende direttamente la probabilità a posteriori $P(Y \mid X)$ senza modellare la distribuzione delle feature $P(X \mid Y)$; non consente quindi di generare dati sintetici né di segnalare nativamente anomalie lontane dalla frontiera.
 - **Regressione logistica**: classificatore discriminativo binario che modella $P(Y = 1 \mid X = x) = \sigma(w_0 + w^\mathsf{T}x)$. Con soglia $0{,}5$ produce la frontiera lineare $w_0 + w^\mathsf{T}x = 0$, non ammette soluzione in forma chiusa e si addestra iterativamente minimizzando la cross-entropy o log-loss.
 - **Sigmoide**, o funzione logistica: funzione di attivazione non lineare $\sigma(z) = \frac{1}{1 + e^{-z}}$ che mappa $\mathbb{R}$ in $(0, 1)$, interpretabile come probabilità. Ha derivata $\sigma'(z) = \sigma(z)(1 - \sigma(z))$, simmetrica e massima in $z = 0$, dove $\sigma(0) = 0{,}5$ e $\sigma'(0) = 0{,}25$, e tende a $0$ per $z \to \pm\infty$.
@@ -66,6 +73,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Softmax**: funzione di attivazione multi-classe $P(Y = k \mid X = x) = \frac{\exp(s_k(x))}{\sum_{j=1}^K \exp(s_j(x))}$ che trasforma punteggi lineari in una distribuzione di probabilità in $(0, 1)$ con somma pari a $1$; generalizza la sigmoide ed è tipicamente associata alla *categorical cross-entropy*.
 - **MNIST**: dataset standard composto da immagini in scala di grigi di dimensione $28 \times 28$ pixel raffiguranti cifre manoscritte da $0$ a $9$.
 # [[8. Expressiveness]]
+**Notebook**: [[myfirstNN.pdf]], rete multistrato con attivazioni ReLU per approssimare una funzione continua, insieme a [[lab1_dense_overfitting.pdf]] e [[overfitting_fashion_imdb_bucato.pdf]] per strati densi con ReLU, sigmoide e softmax.
 - **Percettrone**: modello elementare di neurone artificiale a singolo strato per la classificazione binaria, che calcola la somma pesata con bias $z = \sum_i w_i x_i + b$ seguita da una soglia binaria.
 - **Algoritmo del percettrone e teorema di convergenza**: regola di aggiornamento iterativo applicata sui soli errori, $w_i \leftarrow w_i + \eta(y - \hat{y})x_i$ e $b \leftarrow b + \eta(y - \hat{y})$. Se il problema è linearmente separabile, come la porta logica NAND, il teorema di convergenza garantisce di trovare una soluzione in un numero finito di passi.
 - **Percettrone multistrato**, o **MLP**: rete neurale composta da più strati di neuroni con attivazioni non lineari, in grado di rappresentare frontiere non lineari superando il limite dell'iperpiano piatto del singolo percettrone.
@@ -74,6 +82,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Tangente iperbolica** $\tanh$: funzione di attivazione non lineare centrata in zero con uscita in $[-1, 1]$; satura agli estremi dove la derivata tende a zero.
 - **ReLU**, *rectified linear unit*: funzione di attivazione $\operatorname{ReLU}(z) = \max(0, z)$ che azzera gli input negativi e mantiene invariati quelli positivi. La derivata vale $1$ per $z > 0$, attenuando la scomparsa del gradiente, e $0$ per $z < 0$.
 # [[9 - Training]]
+**Notebook**: [[myfirstNN.pdf]], [[lab1_dense_overfitting.pdf]] e [[overfitting_fashion_imdb_bucato.pdf]], addestramento di reti dense, curve di loss e accuratezza, overfitting, regolarizzazione L2, dropout, early stopping e inferenza sul test set.
 - **Forward pass**: attraversamento della rete dall'input all'output in cui ogni livello calcola $z^l = W^l a^{l-1} + b^l$ e $a^l = \sigma(z^l)$ fino alla predizione e alla funzione di errore $E$.
 - **Backward pass**, o **backpropagation**: algoritmo di addestramento che applica la regola della catena dall'output verso i primi livelli secondo le equazioni da BP1 a BP4, usando le attivazioni salvate nel forward pass per calcolare i gradienti dell'errore rispetto a pesi e bias. Non si usa in inferenza.
 - **Inferenza**: fase di utilizzo del modello già addestrato per produrre predizioni tramite il solo forward pass, con pesi congelati e senza aggiornamenti.
@@ -83,6 +92,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Scomparsa del gradiente**, o *vanishing gradient*: riduzione progressiva del segnale di gradiente verso zero nei primi strati di reti profonde, dovuta al prodotto ripetuto di matrici dei pesi e derivate di attivazioni piccole, come accade nella sigmoide satura dove $\sigma' \le 0{,}25$.
 - **Neuroni morti**, o *dying ReLU*: fenomeno per cui i neuroni con attivazione ReLU che ricevono input negativi hanno derivata nulla e non riescono più ad aggiornare i propri pesi.
 # [[10. Text and images]]
+**Notebook**: [[lab1_dense_overfitting.pdf]] e [[overfitting_fashion_imdb_bucato.pdf]] per immagini con `Flatten` e testo IMDB, [[mnist_conv.pdf]] e [[lab2_convoluzioni_trasferLearning.pdf]] per immagini con CNN, [[InfixtopostfixnotationwithLSTM.pdf]] per sequenze `sequence-to-sequence`.
 - **Inductive bias**, o bias induttivo: assunzione architetturale scelta in base alla struttura del dato, come la struttura spaziale per le immagini o l'ordine sequenziale per testo e serie temporali.
 - **Flattening**, o appiattimento: trasformazione di una matrice o di un tensore in un vettore unidimensionale per l'ingresso in strati completamente connessi; conserva i valori ma perde la località e la struttura topologica e spaziale.
 - **CNN**, *convolutional neural network* o rete neurale convoluzionale: rete neurale che applica piccoli kernel condivisi su regioni locali per riconoscere pattern in posizioni diverse con un numero ridotto di parametri.
@@ -96,6 +106,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Transformer**: architettura basata principalmente sull'attenzione capace di elaborare in parallelo gli elementi della sequenza, utilizzando codifiche posizionali per preservarne l'ordine.
 - **Transformer block**: blocco modulare che alterna un livello di self-attention per lo scambio di informazioni tra token e un livello feed-forward applicato indipendentemente a ciascun token.
 # [[11. Convoluzioni]]
+**Notebook**: [[mnist_conv.pdf]], convoluzioni $3 \times 3$ e $1 \times 1$, stride, padding `valid` e conteggio parametri, e [[lab2_convoluzioni_trasferLearning.pdf]], padding `same`, `MaxPooling2D`, `BatchNormalization`, `Dropout`, `GlobalAveragePooling2D` e transfer learning con MobileNetV2.
 - **Convoluzione** e **convoluzione $1 \times 1$**: operazione che fa scorrere un kernel come finestra scorrevole, o *sliding window*, sull'input per produrre una feature map. Una convoluzione con kernel $1 \times 1$ realizza una **compressione lineare** riducendo il numero di canali senza alterare la struttura spaziale.
 - **Padding** `valid`, `same` e `zero-padding`: aggiunta artificiale di valori, come zeri o replica dei pixel adiacenti, ai bordi dell'input per applicare il filtro anche alle estremità e controllare la dimensione d'uscita. La modalità `valid` non aggiunge padding e riduce l'output; la modalità `same` preserva le dimensioni spaziali con stride unitario.
 - **Stride**: passo di scorrimento del filtro convoluzionale o della finestra di pooling; stride maggiori di $1$ riducono la sovrapposizione dei campi recettivi e sotto-campionano l'output.
@@ -109,12 +120,14 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Dropout** e **inverted dropout**: regolarizzazione che in training azzera casualmente le uscite dei neuroni con probabilità $p$, detta *dropout rate*, per migliorare la generalizzazione. Con l'*inverted dropout* le uscite attive sono scalate di $\frac{1}{1 - p}$ in training, lasciandole invariate in inferenza quando tutti i neuroni sono attivi.
 - **BatchNormalization**: strato che normalizza le attivazioni; in inferenza impiega le statistiche medie apprese durante l'addestramento anziché ricalcolarle sul singolo dato.
 # [[12. LSTM]]
+**Notebook**: [[InfixtopostfixnotationwithLSTM.pdf]], traduzione `sequence-to-sequence` da notazione infissa a postfissa con architetture BiLSTM e LSTM encoder-decoder.
 - **Approccio memoryless**: schema privo di memoria ricorrente che calcola l'uscita all'istante $t$ osservando solo una finestra fissa di ingressi recenti; è inadatto a gestire dipendenze temporali lunghe.
 - **LSTM**, *long short-term memory*: architettura ricorrente dotata di una cella di memoria $C_t$, detta anche C-line, e di porte o *gate* che controllano come e quando conservare, aggiornare o esporre le informazioni, gestendo efficacemente le dipendenze lunghe.
 - **Forget gate** $f_t$: porta della LSTM definita da $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$ che produce una maschera in $(0, 1)$ per decidere quali componenti della memoria precedente $C_{t-1}$ conservare o scartare.
 - **Update gate**, o **input gate** $i_t$, e **valori candidati** $\tilde{C}_t$: blocco della LSTM in cui l'*input gate* $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ filtra i nuovi valori candidati $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ per aggiornare lo stato secondo $C_t = f_t * C_{t-1} + i_t * \tilde{C}_t$, dove $*$ indica la moltiplicazione punto a punto.
 - **Output gate** $o_t$: porta della LSTM definita da $o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o)$ che seleziona quali parti dello stato aggiornato, rinormalizzato con $\tanh$, esporre sull'uscita $h_t = o_t * \tanh(C_t)$.
 # [[13. Attention]]
+**Notebook**: [[InfixtopostfixnotationwithLSTM.pdf]], sezione *LSTM with attention* con architettura encoder-decoder basata su *dot-product attention* e *additive attention*.
 - **Attention**, o meccanismo di attenzione: meccanismo che consente a un modello di concentrarsi dinamicamente su parti diverse dell'input in base al compito, spesso realizzato tramite *gating map* generate da una rete. Lo strato di attenzione puro ha $0$ parametri addestrabili, è deterministico, differenziabile e privo di stato di memoria interno.
 - **Approccio key-value**, con **query**, **chiavi**, **valori**, **score** e **pesi di attenzione**: memoria associativa in cui si confronta una **query** $q$ con le **chiavi** $k_i$ calcolando gli **score** $a_i = \alpha(q, k_i)$ tramite *dot product* o MLP, li si normalizza con softmax nei **pesi di attenzione** $\vec{b}$ e si restituisce la somma pesata dei **valori** $o = \sum_{i=1}^n b_i v_i$.
 - **Self-attention**: variante dell'attenzione in cui ogni token della sequenza interagisce direttamente anche con token lontani e i valori fungono anche da chiavi, senza una lista separata di chiavi.
