@@ -127,7 +127,7 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **BatchNormalization**: strato che normalizza le attivazioni; in inferenza impiega le statistiche medie apprese durante l'addestramento anziché ricalcolarle sul singolo dato.
 # [[12. LSTM]]
 **Notebook**: [[InfixtopostfixnotationwithLSTM.pdf]], traduzione `sequence-to-sequence` da notazione infissa a postfissa con architetture BiLSTM e LSTM encoder-decoder.
-- **Approccio memoryless**: schema privo di memoria ricorrente che calcola l'uscita all'istante $t$ osservando solo una finestra fissa di ingressi recenti; è inadatto a gestire dipendenze temporali lunghe.
+- **Approccio memory-less**: schema privo di memoria ricorrente che calcola l'uscita all'istante $t$ osservando solo una finestra fissa di ingressi recenti; è inadatto a gestire dipendenze temporali lunghe.
 - **LSTM**, *long short-term memory*: architettura ricorrente dotata di una cella di memoria $C_t$, detta anche C-line, e di porte o *gate* che controllano come e quando conservare, aggiornare o esporre le informazioni, gestendo efficacemente le dipendenze lunghe.
 - **Forget gate** $f_t$: porta della LSTM definita da $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$ che produce una maschera in $(0, 1)$ per decidere quali componenti della memoria precedente $C_{t-1}$ conservare o scartare.
 - **Update gate**, o **input gate** $i_t$, e **valori candidati** $\tilde{C}_t$: blocco della LSTM in cui l'*input gate* $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ filtra i nuovi valori candidati $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ per aggiornare lo stato secondo $C_t = f_t * C_{t-1} + i_t * \tilde{C}_t$, dove $*$ indica la moltiplicazione punto a punto.
