@@ -6,7 +6,7 @@ tags:
 Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, organizzati secondo la progressione dei capitoli dal 1 al 13.
 # [[1. Regressione lineare]]
 **Notebook**: nessun notebook dedicato alla regressione lineare; per un esempio di regressione continua con loss MSE vedi [[myfirstNN.pdf]].
-- **Regressione lineare**: modello che quantifica una relazione continua tra una o più feature di input $x = (x_1, \dots, x_n)$ e una variabile target continua $y \in \mathbb{R}$, tramite la combinazione lineare $\hat{y} = w_0 + w^\mathsf{T}x = w_0 + \sum_{i=1}^n w_i x_i$. Non cerca un iperpiano di separazione tra classi.
+- **Regressione lineare**: modello che quantifica una relazione continua tra una o più feature di input $x = (x_1, \dots, x_n)$ e una variabile target continua $y \in \mathbb{R}$, tramite la combinazione lineare $\hat{y} = w_0 + w^\mathsf{T}x = w_0 + \sum_{i=1}^n w_i x_i$.
 - **Variabile target**, o output continuo: grandezza reale $y \in \mathbb{R}$ che il modello di regressione deve approssimare e predire.
 - **Feature** di input: proprietà o caratteristiche $x = (x_1, \dots, x_n)$ utilizzate come ingresso per descrivere gli esempi.
 - **Funzione di loss**, o funzione di costo: misura che quantifica l'errore durante l'addestramento confrontando i valori predetti $\hat{y}$ con i valori reali $y$.
