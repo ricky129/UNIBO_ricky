@@ -82,7 +82,6 @@ Elenco ordinato dei termini di apprendimento automatico presenti negli appunti, 
 - **Percettrone multistrato**, o **MLP**: rete neurale composta da più strati di neuroni con attivazioni non lineari, in grado di rappresentare frontiere non lineari superando il limite dell'iperpiano piatto del singolo percettrone.
 - **Funzione di attivazione**: trasformazione, tipicamente non lineare, applicata all'input pesato $z = w^\mathsf{T}x + b$ di un neurone; senza attivazioni non lineari la composizione di più strati resterebbe una trasformazione lineare o affine.
 - **Soglia binaria**, o funzione a gradino: funzione di attivazione che vale $1$ per $z \ge 0$ e $0$ altrimenti; avendo derivata nulla quasi ovunque, non è adatta a discesa del gradiente e backpropagation.
-- **Tangente iperbolica** $\tanh$: funzione di attivazione non lineare centrata in zero con uscita in $[-1, 1]$; satura agli estremi dove la derivata tende a zero.
 - **ReLU**, *rectified linear unit*: funzione di attivazione $\operatorname{ReLU}(z) = \max(0, z)$ che azzera gli input negativi e mantiene invariati quelli positivi. La derivata vale $1$ per $z > 0$, attenuando la scomparsa del gradiente, e $0$ per $z < 0$.
 # [[9 - Training]]
 **Notebook**: [[myfirstNN.pdf]], [[lab1_dense_overfitting.pdf]] e [[overfitting_fashion_imdb_bucato.pdf]], addestramento di reti dense, curve di loss e accuratezza, overfitting, regolarizzazione L2, dropout, early stopping e inferenza sul test set.
