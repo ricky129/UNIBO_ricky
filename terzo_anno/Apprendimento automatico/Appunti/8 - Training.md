@@ -19,7 +19,7 @@ Per il livello $l$:
 $$
 z^l=W^l a^{l-1}+b^l,\qquad a^l=\sigma(z^l),
 $$
-dove $a^{l-1}$ è il vettore delle attivazioni del livello precedente, $W^l$ è la matrice dei pesi, $b^l$ è il vettore dei bias e $z^l$ è il vettore degli input pesati. L'input della rete è $a^0=x$. La funzione $\sigma$ è l'attivazione applicata elemento per elemento. Vedi anche [[8. Expressiveness#Le funzioni di attivazione|le funzioni di attivazione]].
+dove $a^{l-1}$ è il vettore delle attivazioni del livello precedente, $W^l$ è la matrice dei pesi, $b^l$ è il vettore dei bias e $z^l$ è il vettore degli input pesati. L'input della rete è $a^0=x$. La funzione $\sigma$ è l'attivazione applicata elemento per elemento. Vedi anche [[7. Expressiveness#Le funzioni di attivazione|le funzioni di attivazione]].
 ## Derivate e regole di backpropagation
 Data una funzione di errore $E$, per ogni livello si definisce il vettore delle derivate parziali:
 $$
