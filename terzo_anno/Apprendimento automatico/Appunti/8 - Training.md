@@ -83,10 +83,13 @@ $$
 0 & \text{se } z<0.
 \end{cases}
 $$
-Nel punto $z=0$ la funzione non è derivabile e in pratica si sceglie una convenzione. Il comportamento del gradiente non dipende soltanto dalla funzione di attivazione: anche i valori dei pesi influenzano il prodotto complessivo. Tuttavia, nel confronto tra attivazioni per i **layer nascosti**:
-- La **sigmoide** può causare la **scomparsa del gradiente** nei layer profondi perché la sua derivata è al massimo $0{,}25$ e diventa quasi zero quando è satura.
-- La **ReLU** ha derivata $1$ per input positivi, quindi il gradiente si propaga meglio, ma ha derivata $0$ per input negativi, causando il problema dei **neuroni morti**.
-Sebbene non elimini tutti i problemi, **la ReLU tende a ridurre il vanishing gradient rispetto alla sigmoide nei layer nascosti**. La sigmoide resta utile, per esempio, nell'ultimo layer di una **classificazione binaria**, dove produce un valore interpretabile come probabilità.
+Nel punto $z=0$ la funzione non è derivabile e in pratica si sceglie una convenzione. Il comportamento del gradiente non dipende soltanto dalla funzione di attivazione: anche i valori dei pesi influenzano il prodotto complessivo.
+# Quindi
+La sigmoide può causare la **scomparsa del gradiente nei layer profondi** perché la sua derivata è sempre al massimo 0,25 e diventa quasi zero quando è satura.
+La ReLU è spesso preferita nei layer nascosti perché:
+- per input positivi ha derivata 1, quindi il gradiente si propaga meglio;
+- per input negativi ha derivata 0, causando però il problema dei neuroni morti.
+Quindi la conclusione è: sebbene non elimini tutti i problemi, **la RELU tende a ridurre il vanishing gradient rispetto alla sigmoide nei layer nascosti**. La sigmoide resta utile, ad esempio, nell'ultimo layer di una classificazione binaria, dove produce un valore interpretabile come probabilità.
 
 # Notebook
 ## [[myfirstNN.pdf]]
