@@ -29,7 +29,7 @@
   - *Confronto di potere espressivo*: Monitor vs Semafori vs Algoritmi a busy waiting (Dekker, Peterson, Test&Set).
 
 ### Message Passing
-- [[Appunti|Message Passing (Scambio di Messaggi)]]
+- [[Message passing|Message Passing (Scambio di Messaggi)]]
   - *Micro-argomenti*: Modello a memoria privata (senza memoria condivisa) • Primitive di comunicazione `send()` e `recv()` • Comunicazione sincrona vs asincrona • Copia dati ed efficienza/overhead • Emulazione di costrutti sincroni (*pseudo-send*, *timed-send*).
 
 ### Problemi Classici e Pattern d'Esame
@@ -53,6 +53,7 @@
 *Architettura del calcolatore, kernel, gestione risorse, astrazioni del SO e domande aperte di ragionamento.*
 
 ### Architettura del Sistema Operativo e Kernel
+- [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/01-arch-hw/Architettura HW|Architettura hardware e modello di Von Neumann]]
 - [[Architettura OS|Architettura del Sistema Operativo]]
   - *Micro-argomenti*: Dual-mode (User Mode vs Kernel/Supervisor Mode) • Bit di protezione CPU e istruzioni privilegiate • Meccanismo delle Chiamate di Sistema (System Call): passaggio argomenti, software interrupt/trap, commutazione di contesto (Context Switch) • Microkernel vs Kernel Monolitico vs Kernel Modulare.
 

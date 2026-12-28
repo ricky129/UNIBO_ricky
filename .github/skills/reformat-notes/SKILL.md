@@ -24,6 +24,7 @@ When asked to reformat study notes, edit the requested note directly. Preserve i
 - Keep display equations in standalone blocks, not embedded in paragraphs or list labels.
 - Escape prose inside equations with `\text{...}` where needed. Use standard LaTeX commands and balanced delimiters.
 - Repair malformed Markdown headings, lists, blockquotes, tables, and code spans. Keep heading levels logical and consistent.
+- If an initial H1 merely repeats the note's filename or title, remove it and promote every remaining heading by one level, preserving their relative hierarchy.
 - Preserve valid Obsidian wikilinks and embeds, including image embeds, unless they are clearly broken and can be safely corrected.
 
 ## Organization and scope

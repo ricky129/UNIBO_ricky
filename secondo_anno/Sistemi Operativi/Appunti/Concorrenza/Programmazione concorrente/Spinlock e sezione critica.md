@@ -74,7 +74,7 @@ needp = false;
 - **Quando conviene**: convengono quando si cerca un livello di astrazione più alto e sicuro rispetto ai semafori, evitando la gestione manuale dei blocchi d'ingresso e di uscita.
 - **Quando no**: non sono utilizzabili ovunque perché pochi linguaggi di larga diffusione li supportano nativamente, con la nota eccezione di Java.
 ## Message passing
-- **Come funziona**: i processi cooperano scambiandosi messaggi tramite primitive di invio e ricezione sincrone o asincrone, senza condividere memoria. Per la trattazione completa vedi [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Appunti/Concorrenza/Message passing/Appunti|Message passing]].
+- **Come funziona**: i processi cooperano scambiandosi messaggi tramite primitive di invio e ricezione sincrone o asincrone, senza condividere memoria. Per la trattazione completa vedi [[Message passing|Message passing]].
 - **Quando conviene**: rappresenta il meccanismo più diffuso in generale, particolarmente adatto a processi che cooperano comunicando, a sistemi distribuiti e ad architetture a microkernel.
 - **Quando no**: può risultare meno efficiente rispetto alla memoria condivisa, perché richiede di copiare i dati tra spazi di indirizzamento separati.
 # Casi d'esame e materiale collegato

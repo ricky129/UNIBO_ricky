@@ -1,54 +1,35 @@
 # Descrizione informale
-
 Un **semaforo** è una variabile intera non negativa che gestisce l’accesso a risorse condivise. Le due operazioni fondamentali sono:
-
 * **P (wait)**: attende che il valore del semaforo sia positivo e lo decrementa.
-
 * **V (signal)**: incrementa il valore del semaforo.
-
 Entrambe le operazioni sono atomiche, garantendo l'assenza di interferenze tra processi concorrenti.
-
 # Invariante del semaforo
-
 Siano:
-
 * $n_p$ il numero di operazioni `P` completate,
-
 * $n_v$ il numero di operazioni `V` completate,
-
 * $\text{init}$ il valore iniziale del semaforo.
-
 Allora vale l'invariante:
-
 $$
 n_p \le n_v + \text{init}
 $$
-
 Il valore corrente del semaforo è:
 
 $$
-\text{valore} = n_v + \text{init} - n_p \ge 0
+n_v + \text{init} - n_p \ge 0
 $$
-
 # Casi d'uso
 
-| Tipo | init | Significato | 
-| ----- | ----- | ----- | 
-| **Eventi** | $0$ | Il semaforo conta eventi; il valore non può superare il numero di eventi prodotti. | 
-| **Risorse** | $>0$ | Il semaforo conta risorse disponibili; il valore indica quante risorse sono libere. | 
+| Tipo        | init | Significato                                                                         |     |
+| ----------- | ---- | ----------------------------------------------------------------------------------- | --- |
+| **Eventi**  | $0$  | Il semaforo conta eventi; il valore non può superare il numero di eventi prodotti.  |     |
+| **Risorse** | $>0$ | Il semaforo conta risorse disponibili; il valore indica quante risorse sono libere. |     |
 
 # Implementazione pratica
-
 ## Semaforo che conta eventi: init = 0
-
 Quando il semaforo è inizializzato a $0$ viene usato per la sincronizzazione su un evento. Il valore indica quanti eventi si sono verificati e non sono ancora stati gestiti, evitando che il numero di eventi consegnati superi quelli prodotti.
-
 * `V()`: incrementa il semaforo per segnalare che l'evento è avvenuto.
-
 * `P()`: attende l'evento; se il valore è $0$ il processo si blocca finché un altro processo non invoca `V()`.
-
 **Esempio – segnalazione dell'evento "elemento disponibile" (full):**
-
 ```c
 Semaphore full = new Semaphore(0); // conta gli eventi di produzione
 
@@ -70,13 +51,9 @@ process Consumer {
 ```
 
 ## Semaforo che conta risorse disponibili: init = K > 0
-
 Con un valore iniziale positivo $K$, il semaforo rappresenta il numero corrente di risorse libere.
-
 * `P()` (wait): decrementa il contatore prima di accedere alla risorsa; se il valore è $0$ il processo si blocca in attesa di una risorsa.
-
 * `V()` (signal): incrementa il contatore al rilascio della risorsa.
-
 **Esempio – gestione dei posti liberi in un buffer limitato (empty):**
 
 ```c
@@ -100,49 +77,27 @@ process Consumer {
 ```
 
 # Implementazione dei semafori generali mediante semafori binari
-
-Le librerie di sistema come POSIX o le API dei linguaggi costruiscono i semafori contatori generali, le variabili di condizione e le code di sincronizzazione combinando primitive binarie di basso livello con strutture dati in memoria (come `int value` e code FIFO).
-
+Le librerie di sistema come POSIX o le API dei linguaggi costruiscono i semafori contatori generali, le variabili di condizione e le code di sincronizzazione combinando primitive binarie di basso livello con strutture dati in memoria.
 * Si usa un semaforo binario `mutex(1)` per la mutua esclusione sulle variabili interne `value` e `queue`.
-
 * Ogni processo che deve bloccarsi alloca dinamicamente un semaforo binario privato inizializzato a 0: `S = new BinarySemaphore(0)`, lo inserisce in una coda ed esegue `S.P()`. Un altro processo lo risveglierà chiamando `S.V()`. Qui il semaforo binario `S` serve esclusivamente come meccanismo di sospensione/risveglio individuale.
-
 ## Come funziona la coda di semafori binari privati?
-
 La coda `queue` contiene i riferimenti ai semafori binari privati creati dinamicamente dai processi che devono sospendersi.
-
 **Flusso in `P()`:**
-
 1. Se `value == 0`, il processo crea un nuovo semaforo binario privato `S = new BinarySemaphore(0)`.
-
 2. Inserisce `S` nella coda condivisa.
-
 3. Rilascia `mutex` tramite `mutex.V()` per consentire l’accesso ad altri processi.
-
 4. Si sospende su `S.P()`.
-
 5. Quando viene risvegliato, libera la memoria con `free(S)`.
-
 **Flusso in `V()`:**
-
 1. Il processo acquisisce `mutex` e controlla la coda.
-
 2. Se la coda non è vuota, estrae il semaforo in testa `s` garantendo l’ordine FIFO.
-
 3. Esegue `s.V()` per risvegliare il processo sospeso su `s.P()`.
-
 ## Necessità di una variabile per contare le risorse
-
 Un semaforo binario assume solo i valori $0$ o $1$; pertanto è necessaria una variabile intera per tenere traccia del numero di risorse libere, in modo da avere "memoria" delle `V()` effettuate quando nessuno è in attesa.
-
 * Se `value > 0`, ci sono risorse libere; `P()` decrementa `value--` senza creare semafori privati.
-
 * Se `value == 0`, le risorse sono esaurite; `P()` crea un semaforo privato, lo inserisce in coda e sospende il processo.
-
 * In `V()`, se la coda è vuota, si incrementa `value++`; altrimenti la risorsa viene trasferita direttamente al processo sbloccato tramite `s.V()`, senza modificare `value`.
-
 **Codice di riferimento:**
-
 **Codice:**
 ```c
 class Semaphore {
@@ -180,7 +135,6 @@ class Semaphore {
 ```
 
 ## Passaggio del testimone (Passing the Baton)
-
 Nelle sincronizzazioni avanzate a semafori, un insieme di semafori binari più il mutex rispetta la proprietà:
 
 $$
@@ -188,14 +142,10 @@ $$
 $$
 
 Quando un processo modifica lo stato e risveglia un processo in attesa su `sem[i]`, esegue `sem[i].V()` **senza rilasciare prima il mutex**; il diritto di mutua esclusione viene trasferito direttamente al processo risvegliato (passaggio del testimone). Se nessuna condizione è soddisfatta, si esegue `mutex.V()`.
-
 # Casi d'uso dei semafori nelle prove d'esame
-
 ## Pattern 1: Barriere e sincronizzazione a gruppi
-
 ### 1. wait4 (2023-01-18)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2023-01-18/c2_wait4.c|2023-01-18/c2_wait4.c]]
-
 **Testo:**
 > *Facendo uso di semafori scrivere un funzione wait4 che faccia proseguire i processi a blocchi di quattro: il primo processo che chiama la wait4 si deve fermare, così come il secondo e il terzo. Il quarto processo deve far proseguire tutti e quattro i processi. In uguale modo l'ottavo processo che chiama wait4 risveglierà anche il quinto, il sesto e il settimo.*
 > *SI chiede:*
@@ -228,7 +178,6 @@ void wait4(void) {
 
 ### 2. Sezione Acritica Unificante - SAU (2019-05-18)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-05-18/c2_SAU.c|2019-05-18/c2_SAU.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-05-18-testo.pdf|scritto-2019-05-18 (c.2)]]
-
 **Testo:**
 > *Una sezione-acritica-unificante (SAU) è una sequenza di istruzioni che può essere eseguita contemporaneamente da processi, ma i processi possono uscirne solo quando tutti i processi che stanno eseguendo la SAU ne completano l'esecuzione. Ogni processo chiama:*
 > `SAU_enter(); ... codice SAU; SAU_exit();`
@@ -264,7 +213,6 @@ void SAU_exit() {
 
 ### 3. Somma e sblocco con sumgo (2022-09-06)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2022-09-06/c2_sumgo.c|2022-09-06/c2_sumgo.c]]
-
 **Testo:**
 > *Usando i semafori implementare un servizio che preveda due funzioni:*
 > `void sumstop(int v)`
@@ -299,10 +247,8 @@ int sumgo(void) {
 ```
 
 ## Pattern 2: Emulazione costrutti e semafori personalizzati
-
 ### 4. Semaforo a priorità LIFO - PLP/PLV (2021-06-23)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2021-06-23/c2_PLP.c|2021-06-23/c2_PLP.c]]
-
 **Testo:**
 > *Implementare usando semafori ordinari (fair, fifo) un servizio di semafori a priorità lifo che fornisca le seguenti primitive:*
 > `void PLP(int prio);`
@@ -344,14 +290,10 @@ void PLV() {
 
 ### Semaforo pesato - wsem (2019-01-15)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-01-15-testo.pdf|scritto-2019-01-15 (c.1)]]
-
 **Testo:** Un semaforo pesato è una struttura di sincronizzazione con due primitive `P(w)` e `V(w)`, oltre al costruttore di inizializzazione. Il parametro di ciascuna operazione è il suo peso. L'invariante richiede che la somma dei pesi delle operazioni `P` completate sia sempre minore o uguale alla somma dei pesi delle operazioni `V` completate più il valore iniziale. Scrivere il monitor `wsem` che implementi un semaforo pesato *fair*: i processi che si bloccano perché una `P` invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi, cioè FIFO.
-
 ### Semaforo con timeout - semtimeout (2020-01-15)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-01-15-testo.pdf|scritto-2020-01-15 (c.1)]]
-
 **Testo:** Il monitor `semtimeout`, che implementa l'invariante dei semafori generali, deve fornire tre procedure d'ingresso:
-
 **Codice:**
 ```c
 void V(void);
@@ -360,7 +302,6 @@ void tick(void);
 ```
 
 La funzione `tick` viene chiamata ogni millisecondo. Un processo bloccato a causa di `P` attende al massimo il numero di millisecondi indicato dal parametro `timeout`. Se viene riattivato per timeout, `P` restituisce `true`; altrimenti restituisce `false`. Le operazioni `V` devono riattivare i processi in attesa in ordine FIFO. Scrivere `semtimeout`.
-
 **Codice:**
 ```c
 monitor semtimeout {
@@ -424,7 +365,6 @@ monitor semtimeout {
 ```
 ### 5. Semafori Ennari - ensem (2025-02-11)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2025-02-11/c2_potereespress.c|2025-02-11/c2_potereespress.c]]
-
 **Testo:**
 > *I semafori ennari possono assumere i valori 0,...,N-1 e hanno la seguente interfaccia:*
 > `class ensem:`
@@ -435,11 +375,8 @@ monitor semtimeout {
 
 **Risposta:** Sì, assumendo il modello usuale in cui l'implementazione può usare variabili intere e strutture dati condivise.
 Due primitive hanno lo stesso potere espressivo se ciascuna può implementare l'altra. Mostriamo entrambe le simulazioni.
-
 #### Semafori ordinari con semafori ennari
-
 Per un semaforo ennario con parametri `N` e `init`, si mantiene `valore` nell'intervallo $[0, N-1]$. `wp` e `wv` contano i processi sospesi rispettivamente in `P()` e `V()`. Il mutex protegge lo stato condiviso; `okToP` e `okToV` sospendono i processi in attesa.
-
 **Codice:**
 ```c
 int valore = init;
@@ -479,11 +416,8 @@ void V() {
 ```
 
 Il risveglio passa il mutex al processo sbloccato: per questo, dopo `okToP.P()` o `okToV.P()`, il processo non acquisisce nuovamente `mutex`.
-
 #### Semafori ennari con semafori ordinari
-
 Un semaforo ordinario può essere implementato usando un semaforo ennario binario, cioè con `N = 2`, come mutex e per sospendere individualmente i processi. Un contatore intero, protetto dal mutex, memorizza il numero di risorse disponibili; una coda conserva i semafori privati dei processi bloccati. Così `V()` non è limitata dalla capacità finita di un singolo semaforo ennario.
-
 **Codice:**
 ```c
 int valore = init;
@@ -517,7 +451,6 @@ void V() {
 ```
 
 Le due simulazioni mostrano che, nel modello indicato, i semafori ennari e quelli ordinari hanno lo stesso potere espressivo.
-
 ### Semaforo ternario (2018-01-22)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-01-22-testo.pdf|scritto-2018-01-22 (c.2)]]
 **Testo:** Facendo uso di semafori ordinari implementare semafori ternari che possano assumere valori -1, 0, +1. L'invariante dei semafori ternari di questo esercizio è:
@@ -607,7 +540,6 @@ void V() {
 ```
 
 Per ottenere il semaforo ternario basta Sapere che si hanno $N$ produttori ed $M$ consumatori anziché un singolo produttore e un singolo consumatore impostare `N = 1`.
-
 ### Buffer illimitato LIFO (2018-07-17)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-07-17-testo.pdf|scritto-2018-07-17 (c.2)]]
 **Testo:**
@@ -642,11 +574,8 @@ T pop() {
 ```
 
 #### Perché `items` sostituisce un contatore esplicito
-
 `items`, inizializzato a zero, conta gli elementi disponibili nella pila. Dopo aver inserito un elemento, `push` esegue `items.V()`; prima di rimuoverne uno, `pop` esegue `items.P()`. Quest'ultima operazione attende se non ci sono elementi e, quando può proseguire, consuma atomicamente un permesso. Non serve quindi controllare `count > 0` o `q.isEmpty()` e poi gestire a mano l'attesa. Il `mutex` resta necessario per proteggere le operazioni sulla pila. Poiché `items.P()` avviene prima di acquisire il mutex, un consumatore bloccato non impedisce ai produttori di inserire elementi.
-
 Lo stesso schema si applica al buffer limitato: `full` conta gli elementi presenti e `empty` i posti liberi. Entrambi sono semafori contatori; il mutex protegge la coda.
-
 **Codice:**
 ```c
 #define SIZE 10
@@ -672,12 +601,9 @@ T consume_item() {
 ```
 
 I semafori contatori sono adatti quando si contano permessi o risorse intercambiabili, come elementi, posti liberi o unità di un pool. Non descrivono da soli condizioni più articolate: per esempio, richieste che dipendono da più variabili, gruppi di dimensione precisa o la scelta di un processo secondo una priorità richiedono anche stato condiviso e una politica di risveglio.
-
 ## Pattern 3: Traduzione Monitor ↔ Semafori (Passing the Baton)
-
 ### 7. Traduzione bohm -> bohs (2019-09-13)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-09-13/c2_bohm.c|2019-09-13/c2_bohm.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (c.2)]]
-
 **Testo:**
 **Codice:**
 ```c
