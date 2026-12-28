@@ -135,22 +135,13 @@ class Semaphore {
     }
 }
 ```
-
-## Passaggio del testimone (Passing the Baton)
-Nelle sincronizzazioni avanzate a semafori, un insieme di semafori binari più il mutex rispetta la proprietà:
-
-$$
-\sum \text{sem}_i + \text{mutex} \le 1
-$$
-
-Quando un processo modifica lo stato e risveglia un processo in attesa su `sem[i]`, esegue `sem[i].V()` **senza rilasciare prima il mutex**; il diritto di mutua esclusione viene trasferito direttamente al processo risvegliato (passaggio del testimone). Se nessuna condizione è soddisfatta, si esegue `mutex.V()`.
 # Casi d'uso dei semafori nelle prove d'esame
 ## Pattern 1: Barriere e sincronizzazione a gruppi
 ### 1. wait4 (2023-01-18)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2023-01-18/c2_wait4.c|2023-01-18/c2_wait4.c]]
 **Testo:**
 > *Facendo uso di semafori scrivere un funzione wait4 che faccia proseguire i processi a blocchi di quattro: il primo processo che chiama la wait4 si deve fermare, così come il secondo e il terzo. Il quarto processo deve far proseguire tutti e quattro i processi. In uguale modo l'ottavo processo che chiama wait4 risveglierà anche il quinto, il sesto e il settimo.*
-> *SI chiede:*
+> *Si chiede:*
 > *\* che l'implementazione non faccia uso di code o di altre strutture dati ma solamente di contatori (e ovviamente semafori)*
 > *\* che la soluzione faccia uso del passaggio del testimone per garantire che vengano riattivati i processi corretti e non altri.*
 
