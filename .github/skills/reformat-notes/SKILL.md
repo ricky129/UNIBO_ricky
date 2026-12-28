@@ -16,7 +16,12 @@ When asked to reformat study notes, edit the requested note directly. Preserve i
 - Replace examples in parentheses with a colon or a comma when that reads more naturally, for example “Riconoscimento di immagini: cifre MNIST”.
 - Rimuovi le maiuscole dove non necessarie: converti in minuscolo le maiuscole superflue (title case in stile inglese, iniziali maiuscole arbitrarie in intestazioni o elenchi), mantenendole solo dove obbligatorie per la grammatica (inizio frase o periodo), nomi propri o acronimi/sigle tecniche consolidate (ad es. CPU, RAM, OS, FIFO, LRU).
 - Remove duplicated explanations, stray transcription artifacts, malformed list numbering, and unclear or overly emphatic prose. Do not add filler or unsupported claims.
-- Do not add blank lines between consecutive prose paragraphs; follow the spacing style already used in the note. Keep blank lines only where needed for Markdown elements to render correctly.
+- Treat blank lines as structural separators, not as default visual spacing.
+- Remove blank lines between consecutive prose paragraphs or sentences that continue the same topic.
+- Do not add blank lines after a heading before its first paragraph or list unless a Markdown element requires separation.
+- Keep blank lines only when needed for correct Markdown rendering or to separate distinct structural blocks, such as headings and following lists, fenced code blocks, blockquotes, tables, or display equations.
+- Do not introduce blank lines inside a list, between two consecutive list items, or between a label and the prose or code that directly belongs to it.
+- Preserve an intentional blank line only when it separates distinct topics or a distinct structural block. Do not preserve blank lines merely because they already exist or for visual padding.
 
 ## Markdown and Obsidian math
 

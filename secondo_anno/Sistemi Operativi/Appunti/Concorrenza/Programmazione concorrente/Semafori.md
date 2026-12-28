@@ -670,7 +670,118 @@ void post(int n) {
 
 Scopo di questo esercizio è di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
 
----
+## Pattern 4: correzione codice sbagliato
+Questo esercizio d'esame chiede di correggere un semaforo non fair inizializzato a zero usando il passaggio del testimone.
+
+### Il testo dell'esercizio
+Si consideri la seguente classe:
+```c
+class wrongsem {
+    int value = 0, count = 0;
+    semaphore mutex init 1;
+    semaphore s init 0;
+
+    void wV() {
+        mutex.P();
+        if (count > 0)
+            s.V();
+        else
+            value++;
+        mutex.V();
+    }
+
+    void wP() {
+        mutex.P();
+        if (value == 0) {
+            count++;
+            mutex.V();
+            s.P();
+            count--;
+        } else
+            value--;
+        mutex.V();
+    }
+};
+```
+
+#### Perché questo codice è errato
+In `wP`, il processo rilascia `mutex` prima di sospendersi su `s.P`. In questo modo, al risveglio non eredita la mutua esclusione.
+Inoltre, `wV` aumenta `value` anche quando risveglia un processo già in attesa. In un semaforo inizializzato a zero, il comportamento dell'operazione `V` è invece il trasferimento di una unità al processo bloccato: non viene aggiunta una nuova unità disponibile.
+Infine, `wP` non decrementa `value` al risveglio e modifica `count` dopo essersi riattivato. `value` e `count` possono così perdere la relazione con lo stato effettivo del semaforo.
+### Correzione con il passaggio del testimone
+Con il passaggio del testimone, `wV` trasferisce direttamente `mutex` al processo risvegliato. Quando esiste almeno un processo in attesa, `wV` non incrementa `value` e non esegue `mutex.V`.
+Il processo risvegliato da `s.P` possiede già il testimone. Può quindi decrementare `count` e rilasciare `mutex.V` prima di uscire da `wP`.
+```c
+class correctedsem {
+    int value = 0, count = 0;
+    semaphore mutex init 1;
+    semaphore s init 0;
+
+    void wV() {
+        mutex.P();
+        if (count > 0) {
+            s.V();
+        } else {
+            value++;
+            mutex.V();
+        }
+    }
+
+    void wP() {
+        mutex.P();
+        if (value == 0) {
+            count++;
+            mutex.V();
+            s.P();
+            count--;
+        } else {
+            value--;
+        }
+        mutex.V();
+    }
+};
+```
+
+In `wV`, il caso `count > 0` non modifica `value`: la chiamata completa una `wP` già sospesa. Il processo svegliato è l'unico a poter usare il mutex fino al `mutex.V` finale.
+
+### Correzione alternativa senza passaggio del testimone
+Invece di trasferire il mutex, si può aggiornare `count` dentro `wV` e rilasciare normalmente il mutex. In questo modo il processo risvegliato non accede a variabili condivise.
+```c
+class wrongsem {
+    int value = 0, count = 0;
+    semaphore mutex init 1;
+    semaphore s init 0;
+
+    void wV() {
+        mutex.P();
+        if (count > 0) {
+            count--;
+            s.V();
+        } else
+            value++;
+        
+        mutex.V();
+    }
+
+    void wP() {
+        mutex.P();
+        if (value == 0) {
+            count++;
+            mutex.V();
+            s.P();
+        } else {
+            value--;
+            mutex.V();
+        }
+    }
+};
+```
+
+#### Perché la soluzione alternativa funziona
+
+- `count--` viene eseguito dentro `wV` mentre il processo che segnala possiede `mutex`.
+- Il processo risvegliato da `s.P` non accede a `value` o `count`.
+- `mutex.V` viene eseguito da `wV` oppure prima della sospensione in `wP`, evitando rilasci doppi.
 
 > [!example]- Altre tracce d'esame e domande collegate in Prove
 > - [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2021-07-21/c2_wrongsem.c|2021-07-21/c2_wrongsem.c]]
