@@ -94,9 +94,11 @@ La coda `queue` contiene i riferimenti ai semafori binari privati creati dinamic
 3. Esegue `s.V()` per risvegliare il processo sospeso su `s.P()`.
 ## Necessità di una variabile per contare le risorse
 Un semaforo binario assume solo i valori $0$ o $1$; pertanto è necessaria una variabile intera per tenere traccia del numero di risorse libere, in modo da avere "memoria" delle `V()` effettuate quando nessuno è in attesa.
-* Se `value > 0`, ci sono risorse libere; `P()` decrementa `value--` senza creare semafori privati.
-* Se `value == 0`, le risorse sono esaurite; `P()` crea un semaforo privato, lo inserisce in coda e sospende il processo.
-* In `V()`, se la coda è vuota, si incrementa `value++`; altrimenti la risorsa viene trasferita direttamente al processo sbloccato tramite `s.V()`, senza modificare `value`.
+`P()`:
+* Se `value > 0`, ci sono risorse libere: `P()`decrementa `value--` senza creare semafori privati.
+* Se `value == 0`, le risorse sono esaurite: `P()`crea un semaforo privato `s = new BinarySemaphore(0)`, lo inserisce in coda `queue.enqueue(s)` e sospende il processo `mutex.V(); s.P();`.
+`V()`:
+* Se la coda è vuota, si incrementa `value++`; altrimenti la risorsa viene trasferita direttamente al processo sbloccato tramite `s.V()` senza modificare `value`.
 **Codice di riferimento:**
 **Codice:**
 ```c
