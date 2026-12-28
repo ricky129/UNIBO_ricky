@@ -100,7 +100,7 @@ Un semaforo binario assume solo i valori $0$ o $1$; pertanto è necessaria una v
 `V()`:
 * Se la coda è vuota, si incrementa `value++`; altrimenti la risorsa viene trasferita direttamente al processo sbloccato tramite `s.V()` senza modificare `value`.
 **Codice di riferimento:**
-**Codice:**
+## Codice
 ```c
 class Semaphore {
     private BinarySemaphore mutex(1);
@@ -759,7 +759,6 @@ class wrongsem {
             s.V();
         } else
             value++;
-        
         mutex.V();
     }
 
