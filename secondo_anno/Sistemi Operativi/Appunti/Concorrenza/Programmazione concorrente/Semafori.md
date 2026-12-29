@@ -398,7 +398,7 @@ monitor semtimeout {
 > *L'invariante dei semafori ennari è `0 <= nV + init <= nP + N - 1` dove nP è il numero di operazioni P completate, nV il numero delle operazioni V completate e init è il valore iniziale del semaforo. Semafori ennari e semafori ordinari hanno lo stesso potere espressivo?*
 
 **Risposta:** Sì, assumendo il modello usuale in cui l'implementazione può usare variabili intere e strutture dati condivise.
-Due primitive hanno lo stesso potere espressivo se ciascuna può implementare l'altra. Mostriamo entrambe le simulazioni.
+Due primitive hanno lo stesso potere espressivo se ciascuna può implementare l'altra. Mostriamo entrambe le implementazioni.
 #### Semafori ordinari con semafori ennari
 Per un semaforo ennario con parametri `N` e `init`, si mantiene `valore` nell'intervallo $[0, N-1]$. `wp` e `wv` contano i processi sospesi rispettivamente in `P()` e `V()`. Il mutex protegge lo stato condiviso; `okToP` e `okToV` sospendono i processi in attesa.
 **Codice:**
