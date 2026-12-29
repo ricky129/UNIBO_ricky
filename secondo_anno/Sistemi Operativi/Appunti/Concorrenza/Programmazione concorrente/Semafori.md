@@ -284,16 +284,47 @@ void PLV() {
 ### Semaforo pesato - wsem (2019-01-15)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-01-15-testo.pdf|scritto-2019-01-15 (c.1)]]
 **Testo:** Un semaforo pesato è una struttura di sincronizzazione con due primitive `P(w)` e `V(w)`, oltre al costruttore di inizializzazione. Il parametro di ciascuna operazione è il suo peso. L'invariante richiede che la somma dei pesi delle operazioni `P` completate sia sempre minore o uguale alla somma dei pesi delle operazioni `V` completate più il valore iniziale. Scrivere il monitor `wsem` che implementi un semaforo pesato *fair*: i processi che si bloccano perché una `P` invaliderebbe l'invariante devono essere riattivati nell'ordine in cui sono stati sospesi, cioè FIFO.
+**Codice**:
+```c
+int val;
+typedef struct {
+ int w;
+ condition c; 
+ } req;
+Queue q;
+
+procedure entry void P(int w) {
+    if (!q.empty() || val < w) {
+        req r = { w, new condition() };
+        q.enqueue(r);
+        r.c.wait();
+        q.dequeue();
+    }
+    val -= w;
+    if (!q.empty() && val >= q.head().w) {
+        q.head().c.signal();
+    }
+}
+
+procedure entry void V(int w) {
+    val += w;
+    if (!q.empty() && val >= q.head().w) {
+        q.head().c.signal();
+    }
+}
+
+wsem(int init) {
+    val = init;
+}
+```
 ### Semaforo con timeout - semtimeout (2020-01-15)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2020-01-15-testo.pdf|scritto-2020-01-15 (c.1)]]
 **Testo:** Il monitor `semtimeout`, che implementa l'invariante dei semafori generali, deve fornire tre procedure d'ingresso:
-**Codice:**
 ```c
 void V(void);
 boolean P(unsigned int timeout);
 void tick(void);
 ```
-
 La funzione `tick` viene chiamata ogni millisecondo. Un processo bloccato a causa di `P` attende al massimo il numero di millisecondi indicato dal parametro `timeout`. Se viene riattivato per timeout, `P` restituisce `true`; altrimenti restituisce `false`. Le operazioni `V` devono riattivare i processi in attesa in ordine FIFO. Scrivere `semtimeout`.
 **Codice:**
 ```c
