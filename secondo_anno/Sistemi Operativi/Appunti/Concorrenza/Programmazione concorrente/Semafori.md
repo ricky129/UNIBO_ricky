@@ -399,7 +399,7 @@ monitor semtimeout {
 
 **Risposta:** Sì, assumendo il modello usuale in cui l'implementazione può usare variabili intere e strutture dati condivise.
 Due primitive hanno lo stesso potere espressivo se ciascuna può implementare l'altra. Mostriamo entrambe le implementazioni.
-#### Semafori ordinari con semafori ennari
+#### Semaforo ennario tramite semafori ordinari
 Per un semaforo ennario con parametri `N` e `init`, si mantiene `valore` nell'intervallo $[0, N-1]$. `wp` e `wv` contano i processi sospesi rispettivamente in `P()` e `V()`. Il mutex protegge lo stato condiviso; `okToP` e `okToV` sospendono i processi in attesa.
 **Codice:**
 ```c
@@ -440,7 +440,7 @@ void V() {
 ```
 
 Il risveglio passa il mutex al processo sbloccato: per questo, dopo `okToP.P()` o `okToV.P()`, il processo non acquisisce nuovamente `mutex`.
-#### Semafori ennari con semafori ordinari
+#### Semaforo ordinario con semaforo ennario
 Un semaforo ordinario può essere implementato usando un semaforo ennario binario, cioè con `N = 2`, come mutex e per sospendere individualmente i processi. Un contatore intero, protetto dal mutex, memorizza il numero di risorse disponibili; una coda conserva i semafori privati dei processi bloccati. Così `V()` non è limitata dalla capacità finita di un singolo semaforo ennario.
 **Codice:**
 ```c
