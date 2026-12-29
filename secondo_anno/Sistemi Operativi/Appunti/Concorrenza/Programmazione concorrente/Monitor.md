@@ -15,7 +15,7 @@ Un **monitor** è un modulo software che racchiude:
 - È sempre bloccante.
 
 ## `signal()`
-- Risveglia il primo processo in attesa nella coda della condizione (politica FIFO).
+- Risveglia il primo processo in attesa nella coda della condizione: politica FIFO.
 - Il processo risvegliato ottiene subito la mutua esclusione.
 
 # Urgent stack
@@ -26,7 +26,7 @@ Un **monitor** è un modulo software che racchiude:
 ```c
 monitor RWController {
     int nr = 0;               // numero di lettori attivi
-    int nw = 0;               // numero di scrittori attivi (0 o 1)
+    int nw = 0;               // numero di scrittori attivi: 0 o 1
     condition okToRead;       // coda lettori
     condition okToWrite;      // coda scrittori
 
