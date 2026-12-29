@@ -63,7 +63,7 @@ monitor RWController {
 ```
 
 ## Come funziona lo *urgent stack* in `endWrite()`
-Il codice dà priorità ai lettori: `okToRead.signal()` risveglia il primo lettore in coda FIFO; quel lettore, a sua volta, può risvegliare il successivo con `okToRead.signal()` alla fine di `endRead()`. Il processo scrittore che ha iniziato la catena resta bloccato finché tutti i lettori non hanno terminato e hanno chiamato `okToRead.signal()` su una coda vuota. Solo allora viene eseguita `okToWrite.signal()` per risvegliare il prossimo scrittore.
+Il codice dà priorità ai lettori: `okToRead.signal()` risveglia il primo lettore in coda FIFO; quel lettore, a sua volta, può risvegliare il successivo con `okToRead.signal()` alla fine di `startRead()`. Il processo scrittore che ha iniziato la catena resta bloccato finché tutti i lettori non hanno terminato e hanno chiamato `okToRead.signal()` su una coda vuota. Solo allora viene eseguita `okToWrite.signal()` per risvegliare il prossimo scrittore.
 
 ---
 ## Confronto con altri meccanismi di sincronizzazione
