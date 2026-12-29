@@ -628,7 +628,7 @@ I semafori contatori sono adatti quando si contano permessi o risorse intercambi
 ## Pattern 3: Traduzione Monitor ↔ Semafori (Passing the Baton)
 ### 7. Traduzione bohm -> bohs (2019-09-13)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-09-13/c2_bohm.c|2019-09-13/c2_bohm.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (c.2)]]
-**Testo:** Scopo di questo esercizio & di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
+**Testo:** Scopo di questo esercizio è di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
 **Codice:**
 ```c
 process bohm[i, i=0,1] {
@@ -651,7 +651,6 @@ monitor m:
     procedure entry post(int n) {
         state = 1 - state;
         ok[state].signal();
-        ...
     }
 ```
 
@@ -689,9 +688,6 @@ void post(int n) {
         mutex.V(); // Rilascia il mutex al sistema se nessuno attende
 }
 ```
-
-Scopo di questo esercizio è di studiare il comportamento del programma composto dai processi bohm e dal monitor m nella colonna di sinistra e di completare il programma sulla destra in modo che abbia lo stesso comportamento ma usi i semafori al posto del monitor e che sia minimale in termini di numero di istruzioni e di variabili utilizzate.
-
 ## Pattern 4: correzione codice sbagliato
 Questo esercizio d'esame chiede di correggere un semaforo non fair inizializzato a zero usando il passaggio del testimone.
 
