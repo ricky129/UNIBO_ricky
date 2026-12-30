@@ -347,13 +347,10 @@ Una volta raggiunta la parità tra `ng`e `np`, siamo sicuri che nessun processo 
 ### Buffer con molteplicità (2019-09-13)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2019-09-13/c1_mbuf.c|2019-09-13/c1_mbuf.c]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2019-09-13-testo.pdf|scritto-2019-09-13 (c.1)]]
 **Testo:** Scrivere un monitor `mbuf` che realizzi un buffer limitato in cui ogni elemento viene inserito con una molteplicità. Il monitor deve fornire le seguenti procedure d'ingresso:
-
-**Codice:**
 ```c
 void add(type data, int n);
 type get(void);
 ```
-
 `add` inserisce il dato `data` con molteplicità `n`; `get()` restituisce il primo dato disponibile. Il buffer deve contenere al più `MAXELEM` elementi, contando ogni operazione `add` come un solo elemento indipendentemente dalla molteplicità `n`. I dati devono essere consegnati in ordine FIFO. Un dato inserito con molteplicità `n` deve essere ricevuto da `n` processi: il monitor deve attendere che `n` processi chiamino o abbiano chiamato `get()`; a quel punto restituisce il dato a tutti e rimuove l'elemento dal buffer.
 
 **Codice:**
