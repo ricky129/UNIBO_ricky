@@ -648,7 +648,7 @@ procedure entry void loaded(String type, int capacity) {
 >
 > Il codice dei processi coinvolti nel problema è il seguente:
 
-```text
+```python
 int airport_codes = [BLQ, CDG, BRX, LGW, FCO, ....]
 
 ## l'elemento 0, BLQ (codice di Bologna) corrisponde alla stazione di caricamento
