@@ -5,7 +5,7 @@ Un **monitor** è un modulo software che racchiude:
 - Una o più *procedure* (metodi) che operano sui dati.
 
 # Caratteristiche principali
-- **Mutua esclusione**: solo un processo può essere all'interno del monitor alla volta, ovvero **aver superato la** `mutex.P()` **iniziale senza aver ancora eseguito la** `mutex.V()` **di uscita o il rilascio durante una** `c.wait()`, quando il processo sospende la propria esecuzione e **rilascia la mutua esclusione del monitor**.
+- **Mutua esclusione**: solo un processo può essere all'interno del monitor alla volta, ovvero **aver superato la** `mutex.P()` **iniziale senza aver ancora eseguito la** `mutex.V()` **di uscita o il rilascio durante una** `c.wait()`, quando il processo sospende la propria esecuzione e **rilascia la mutua esclusione del monitor**.pooooooooooooooooo'pè'0000
 - **Accesso controllato**: i dati locali sono accessibili esclusivamente dalle procedure del monitor.
 
 # Operazioni di sincronizzazione `wait()` e `signal()`
@@ -276,8 +276,7 @@ bool P(unsigned int timeout) {
 
     Request req = {timeout};
     waiters.enqueue(&req);
-    while (!req.done)
-        req.wake.wait();
+    req.wake.wait();
     return req.timedOut;
 }
 
