@@ -513,7 +513,6 @@ monitor Storage {
 >
 > Quando un processo vuole usare la struttura `riempisvuota` chiama la seguente funzione:
 
-**Codice:**
 ```c
 def riempisvuotasynch():
     riempisvuota.entra(getpid())
