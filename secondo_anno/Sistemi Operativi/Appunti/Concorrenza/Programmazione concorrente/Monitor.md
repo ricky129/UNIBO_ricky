@@ -585,112 +585,59 @@ while True:
 > Attenzione: se il fusto (keg) è quasi vuoto il barista dovrà riempire parzialmente il bicchiere, occorrerà attivare il magazziniere che cambierà il fusto e poi il barista riempirà il bicchiere fino alla quantità richiesta dal cliente. Mentre un barista sta attendendo il cambiamento di un fusto altri baristi potrebbero ricevere ordini per lo stesso tipo di birra: gestire opportunamente questo caso. Scrivere il monitor Delirium.
 
 **Codice:**
-```java
-struct Birra {
+```c
+typedef struct {
   String type;
-  int capacity_rem;
-  bool is_changing;
+  int rem;
   condition c;
-};
+  boolean changing;
+} Fusto;
 
-Queue fusti = new Queue<Birra>;
-Queue q = new Queue<Birra>;
-condition okToLoad;
+Map<String, Fusto *> fusti;
+Queue<String> empty_kegs;
+condition keg_empty;
 
-Birra getForType(String type) {
-  foreach fusto in fusti:
-    if (fusto.type == type)
-      return fusto;
-}
+procedure entry void pour(String type, int quantity) {
+  Fusto *needed = fusti.get(type);
+  int to_pour = quantity;
 
-int countForTypes(String type) {
-  int ret = 0;
-  foreach elem in q:
-    if (elem.type == type)
-      ret++;
-  return ret;
-}
-
-int canSatisfy(String type, int capacity) {
-    int target = fusti.getForType(type)->capacity_rem;
-    if (target >= capacity)
-      return 0;
-    if (target > 0)
-      return 2;
-    return 1;
-}
-
-void pour(String type, int capacity) {
-  condition c = new condition();
-  Birra my_birra = new Birra(type, capacity, false, c);
-
-  q.enqueue(my_birra);
-
-  if (q.countForTypes(type) > 1 || fusti.getForType(type)->is_changing) {
-    if (fusti.getForType(type)->is_changing)
-      fusti.getForType(type)->c.wait();
-    else
-      c.wait();
+  while (to_pour > 0) {
+    if (needed->rem >= to_pour) {
+      needed->rem -= to_pour;
+      to_pour = 0;
+      if (needed->rem == 0 && !needed->changing) {
+        needed->changing = true;
+        empty_kegs.enqueue(type);
+        keg_empty.signal();
+      }
+    } else {
+      to_pour -= needed->rem;
+      needed->rem = 0;
+      if (!needed->changing) {
+        needed->changing = true;
+        empty_kegs.enqueue(type);
+        keg_empty.signal();
+      }
+      needed->c.wait();
+    }
   }
 
-  switch(canSatisfy(type, capacity)) {
-    case 0:
-      fusti.getForType(type)->capacity_rem -= capacity;
-      break;
-
-    case 1:
-      fusti.getForType(type)->is_changing = true;
-      okToLoad.signal
-      fusti.getForType(type)->c.wait();
-      while (capacity > 0) {
-        int can_pour = fusti.getForType(type)->capacity_rem;
-        capacity -= can_pour;
-        fusti.getForType(type)->capacity_rem -= can_pour;
-        if (capacity > 0 && fusti.getForType(type)->capacity_rem == 0) {
-          fusti.getForType(type)->is_changing = true;
-          okToLoad.signal();
-          fusti.getForType(type)->c.wait();
-        }
-      }
-      break;
-
-    case 2:
-      fusti.getForType(type)->is_changing = true;
-      while (capacity > 0) {
-        int can_pour = fusti.getForType(type)->capacity_rem;
-        capacity -= can_pour;
-        fusti.getForType(type)->capacity_rem -= can_pour;
-        if (capacity > 0 && fusti.getForType(type)->capacity_rem == 0) {
-          okToLoad.signal();
-          fusti.getForType(type)->c.wait();
-        }
-      }
-      break;
-
-    default:
-      break;
-  }
-
-  q.dequeue(my_birra);
-
-  if (!q.isEmpty() && canSatisfy(q.peek()->type, q.peek()->capacity) != 1)
-    q.peek()->c.signal();
+  if (needed->rem > 0)
+    needed->c.signal();
 }
 
-String isEmpty() {
-    foreach fusto in fusti:
-      if (fusto.is_changing && fusto.capacity_rem == 0)
-        return fusto.type;
+procedure entry String isempty() {
+  if (empty_kegs.empty())
+    keg_empty.wait();
+  return empty_kegs.dequeue();
 }
 
-void loaded(String type, int capacity) {
-  Birra toChange = fusti.getForType(type);
-  toChange.capacity_rem = capacity;
-  toChange.is_changing = false;
-
-  toChange.c.signal();
+procedure entry void loaded(String type, int capacity) {
+  Fusto *keg = fusti.get(type);
+  keg->rem = capacity;
+  keg->changing = false;
+  keg->c.signal();
 }
-
 ```
 ### Smistamento bagagli (2018-09-19)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-09-19-testo.pdf|scritto-2018-09-19 (c.1)]]
