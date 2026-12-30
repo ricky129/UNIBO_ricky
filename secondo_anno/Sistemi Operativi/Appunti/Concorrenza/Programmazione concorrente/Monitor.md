@@ -399,7 +399,7 @@ void add(int n, T objects[]);
 void get(int n, T objects[]);
 ```
 
-`add` deve inserire nel buffer gli `n` oggetti passati nel parametro `objects`. `get` deve prelevare dal buffer, in modalità FIFO, i primi `n` elementi e copiarli nel vettore `objects`. Entrambe le funzioni devono attendere finché non sono soddisfatte le condizioni necessarie per completarsi: devono esserci `n` posti lib+eri per `add` e `n` elementi nel buffer per `get`. Non sono ammesse esecuzioni parziali: durante l'attesa nessun elemento può essere aggiunto o rimosso dal buffer. La definizione del problema C.1 presenta casi di possibile deadlock? Quali?
+`add` deve inserire nel buffer gli `n` oggetti passati nel parametro `objects`. `get` deve prelevare dal buffer, in modalità FIFO, i primi `n` elementi e copiarli nel vettore `objects`. Entrambe le funzioni devono attendere finché non sono soddisfatte le condizioni necessarie per completarsi: devono esserci `n` posti liberi per `add` e `n` elementi nel buffer per `get`. Non sono ammesse esecuzioni parziali: durante l'attesa nessun elemento può essere aggiunto o rimosso dal buffer. La definizione del problema C.1 presenta casi di possibile deadlock? Quali?
 
 **Codice:**
 ```c
