@@ -1054,55 +1054,52 @@ Giudice: process
 
 **Codice:**
 ```c
-int current = 0;
-bool thrown = false, finished = false;
-int throws[NATLETI] = {0};
-float results[NATLETI][3];
-condition athleteTurn[NATLETI], judge;
+Monitor giav{
+    condition ok2tiro[NATLETI], ok2lanciato;
+    int conta[NATLETI] = {0,…,0}
+    int next = 0
+    bool lanciok;
+    int count = 0;
 
-bool pronto(int i) {
-    while (!finished && current != i && throws[i] < 3)
-        athleteTurn[i].wait();
-    return !finished && throws[i] < 3;
-}
-
-void lanciato(int i) {
-    int myThrow = throws[i];
-    thrown = true;
-    judge.signal();
-    while (!finished && throws[i] == myThrow)
-        athleteTurn[i].wait();
-}
-
-int lanciofatto() {
-    while (!thrown && !finished)
-        judge.wait();
-    return finished ? -1 : current;
-}
-
-void registraechiama(int i, float distance) {
-    results[i][throws[i]] = distance;
-    throws[i]++;
-    thrown = false;
-    if (throws[i] == 3) {
-        current++;
+    boolean pronto(i){
+        if(conta[i]<=3){
+            if (next != i)
+                ok2tiro.wait();
+            return true;
+        } else
+            return false;
+        lanciok=false
     }
-    if (current == NATLETI) {
-        finished = true;
-        judge.signal();
-    } else {
-        athleteTurn[current].signal();
-    }
-    athleteTurn[i].signal();
-}
 
-Ranking classifica() {
-    return sortByBestDistanceDescending(results);
-}
+    void lanciato(i){
+        lanciok=true;
+        ok2lanciato.signal();
+        conta[i]++;
+    }
+
+    int lanciofatto(){
+        if (not lanciok)
+            ok2lanciato.wait();
+        current = next;
+        next = (next + 1) % NATLETI;
+        count++;
+        if (count >= 3 * NATLETI)
+            return -1;
+        else
+            return current;
+    }
+
+    void registraechiama(i, m){
+        ranking.add(i,m);
+        ok2tiro[next].signal();
+    }
+
+    Queue classifica(){
+        //ordina in modo decrescente la classifica in base al secondo parametro (la misura)
+        c = ranking.orderByM(class);
+        return c;
+    }
 ```
-
-`classifica()` restituisce la graduatoria calcolata sui risultati registrati.
-
 ### Conferenza con oratori chiamati in sequenza (2017-07-17)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2017-07-17-testo.pdf|scritto-2017-07-17 (c.1)]]
 **Testo:**
