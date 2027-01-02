@@ -1062,13 +1062,14 @@ Monitor giav{
     int count = 0;
 
     boolean pronto(i){
-        if(conta[i]<=3){
+        if(conta[i] < 3){
             if (next != i)
-                ok2tiro.wait();
+                ok2tiro[i].wait();
             return true;
-        } else
-            return false;
-        lanciok=false
+        } else {
+			lanciok=false;
+			return false;
+		}
     }
 
     void lanciato(i){
