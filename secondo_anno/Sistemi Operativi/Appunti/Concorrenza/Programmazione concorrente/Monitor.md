@@ -932,18 +932,21 @@ void at_least(int n) {
     // Controlla il raggiungimento della soglia cumulativa
     for (int m = 1; m < MAX; m++) {
         processi_liberabili += w[m];
-        if (processi_liberabili >= m) m_max = m;
+        if (processi_liberabili >= m)
+	        m_max = m;
     }
     
     if (n <= m_max) {
         for (int i = 1; i <= m_max; i++)
-            if (w[i] > 0) c[i].signal();
+            if (w[i] > 0)
+	            c[i].signal();
     } else {
         w[n]++;
         c[n].wait();
         w[n]--;
         // Cascading signal per svuotare la condition
-        if (w[n] > 0) c[n].signal();
+        if (w[n] > 0)
+	        c[n].signal();
     }
 }
 ```
