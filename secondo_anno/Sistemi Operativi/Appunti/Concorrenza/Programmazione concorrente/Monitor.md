@@ -1162,7 +1162,48 @@ void finepresentazione(Name name) {
     speakers[name].finished.signal();
 }
 ```
+mia versione:
+```c
+typedef struct {
+  String nome,
+  condition c,
+  bool arrivato = false,
+  bool occasione = true;
+} Oratore;
 
+Oratore q[];
+condition finito;
+String turno = null;
+
+bool arrivato(String name) {
+  Oratore *o = q.get(name);
+  if (!o->occasione)
+    return false;
+  o->arrivato = true;
+  if (turno != o->nome)
+    o->c.wait();
+  return true;
+}
+
+bool chiama(String chiamato) {
+  Oratore *o = q.get(chiamato);
+  if (!o->occasione || !o->arrivato) {
+    o->occasione = false;
+    return false;
+  }
+  turn = chiamato;
+  o->c.signal();
+  finito.wait();
+  return true;
+}
+
+void finepresentazione(String name) {
+    if (turno == name) {
+        turno = null;
+        finito.signal();
+    }
+
+```
 ### Ponte mobile per auto e imbarcazioni (2018-01-22, 2018-02-12)
 **Fonte:** [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-01-22-testo.pdf|scritto-2018-01-22 (c.1)]], [[UNIBO_ricky/secondo_anno/Sistemi Operativi/Prove/2. scritto-2018-02-12-testo.pdf|scritto-2018-02-12 (c.1)]]
 **Testo del 22 gennaio 2018:**
@@ -1215,7 +1256,7 @@ bridge.boat_exit(direction)
 
 > dove direction vale 0 o 1 per riconoscere le due diverse direzioni delle auto o delle imbarcazioni. Occorre scrivere la soluzione in modo da evitare casi di starvation.
 
-**Codice:**
+**Codice 12 febbraio 2018:**
 ```c
 enum Kind { CAR, BOAT };
 typedef struct {
