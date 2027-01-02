@@ -984,92 +984,52 @@ process studente(squadra, numero):
 
 **Codice:**
 ```c
-typedef struct {
-    bool ready, released, atFlag;
-    condition turn, roundDone;
-} Student;
+int npronti = 0
+condition tuttipronti;
+int gnumeri = [];
+condition ok2play[MAX]
+int nallabandiera
+int[2] punteggio;
 
-Student students[2][MAX];
-int score[2] = {0, 0};
-List<StudentRef> selected;
-int readyCount = 0, exitedCount = 0, winner = -1;
-bool roundFinished = false, gameOver = false;
-condition allReady, roundWon, allExited;
+def nuovapartita():
+    punteggio[A]=0;
+    punteggio[B]=0;
 
-void nuovapartita() {
-    score[0] = score[1] = 0;
-    gameOver = false;
-}
+def chiama(squadra, numeri): //numeri è un vettore di interi
+    if (npronti < 2 * MAX)
+	    tuttipronti.wait()
+    gnumeri = numeri;
+    nallabandiera = 0
+    //tutti a casa! (se è finita la partita signal a tutti)
+    if max(punteggio) >= 10
+        for n in range(MAX):
+            ok2play[n].signal()
+            ok2play[n].signal()
+    else
+        //si gioca
+        for n in numeri:
+            ok2play[n].signal()
+            ok2play[n].signal()
+    return punteggio
 
-bool pronto(int team, int id) {
-    Student &s = students[team][id];
-    if (gameOver)
-        return true;
+def pronto(squadra, numero):
+    npronti++;
+    if (npronti == 2 * MAX)
+	    tuttipronti.signal();
+    if (max(punteggio) >= 10)
+	    return 1; //esci se è finita la partita
+    //lascieranno la pronti solo gli studenti che vengono chiamati
+    if (not numero in gnumeri) //se non sono chiamata aspetto
+        ok2play[numero].wait;
+    npronti--;
+    return 0
 
-    if (!s.ready) {
-        s.ready = true;
-        if (selected.contains({team, id}) && ++readyCount == selected.size())
-            allReady.signal();
-    }
+def allabandiera(squadra, numero):
+    //l'ultimo che arriva alla bandiera ha perso, fa sempre parte della squadra perdente
+    nallabandiera++
+    if (nallabandiera == 2 * len(gnumeri)
+        punteggio[1-squadra] ++ //l'altra squadra ha vinto
 
-    while (!gameOver &&
-           (!selected.contains({team, id}) || !s.released))
-        s.turn.wait();
-    return gameOver;
-}
-
-Score chiama(List<StudentRef> group) {
-    selected = group;
-    readyCount = count_if(group, ref -> students[ref.team][ref.id].ready);
-    exitedCount = 0;
-    winner = -1;
-    roundFinished = false;
-    for (StudentRef ref : selected)
-        students[ref.team][ref.id].atFlag = false;
-
-    while (readyCount < selected.size())
-        allReady.wait();
-
-    for (StudentRef ref : selected) {
-        students[ref.team][ref.id].released = true;
-        students[ref.team][ref.id].turn.signal();
-    }
-
-    while (winner == -1)
-        roundWon.wait();
-    score[winner]++;
-    roundFinished = true;
-    for (StudentRef ref : selected)
-        students[ref.team][ref.id].roundDone.signal();
-    while (exitedCount < selected.size())
-        allExited.wait();
-
-    if (score[winner] == 10) {
-        gameOver = true;
-        for (int t = 0; t < 2; t++)
-            for (int i = 0; i < MAX; i++)
-                students[t][i].turn.signal();
-    }
-    return score;
-}
-
-void allabandiera(int team, int id) {
-    students[team][id].atFlag = true;
-    if (winner == -1 &&
-        all_of(selected, ref ->
-            ref.team != team || students[ref.team][ref.id].atFlag)) {
-        winner = team;
-        roundWon.signal();
-    }
-
-    while (!roundFinished)
-        students[team][id].roundDone.wait();
-    students[team][id].ready = false;
-    students[team][id].released = false;
-    students[team][id].atFlag = false;
-    if (++exitedCount == selected.size())
-        allExited.signal();
-}
 ```
 
 ### Gara di lancio del giavellotto (2017-06-19)
